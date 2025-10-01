@@ -99,6 +99,36 @@ export const experimentSuggestions: Record<ExperimentCategory, ExperimentSuggest
   ],
   chemistry: [
     {
+      title: "Vinegar and Baking Soda Volcano Reaction",
+      description: "Create a chemical reaction between an acid (vinegar) and a base (baking soda) to produce carbon dioxide gas, demonstrating acid-base reactions and gas production",
+      materials: [
+        "Baking soda (sodium bicarbonate) - 2 tablespoons",
+        "White vinegar (acetic acid) - 100ml",
+        "Food coloring (red or orange)",
+        "Dish soap - 1 tablespoon",
+        "Clear container or beaker",
+        "Measuring spoons",
+        "Tray to catch overflow",
+        "Safety goggles"
+      ],
+      steps: [
+        "Put on safety goggles and place the clear container on a tray",
+        "Add 2 tablespoons of baking soda to the container",
+        "Add 5-6 drops of red or orange food coloring to the baking soda",
+        "Add 1 tablespoon of dish soap to create more foam",
+        "In a separate container, measure 100ml of white vinegar",
+        "Quickly pour the vinegar into the container with baking soda mixture",
+        "Observe the immediate reaction - bubbling, foaming, and 'eruption'",
+        "Measure the height of the foam produced and time how long the reaction lasts"
+      ],
+      expectedResults: "Upon mixing, an immediate fizzing reaction occurs as carbon dioxide gas is rapidly produced. The mixture will foam up and overflow like a volcano, with colored foam cascading down the sides. The reaction produces heat (exothermic), and bubbles of CO2 gas are visible. The reaction typically lasts 30-60 seconds.",
+      safetyNotes: "Wear safety goggles to protect eyes from splashing. Perform on a tray or in a sink to contain overflow. Do not taste or ingest the mixture. Wash hands after handling materials. Non-toxic but can irritate skin.",
+      formulas: [
+        "NaHCO3 + CH3COOH → CH3COONa + H2O + CO2",
+        "Sodium bicarbonate + Acetic acid → Sodium acetate + Water + Carbon dioxide"
+      ]
+    },
+    {
       title: 'pH Indicators from Red Cabbage',
       description: 'Create a natural pH indicator and test various household substances.',
       materials: ['Red cabbage', 'Water', 'Pot', 'Strainer', 'Clear cups', 'Various household items (lemon juice, baking soda, vinegar, soap)'],

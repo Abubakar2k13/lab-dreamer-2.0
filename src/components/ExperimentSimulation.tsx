@@ -24,9 +24,41 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
   const [isPlaying, setIsPlaying] = useState(false);
   const [formulaInputs, setFormulaInputs] = useState<Record<string, string>>({});
   const [formulaResults, setFormulaResults] = useState<Record<string, string>>({});
+  const [stepImages, setStepImages] = useState<Record<number, string>>({});
+  const [loadingImage, setLoadingImage] = useState(false);
   
   const color = categoryColors[experiment.category];
   const progress = ((currentStep + 1) / experiment.steps.length) * 100;
+
+  // Generate visual for current step
+  const generateStepVisual = async (stepIndex: number) => {
+    if (stepImages[stepIndex]) return; // Already generated
+    
+    setLoadingImage(true);
+    try {
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-experiment-visuals`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          step: experiment.steps[stepIndex],
+          stepNumber: stepIndex + 1,
+          category: experiment.category,
+          materials: experiment.materials
+        })
+      });
+
+      if (response.ok) {
+        const { imageUrl } = await response.json();
+        setStepImages(prev => ({ ...prev, [stepIndex]: imageUrl }));
+      }
+    } catch (error) {
+      console.error('Error generating visual:', error);
+    } finally {
+      setLoadingImage(false);
+    }
+  };
 
   const handlePlayPause = () => {
     if (isPlaying) {
@@ -53,7 +85,9 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
 
   const handleNext = () => {
     if (currentStep < experiment.steps.length - 1) {
-      setCurrentStep(prev => prev + 1);
+      const nextStep = currentStep + 1;
+      setCurrentStep(nextStep);
+      generateStepVisual(nextStep);
     }
   };
 
@@ -62,6 +96,11 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
       setCurrentStep(prev => prev - 1);
     }
   };
+
+  // Generate visual for first step on mount
+  useState(() => {
+    generateStepVisual(0);
+  });
 
   const calculateFormula = (formula: string, index: number) => {
     // Simple calculation demo - in real app, you'd use a proper math parser
@@ -268,30 +307,63 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
             </div>
           </div>
 
-          {/* Current Step Display */}
-          <div className="border rounded-lg p-6" style={{ borderColor: `${color}30` }}>
-            <div className="flex items-start gap-4">
-              <div 
-                className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
-                style={{ backgroundColor: `${color}20`, color }}
-              >
-                {currentStep + 1}
-              </div>
-              <div className="flex-1 space-y-3">
-                <div>
-                  <h3 className="font-semibold mb-2">Current Step</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {experiment.steps[currentStep]}
-                  </p>
+          {/* Current Step Display with Live Visual */}
+          <div className="space-y-4">
+            {/* Visual Demonstration */}
+            <div className="rounded-lg overflow-hidden border-2" style={{ borderColor: `${color}40` }}>
+              {loadingImage ? (
+                <div className="aspect-video bg-muted flex items-center justify-center">
+                  <div className="text-center space-y-3">
+                    <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin mx-auto" style={{ borderColor: color, borderTopColor: 'transparent' }} />
+                    <p className="text-sm font-semibold" style={{ color }}>Generating Live Visual...</p>
+                  </div>
                 </div>
-                {validation?.stepByStepPredictions?.[currentStep] && (
-                  <div className="p-3 rounded-lg" style={{ backgroundColor: `${color}10`, borderLeft: `3px solid ${color}` }}>
-                    <h4 className="text-xs font-semibold mb-1" style={{ color }}>AI Prediction for This Step:</h4>
-                    <p className="text-xs leading-relaxed">
-                      {validation.stepByStepPredictions[currentStep]}
+              ) : stepImages[currentStep] ? (
+                <div className="relative aspect-video">
+                  <img 
+                    src={stepImages[currentStep]} 
+                    alt={`Step ${currentStep + 1} visualization`}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    <span className="text-white text-sm font-semibold">Live Demo</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="aspect-video bg-muted flex items-center justify-center">
+                  <Button onClick={() => generateStepVisual(currentStep)} style={{ backgroundColor: color }} className="text-white">
+                    <Play className="w-4 h-4 mr-2" />
+                    Generate Live Visual
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            {/* Step Details */}
+            <div className="border rounded-lg p-6" style={{ borderColor: `${color}30` }}>
+              <div className="flex items-start gap-4">
+                <div 
+                  className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
+                  style={{ backgroundColor: `${color}20`, color }}
+                >
+                  {currentStep + 1}
+                </div>
+                <div className="flex-1 space-y-3">
+                  <div>
+                    <h3 className="font-semibold mb-2">Current Step</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {experiment.steps[currentStep]}
                     </p>
                   </div>
-                )}
+                  {validation?.stepByStepPredictions?.[currentStep] && (
+                    <div className="p-3 rounded-lg" style={{ backgroundColor: `${color}10`, borderLeft: `3px solid ${color}` }}>
+                      <h4 className="text-xs font-semibold mb-1" style={{ color }}>AI Prediction for This Step:</h4>
+                      <p className="text-xs leading-relaxed">
+                        {validation.stepByStepPredictions[currentStep]}
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

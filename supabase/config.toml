@@ -2,3 +2,6 @@ project_id = "cowopcwcrrdebqgwzjaq"
 
 [functions.validate-experiment]
 verify_jwt = false
+
+[functions.generate-experiment-visuals]
+verify_jwt = false
