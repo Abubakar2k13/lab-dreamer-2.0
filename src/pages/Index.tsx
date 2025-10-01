@@ -1,11 +1,169 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState, useEffect } from 'react';
+import { Experiment, ExperimentCategory } from '@/types/experiment';
+import { storage } from '@/lib/storage';
+import { CategoryCard } from '@/components/CategoryCard';
+import { ExperimentForm } from '@/components/ExperimentForm';
+import { ExperimentCard } from '@/components/ExperimentCard';
+import { ExperimentDetail } from '@/components/ExperimentDetail';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ArrowLeft, FlaskConical } from 'lucide-react';
+import { toast } from 'sonner';
+
+type View = 'home' | 'create' | 'library';
 
 const Index = () => {
+  const [view, setView] = useState<View>('home');
+  const [selectedCategory, setSelectedCategory] = useState<ExperimentCategory | null>(null);
+  const [experiments, setExperiments] = useState<Experiment[]>([]);
+  const [selectedExperiment, setSelectedExperiment] = useState<Experiment | null>(null);
+  const [filterCategory, setFilterCategory] = useState<ExperimentCategory | 'all'>('all');
+
+  useEffect(() => {
+    setExperiments(storage.getExperiments());
+  }, []);
+
+  const handleCategorySelect = (category: ExperimentCategory) => {
+    setSelectedCategory(category);
+    setView('create');
+  };
+
+  const handleExperimentCreate = (experimentData: Omit<Experiment, 'id' | 'createdAt'>) => {
+    const newExperiment: Experiment = {
+      ...experimentData,
+      id: Date.now().toString(),
+      createdAt: Date.now()
+    };
+    const updated = storage.addExperiment(newExperiment);
+    setExperiments(updated);
+    setView('library');
+    toast.success('Experiment created successfully!');
+  };
+
+  const handleExperimentDelete = (id: string) => {
+    const updated = storage.deleteExperiment(id);
+    setExperiments(updated);
+    toast.success('Experiment deleted');
+  };
+
+  const handleBack = () => {
+    setSelectedCategory(null);
+    setView('home');
+  };
+
+  const filteredExperiments = filterCategory === 'all' 
+    ? experiments 
+    : experiments.filter(exp => exp.category === filterCategory);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted">
+      <div className="container py-8">
+        {/* Header */}
+        <div className="mb-8">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+              <FlaskConical className="w-6 h-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-4xl font-bold">Scientific Experiment Builder</h1>
+              <p className="text-muted-foreground">Design and test your experiments virtually</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        {view !== 'home' && (
+          <div className="mb-6">
+            <Button variant="ghost" onClick={handleBack}>
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Home
+            </Button>
+          </div>
+        )}
+
+        {/* Home View */}
+        {view === 'home' && (
+          <Tabs defaultValue="create" className="space-y-6">
+            <TabsList className="grid w-full max-w-md grid-cols-2">
+              <TabsTrigger value="create">Create Experiment</TabsTrigger>
+              <TabsTrigger value="library">
+                My Library ({experiments.length})
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="create" className="space-y-6">
+              <div>
+                <h2 className="text-2xl font-bold mb-2">Choose a Category</h2>
+                <p className="text-muted-foreground mb-6">
+                  Select a scientific discipline to begin designing your experiment
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <CategoryCard category="biology" onClick={() => handleCategorySelect('biology')} />
+                <CategoryCard category="chemistry" onClick={() => handleCategorySelect('chemistry')} />
+                <CategoryCard category="physics" onClick={() => handleCategorySelect('physics')} />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="library" className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold mb-2">Experiment Library</h2>
+                  <p className="text-muted-foreground">
+                    {experiments.length} experiment{experiments.length !== 1 ? 's' : ''} saved
+                  </p>
+                </div>
+                <Tabs value={filterCategory} onValueChange={(v) => setFilterCategory(v as ExperimentCategory | 'all')}>
+                  <TabsList>
+                    <TabsTrigger value="all">All</TabsTrigger>
+                    <TabsTrigger value="biology">Biology</TabsTrigger>
+                    <TabsTrigger value="chemistry">Chemistry</TabsTrigger>
+                    <TabsTrigger value="physics">Physics</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </div>
+
+              {filteredExperiments.length === 0 ? (
+                <div className="text-center py-16">
+                  <FlaskConical className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
+                  <h3 className="text-xl font-semibold mb-2">No experiments yet</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Create your first experiment to get started
+                  </p>
+                  <Button onClick={() => setView('home')}>Create Experiment</Button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {filteredExperiments.map((experiment) => (
+                    <ExperimentCard
+                      key={experiment.id}
+                      experiment={experiment}
+                      onDelete={handleExperimentDelete}
+                      onView={setSelectedExperiment}
+                    />
+                  ))}
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
+        )}
+
+        {/* Create View */}
+        {view === 'create' && selectedCategory && (
+          <ExperimentForm
+            category={selectedCategory}
+            onSubmit={handleExperimentCreate}
+            onCancel={handleBack}
+          />
+        )}
+
+        {/* Detail Modal */}
+        {selectedExperiment && (
+          <ExperimentDetail
+            experiment={selectedExperiment}
+            onClose={() => setSelectedExperiment(null)}
+          />
+        )}
       </div>
     </div>
   );

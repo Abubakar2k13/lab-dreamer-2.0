@@ -1,0 +1,204 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Plus, X, Lightbulb } from 'lucide-react';
+import { ExperimentCategory, Experiment } from '@/types/experiment';
+import { getRandomSuggestion } from '@/lib/suggestions';
+import { Badge } from '@/components/ui/badge';
+
+interface ExperimentFormProps {
+  category: ExperimentCategory;
+  onSubmit: (experiment: Omit<Experiment, 'id' | 'createdAt'>) => void;
+  onCancel: () => void;
+}
+
+export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormProps) {
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [materials, setMaterials] = useState<string[]>(['']);
+  const [steps, setSteps] = useState<string[]>(['']);
+  const [expectedResults, setExpectedResults] = useState('');
+  const [safetyNotes, setSafetyNotes] = useState('');
+
+  const addMaterial = () => setMaterials([...materials, '']);
+  const removeMaterial = (index: number) => setMaterials(materials.filter((_, i) => i !== index));
+  const updateMaterial = (index: number, value: string) => {
+    const updated = [...materials];
+    updated[index] = value;
+    setMaterials(updated);
+  };
+
+  const addStep = () => setSteps([...steps, '']);
+  const removeStep = (index: number) => setSteps(steps.filter((_, i) => i !== index));
+  const updateStep = (index: number, value: string) => {
+    const updated = [...steps];
+    updated[index] = value;
+    setSteps(updated);
+  };
+
+  const loadSuggestion = () => {
+    const suggestion = getRandomSuggestion(category);
+    setTitle(suggestion.title);
+    setDescription(suggestion.description);
+    setMaterials(suggestion.materials);
+    setSteps(suggestion.steps);
+    setExpectedResults(suggestion.expectedResults);
+    setSafetyNotes(suggestion.safetyNotes || '');
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSubmit({
+      title,
+      category,
+      description,
+      materials: materials.filter(m => m.trim()),
+      steps: steps.filter(s => s.trim()),
+      expectedResults,
+      safetyNotes: safetyNotes || undefined
+    });
+  };
+
+  const isValid = title && description && materials.some(m => m.trim()) && steps.some(s => s.trim()) && expectedResults;
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <h2 className="text-2xl font-bold">Create {category} experiment</h2>
+          <Badge variant="outline" className="capitalize">{category}</Badge>
+        </div>
+        <Button type="button" variant="outline" size="sm" onClick={loadSuggestion}>
+          <Lightbulb className="w-4 h-4 mr-2" />
+          Get Suggestion
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Basic Information</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <Label htmlFor="title">Experiment Title</Label>
+            <Input
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g., Plant Growth with Different Light Sources"
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="description">Description</Label>
+            <Textarea
+              id="description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Briefly describe what this experiment investigates..."
+              rows={3}
+              required
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Materials Needed</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {materials.map((material, index) => (
+            <div key={index} className="flex gap-2">
+              <Input
+                value={material}
+                onChange={(e) => updateMaterial(index, e.target.value)}
+                placeholder={`Material ${index + 1}`}
+              />
+              {materials.length > 1 && (
+                <Button type="button" variant="ghost" size="icon" onClick={() => removeMaterial(index)}>
+                  <X className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+          ))}
+          <Button type="button" variant="outline" size="sm" onClick={addMaterial}>
+            <Plus className="w-4 h-4 mr-2" />
+            Add Material
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Procedure Steps</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {steps.map((step, index) => (
+            <div key={index} className="flex gap-2">
+              <div className="flex items-center justify-center w-8 h-10 rounded-md bg-muted text-sm font-semibold">
+                {index + 1}
+              </div>
+              <Textarea
+                value={step}
+                onChange={(e) => updateStep(index, e.target.value)}
+                placeholder={`Step ${index + 1}...`}
+                rows={2}
+              />
+              {steps.length > 1 && (
+                <Button type="button" variant="ghost" size="icon" onClick={() => removeStep(index)}>
+                  <X className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+          ))}
+          <Button type="button" variant="outline" size="sm" onClick={addStep}>
+            <Plus className="w-4 h-4 mr-2" />
+            Add Step
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Results & Safety</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <Label htmlFor="results">Expected Results</Label>
+            <Textarea
+              id="results"
+              value={expectedResults}
+              onChange={(e) => setExpectedResults(e.target.value)}
+              placeholder="What should happen when you perform this experiment?"
+              rows={3}
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="safety">Safety Notes (Optional)</Label>
+            <Textarea
+              id="safety"
+              value={safetyNotes}
+              onChange={(e) => setSafetyNotes(e.target.value)}
+              placeholder="Any safety precautions or warnings..."
+              rows={2}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="flex gap-3 justify-end">
+        <Button type="button" variant="outline" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button type="submit" disabled={!isValid}>
+          Create Experiment
+        </Button>
+      </div>
+    </form>
+  );
+}
