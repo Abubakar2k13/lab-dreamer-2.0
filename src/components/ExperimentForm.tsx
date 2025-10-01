@@ -8,6 +8,7 @@ import { Plus, X, Lightbulb } from 'lucide-react';
 import { ExperimentCategory, Experiment } from '@/types/experiment';
 import { getRandomSuggestion } from '@/lib/suggestions';
 import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
 interface ExperimentFormProps {
   category: ExperimentCategory;
@@ -16,6 +17,7 @@ interface ExperimentFormProps {
 }
 
 export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormProps) {
+  const { toast } = useToast();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [materials, setMaterials] = useState<string[]>(['']);
@@ -59,18 +61,95 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
     setFormulas(suggestion.formulas || []);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit({
-      title,
-      category,
-      description,
-      materials: materials.filter(m => m.trim()),
-      steps: steps.filter(s => s.trim()),
-      expectedResults,
-      safetyNotes: safetyNotes || undefined,
-      formulas: formulas.filter(f => f.trim()).length > 0 ? formulas.filter(f => f.trim()) : undefined
+    
+    if (!title || !description || !materials.some(m => m.trim()) || !steps.some(s => s.trim()) || !expectedResults) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Show validation in progress
+    toast({
+      title: "Validating Experiment",
+      description: "Our AI is analyzing your experiment design...",
     });
+
+    try {
+      // Call AI validation
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/validate-experiment`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          title,
+          category,
+          description,
+          materials: materials.filter(m => m.trim()),
+          steps: steps.filter(s => s.trim()),
+          expectedResults,
+          formulas: formulas.filter(f => f.trim())
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Validation failed');
+      }
+
+      const { validation } = await response.json();
+
+      onSubmit({
+        title,
+        category,
+        description,
+        materials: materials.filter(m => m.trim()),
+        steps: steps.filter(s => s.trim()),
+        expectedResults,
+        safetyNotes: safetyNotes || undefined,
+        formulas: formulas.filter(f => f.trim()).length > 0 ? formulas.filter(f => f.trim()) : undefined,
+        validation
+      });
+      
+      toast({
+        title: validation.isFeasible ? "Experiment Validated ✓" : "Experiment Needs Revision",
+        description: validation.isFeasible 
+          ? `Scientific Accuracy: ${validation.scientificAccuracy}%`
+          : "Please review AI suggestions for corrections",
+      });
+      
+      // Reset form
+      setTitle('');
+      setDescription('');
+      setMaterials(['']);
+      setSteps(['']);
+      setExpectedResults('');
+      setSafetyNotes('');
+      setFormulas(['']);
+    } catch (error) {
+      console.error('Validation error:', error);
+      toast({
+        title: "Validation Error",
+        description: "Could not validate experiment. Saving without validation.",
+        variant: "destructive"
+      });
+      
+      // Save without validation
+      onSubmit({
+        title,
+        category,
+        description,
+        materials: materials.filter(m => m.trim()),
+        steps: steps.filter(s => s.trim()),
+        expectedResults,
+        safetyNotes: safetyNotes || undefined,
+        formulas: formulas.filter(f => f.trim()).length > 0 ? formulas.filter(f => f.trim()) : undefined
+      });
+    }
   };
 
   const isValid = title && description && materials.some(m => m.trim()) && steps.some(s => s.trim()) && expectedResults;

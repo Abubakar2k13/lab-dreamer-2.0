@@ -6,7 +6,8 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Experiment } from '@/types/experiment';
-import { Play, Pause, RotateCcw, Calculator, Beaker, CheckCircle2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, Calculator, Beaker, CheckCircle2, AlertTriangle, CheckCircle, XCircle, Lightbulb } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 interface ExperimentSimulationProps {
   experiment: Experiment;
@@ -84,8 +85,145 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
     }
   };
 
+  const validation = experiment.validation;
+  const safetyColor = validation?.safetyLevel === 'safe' ? 'hsl(var(--biology))' : 
+                      validation?.safetyLevel === 'caution' ? '#f59e0b' : '#ef4444';
+
   return (
     <div className="space-y-6">
+      {/* AI Validation Results */}
+      {validation && (
+        <div className="space-y-4">
+          {/* Feasibility Check */}
+          <Alert className={validation.isFeasible ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}>
+            {validation.isFeasible ? (
+              <CheckCircle className="h-5 w-5 text-green-600" />
+            ) : (
+              <XCircle className="h-5 w-5 text-red-600" />
+            )}
+            <AlertTitle className="text-lg font-bold">
+              {validation.isFeasible ? 'Experiment is Scientifically Feasible ✓' : 'Experiment Needs Revision'}
+            </AlertTitle>
+            <AlertDescription>
+              <div className="mt-2 space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold">Scientific Accuracy:</span>
+                  <Progress value={validation.scientificAccuracy} className="h-2 flex-1 max-w-xs" />
+                  <span className="text-sm font-bold">{validation.scientificAccuracy}%</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold">Safety Level:</span>
+                  <Badge style={{ backgroundColor: `${safetyColor}20`, color: safetyColor, borderColor: safetyColor }} className="border">
+                    {validation.safetyLevel.toUpperCase()}
+                  </Badge>
+                </div>
+              </div>
+            </AlertDescription>
+          </Alert>
+
+          {/* Actual vs Expected Outcome */}
+          <Card className="border-2" style={{ borderColor: color }}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Beaker className="w-5 h-5" style={{ color }} />
+                What Will Actually Happen
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <h4 className="font-semibold mb-2">Predicted Outcome:</h4>
+                <p className="text-sm leading-relaxed">{validation.actualOutcome}</p>
+              </div>
+              <div className="p-4 rounded-lg" style={{ backgroundColor: `${color}10` }}>
+                <h4 className="font-semibold mb-2">Comparison with Your Expectations:</h4>
+                <p className="text-sm leading-relaxed">{validation.comparedToExpected}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Safety Warnings */}
+          {validation.safetyWarnings.length > 0 && (
+            <Alert className="border-orange-500 bg-orange-50">
+              <AlertTriangle className="h-5 w-5 text-orange-600" />
+              <AlertTitle className="text-lg font-bold">Safety Warnings</AlertTitle>
+              <AlertDescription>
+                <ul className="mt-2 space-y-1 list-disc list-inside">
+                  {validation.safetyWarnings.map((warning: string, idx: number) => (
+                    <li key={idx} className="text-sm">{warning}</li>
+                  ))}
+                </ul>
+              </AlertDescription>
+            </Alert>
+          )}
+
+          {/* Corrections Needed */}
+          {validation.corrections.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-red-600">
+                  <XCircle className="w-5 h-5" />
+                  Required Corrections
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {validation.corrections.map((correction: string, idx: number) => (
+                    <li key={idx} className="flex gap-2 text-sm">
+                      <span className="font-bold text-red-600">{idx + 1}.</span>
+                      <span>{correction}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Improvements */}
+          {validation.improvements.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2" style={{ color }}>
+                  <Lightbulb className="w-5 h-5" />
+                  Suggested Improvements
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {validation.improvements.map((improvement: string, idx: number) => (
+                    <li key={idx} className="flex gap-2 text-sm">
+                      <span className="font-bold" style={{ color }}>{idx + 1}.</span>
+                      <span>{improvement}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Material Analysis */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm">Material Analysis</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm leading-relaxed">{validation.materialAnalysis}</p>
+            </CardContent>
+          </Card>
+
+          {/* Formula Validation */}
+          {experiment.formulas && experiment.formulas.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Formula Validation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-relaxed">{validation.formulaValidation}</p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      )}
+
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -139,11 +277,21 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
               >
                 {currentStep + 1}
               </div>
-              <div className="flex-1">
-                <h3 className="font-semibold mb-2">Current Step</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {experiment.steps[currentStep]}
-                </p>
+              <div className="flex-1 space-y-3">
+                <div>
+                  <h3 className="font-semibold mb-2">Current Step</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {experiment.steps[currentStep]}
+                  </p>
+                </div>
+                {validation?.stepByStepPredictions?.[currentStep] && (
+                  <div className="p-3 rounded-lg" style={{ backgroundColor: `${color}10`, borderLeft: `3px solid ${color}` }}>
+                    <h4 className="text-xs font-semibold mb-1" style={{ color }}>AI Prediction for This Step:</h4>
+                    <p className="text-xs leading-relaxed">
+                      {validation.stepByStepPredictions[currentStep]}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </div>

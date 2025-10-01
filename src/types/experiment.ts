@@ -11,6 +11,7 @@ export interface Experiment {
   safetyNotes?: string;
   formulas?: string[];
   createdAt: number;
+  validation?: any; // AI validation results
 }
 
 export interface ExperimentSuggestion {
