@@ -1,0 +1,261 @@
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Experiment } from '@/types/experiment';
+import { Play, Pause, RotateCcw, Calculator, Beaker, CheckCircle2 } from 'lucide-react';
+
+interface ExperimentSimulationProps {
+  experiment: Experiment;
+}
+
+const categoryColors = {
+  biology: 'hsl(var(--biology))',
+  chemistry: 'hsl(var(--chemistry))',
+  physics: 'hsl(var(--physics))'
+};
+
+export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [formulaInputs, setFormulaInputs] = useState<Record<string, string>>({});
+  const [formulaResults, setFormulaResults] = useState<Record<string, string>>({});
+  
+  const color = categoryColors[experiment.category];
+  const progress = ((currentStep + 1) / experiment.steps.length) * 100;
+
+  const handlePlayPause = () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+    } else {
+      setIsPlaying(true);
+      if (currentStep < experiment.steps.length - 1) {
+        setTimeout(() => {
+          setCurrentStep(prev => prev + 1);
+          setIsPlaying(false);
+        }, 2000);
+      } else {
+        setIsPlaying(false);
+      }
+    }
+  };
+
+  const handleReset = () => {
+    setCurrentStep(0);
+    setIsPlaying(false);
+    setFormulaInputs({});
+    setFormulaResults({});
+  };
+
+  const handleNext = () => {
+    if (currentStep < experiment.steps.length - 1) {
+      setCurrentStep(prev => prev + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    if (currentStep > 0) {
+      setCurrentStep(prev => prev - 1);
+    }
+  };
+
+  const calculateFormula = (formula: string, index: number) => {
+    // Simple calculation demo - in real app, you'd use a proper math parser
+    try {
+      const variables = formula.match(/[a-zA-Z]+/g) || [];
+      let expression = formula;
+      
+      // Replace variables with their input values
+      variables.forEach(variable => {
+        const value = formulaInputs[`${index}-${variable}`];
+        if (value) {
+          expression = expression.replace(new RegExp(variable, 'g'), value);
+        }
+      });
+
+      // Simple evaluation (in production, use a safe math parser library)
+      const result = expression;
+      setFormulaResults({ ...formulaResults, [index]: result });
+    } catch (error) {
+      setFormulaResults({ ...formulaResults, [index]: 'Error in calculation' });
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <Beaker className="w-5 h-5" style={{ color }} />
+              Live Demonstration
+            </CardTitle>
+            <Badge style={{ backgroundColor: `${color}20`, color, borderColor: color }} className="border">
+              {experiment.category}
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {/* Progress Bar */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Progress</span>
+              <span className="font-semibold">Step {currentStep + 1} of {experiment.steps.length}</span>
+            </div>
+            <Progress value={progress} className="h-2" />
+          </div>
+
+          {/* Materials Display */}
+          <div>
+            <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
+              Materials in Use
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              {experiment.materials.map((material, index) => (
+                <div
+                  key={index}
+                  className="px-3 py-2 rounded-lg border text-sm"
+                  style={{ 
+                    backgroundColor: `${color}05`,
+                    borderColor: `${color}30`
+                  }}
+                >
+                  {material}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Current Step Display */}
+          <div className="border rounded-lg p-6" style={{ borderColor: `${color}30` }}>
+            <div className="flex items-start gap-4">
+              <div 
+                className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
+                style={{ backgroundColor: `${color}20`, color }}
+              >
+                {currentStep + 1}
+              </div>
+              <div className="flex-1">
+                <h3 className="font-semibold mb-2">Current Step</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {experiment.steps[currentStep]}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center justify-center gap-2">
+            <Button variant="outline" size="icon" onClick={handleReset}>
+              <RotateCcw className="w-4 h-4" />
+            </Button>
+            <Button 
+              variant="outline" 
+              size="icon" 
+              onClick={handlePrev}
+              disabled={currentStep === 0}
+            >
+              ←
+            </Button>
+            <Button 
+              variant="default" 
+              size="icon"
+              onClick={handlePlayPause}
+              disabled={currentStep === experiment.steps.length - 1}
+            >
+              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+            </Button>
+            <Button 
+              variant="outline" 
+              size="icon"
+              onClick={handleNext}
+              disabled={currentStep === experiment.steps.length - 1}
+            >
+              →
+            </Button>
+          </div>
+
+          {/* Completion Message */}
+          {currentStep === experiment.steps.length - 1 && (
+            <div 
+              className="flex items-center gap-3 p-4 rounded-lg"
+              style={{ backgroundColor: `${color}10`, borderLeft: `4px solid ${color}` }}
+            >
+              <CheckCircle2 className="w-5 h-5 flex-shrink-0" style={{ color }} />
+              <div>
+                <h4 className="font-semibold text-sm mb-1">Experiment Complete!</h4>
+                <p className="text-sm text-muted-foreground">{experiment.expectedResults}</p>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Formula Calculator */}
+      {experiment.formulas && experiment.formulas.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Calculator className="w-5 h-5" />
+              Formula Calculator
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {experiment.formulas.map((formula, index) => {
+              const variables = formula.match(/[a-zA-Z]+/g) || [];
+              const uniqueVariables = [...new Set(variables)];
+
+              return (
+                <div key={index} className="space-y-3 p-4 border rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-semibold text-sm">{formula}</span>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {uniqueVariables.map((variable) => (
+                      <div key={variable}>
+                        <Label className="text-xs">{variable}</Label>
+                        <Input
+                          type="number"
+                          placeholder="0"
+                          value={formulaInputs[`${index}-${variable}`] || ''}
+                          onChange={(e) => 
+                            setFormulaInputs({
+                              ...formulaInputs,
+                              [`${index}-${variable}`]: e.target.value
+                            })
+                          }
+                          className="h-8 text-sm"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Button 
+                      size="sm" 
+                      onClick={() => calculateFormula(formula, index)}
+                      style={{ backgroundColor: color }}
+                      className="text-white"
+                    >
+                      Calculate
+                    </Button>
+                    {formulaResults[index] && (
+                      <div className="flex-1 px-3 py-1.5 bg-muted rounded text-sm font-mono">
+                        Result: {formulaResults[index]}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}

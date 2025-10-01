@@ -22,6 +22,7 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
   const [steps, setSteps] = useState<string[]>(['']);
   const [expectedResults, setExpectedResults] = useState('');
   const [safetyNotes, setSafetyNotes] = useState('');
+  const [formulas, setFormulas] = useState<string[]>([]);
 
   const addMaterial = () => setMaterials([...materials, '']);
   const removeMaterial = (index: number) => setMaterials(materials.filter((_, i) => i !== index));
@@ -39,6 +40,14 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
     setSteps(updated);
   };
 
+  const addFormula = () => setFormulas([...formulas, '']);
+  const removeFormula = (index: number) => setFormulas(formulas.filter((_, i) => i !== index));
+  const updateFormula = (index: number, value: string) => {
+    const updated = [...formulas];
+    updated[index] = value;
+    setFormulas(updated);
+  };
+
   const loadSuggestion = () => {
     const suggestion = getRandomSuggestion(category);
     setTitle(suggestion.title);
@@ -47,6 +56,7 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
     setSteps(suggestion.steps);
     setExpectedResults(suggestion.expectedResults);
     setSafetyNotes(suggestion.safetyNotes || '');
+    setFormulas(suggestion.formulas || []);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -58,7 +68,8 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
       materials: materials.filter(m => m.trim()),
       steps: steps.filter(s => s.trim()),
       expectedResults,
-      safetyNotes: safetyNotes || undefined
+      safetyNotes: safetyNotes || undefined,
+      formulas: formulas.filter(f => f.trim()).length > 0 ? formulas.filter(f => f.trim()) : undefined
     });
   };
 
@@ -158,6 +169,36 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
           <Button type="button" variant="outline" size="sm" onClick={addStep}>
             <Plus className="w-4 h-4 mr-2" />
             Add Step
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Formulas & Calculations (Optional)</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-sm text-muted-foreground mb-3">
+            Add any formulas or calculations needed for your experiment
+          </p>
+          {formulas.length > 0 ? (
+            formulas.map((formula, index) => (
+              <div key={index} className="flex gap-2">
+                <Input
+                  value={formula}
+                  onChange={(e) => updateFormula(index, e.target.value)}
+                  placeholder="e.g., F = ma or pH = -log[H+]"
+                  className="font-mono"
+                />
+                <Button type="button" variant="ghost" size="icon" onClick={() => removeFormula(index)}>
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+            ))
+          ) : null}
+          <Button type="button" variant="outline" size="sm" onClick={addFormula}>
+            <Plus className="w-4 h-4 mr-2" />
+            Add Formula
           </Button>
         </CardContent>
       </Card>

@@ -9,6 +9,7 @@ export interface Experiment {
   steps: string[];
   expectedResults: string;
   safetyNotes?: string;
+  formulas?: string[];
   createdAt: number;
 }
 
@@ -19,4 +20,5 @@ export interface ExperimentSuggestion {
   steps: string[];
   expectedResults: string;
   safetyNotes?: string;
+  formulas?: string[];
 }
