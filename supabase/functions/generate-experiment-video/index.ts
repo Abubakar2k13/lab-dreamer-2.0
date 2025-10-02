@@ -11,25 +11,40 @@ serve(async (req) => {
   }
 
   try {
-    const { step, stepNumber, category, materials } = await req.json();
+    const { title, steps, category, materials, currentStep } = await req.json();
     
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {
       throw new Error('LOVABLE_API_KEY is not configured');
     }
 
-    // Create detailed video prompt
-    const prompt = `Create a realistic scientific experiment demonstration video showing:
-Step ${stepNumber}: ${step}
+    // Create a detailed prompt for the current step visualization
+    const stepsText = steps.map((step: string, idx: number) => 
+      `${idx + 1}. ${step}`
+    ).join('\n');
 
-Category: ${category}
-Materials used: ${materials.join(', ')}
+    const prompt = `Create a professional scientific laboratory demonstration image for this ${category} experiment titled "${title}".
 
-Style: Professional laboratory demonstration, clear lighting, scientific accuracy, realistic camera work, smooth transitions. Show the actual experimental procedure in detail with proper lab equipment and techniques. Make it look like an educational science video.`;
+Showing Step ${currentStep}: ${steps[currentStep - 1]}
 
-    console.log('Generating video with prompt:', prompt);
+Full experiment steps for context:
+${stepsText}
 
-    // Use Hugging Face's CogVideoX model through Lovable AI Gateway
+Materials: ${materials.join(', ')}
+
+Requirements:
+- Professional laboratory setting
+- Demonstrate step ${currentStep} clearly and realistically
+- Show relevant scientific equipment and materials for this specific step
+- Realistic, photographic quality
+- Educational and professional presentation
+- Clear focus on the action being performed in step ${currentStep}
+
+Style: Photorealistic, professional educational science demonstration, well-lit laboratory environment`;
+
+    console.log('Generating visualization for step', currentStep);
+
+    // Use Lovable AI Gateway for image generation
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {

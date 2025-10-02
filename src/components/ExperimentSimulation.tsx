@@ -42,10 +42,11 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          step: experiment.steps[stepIndex],
-          stepNumber: stepIndex + 1,
+          title: experiment.title,
+          steps: experiment.steps,
           category: experiment.category,
-          materials: experiment.materials
+          materials: experiment.materials,
+          currentStep: stepIndex + 1
         })
       });
 

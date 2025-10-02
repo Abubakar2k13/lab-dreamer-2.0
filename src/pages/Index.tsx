@@ -7,12 +7,14 @@ import { ExperimentCard } from '@/components/ExperimentCard';
 import { ExperimentDetail } from '@/components/ExperimentDetail';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, FlaskConical } from 'lucide-react';
+import { ArrowLeft, FlaskConical, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
+import { useAuth } from '@/contexts/AuthContext';
 
 type View = 'home' | 'create' | 'library';
 
 const Index = () => {
+  const { signOut } = useAuth();
   const [view, setView] = useState<View>('home');
   const [selectedCategory, setSelectedCategory] = useState<ExperimentCategory | null>(null);
   const [experiments, setExperiments] = useState<Experiment[]>([]);
@@ -60,14 +62,20 @@ const Index = () => {
       <div className="container py-8">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-              <FlaskConical className="w-6 h-6 text-primary" />
+          <div className="flex items-center justify-between gap-3 mb-2">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                <FlaskConical className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-4xl font-bold">Scientific Experiment Builder</h1>
+                <p className="text-muted-foreground">Design and test your experiments virtually</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-4xl font-bold">Scientific Experiment Builder</h1>
-              <p className="text-muted-foreground">Design and test your experiments virtually</p>
-            </div>
+            <Button variant="ghost" onClick={signOut}>
+              <LogOut className="w-4 h-4 mr-2" />
+              Sign Out
+            </Button>
           </div>
         </div>
 
