@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.generate-experiment-visuals]
 verify_jwt = false
+
+[functions.generate-experiment-video]
+verify_jwt = false

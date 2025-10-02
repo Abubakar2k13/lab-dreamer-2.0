@@ -24,19 +24,19 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
   const [isPlaying, setIsPlaying] = useState(false);
   const [formulaInputs, setFormulaInputs] = useState<Record<string, string>>({});
   const [formulaResults, setFormulaResults] = useState<Record<string, string>>({});
-  const [stepImages, setStepImages] = useState<Record<number, string>>({});
-  const [loadingImage, setLoadingImage] = useState(false);
+  const [stepVideos, setStepVideos] = useState<Record<number, string>>({});
+  const [loadingVideo, setLoadingVideo] = useState(false);
   
   const color = categoryColors[experiment.category];
   const progress = ((currentStep + 1) / experiment.steps.length) * 100;
 
-  // Generate visual for current step
-  const generateStepVisual = async (stepIndex: number) => {
-    if (stepImages[stepIndex]) return; // Already generated
+  // Generate video for current step
+  const generateStepVideo = async (stepIndex: number) => {
+    if (stepVideos[stepIndex]) return; // Already generated
     
-    setLoadingImage(true);
+    setLoadingVideo(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-experiment-visuals`, {
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-experiment-video`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -51,12 +51,12 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
 
       if (response.ok) {
         const { imageUrl } = await response.json();
-        setStepImages(prev => ({ ...prev, [stepIndex]: imageUrl }));
+        setStepVideos(prev => ({ ...prev, [stepIndex]: imageUrl }));
       }
     } catch (error) {
-      console.error('Error generating visual:', error);
+      console.error('Error generating video:', error);
     } finally {
-      setLoadingImage(false);
+      setLoadingVideo(false);
     }
   };
 
@@ -87,7 +87,7 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
     if (currentStep < experiment.steps.length - 1) {
       const nextStep = currentStep + 1;
       setCurrentStep(nextStep);
-      generateStepVisual(nextStep);
+      generateStepVideo(nextStep);
     }
   };
 
@@ -97,9 +97,9 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
     }
   };
 
-  // Generate visual for first step on mount
+  // Generate video for first step on mount
   useState(() => {
-    generateStepVisual(0);
+    generateStepVideo(0);
   });
 
   const calculateFormula = (formula: string, index: number) => {
@@ -307,33 +307,33 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
             </div>
           </div>
 
-          {/* Current Step Display with Live Visual */}
+          {/* Current Step Display with Live Video */}
           <div className="space-y-4">
-            {/* Visual Demonstration */}
+            {/* Video Demonstration */}
             <div className="rounded-lg overflow-hidden border-2" style={{ borderColor: `${color}40` }}>
-              {loadingImage ? (
+              {loadingVideo ? (
                 <div className="aspect-video bg-muted flex items-center justify-center">
                   <div className="text-center space-y-3">
                     <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin mx-auto" style={{ borderColor: color, borderTopColor: 'transparent' }} />
-                    <p className="text-sm font-semibold" style={{ color }}>Generating Live Visual...</p>
+                    <p className="text-sm font-semibold" style={{ color }}>Generating Video...</p>
                   </div>
                 </div>
-              ) : stepImages[currentStep] ? (
-                <div className="relative aspect-video">
+              ) : stepVideos[currentStep] ? (
+                <div className="relative aspect-video bg-black">
                   <img 
-                    src={stepImages[currentStep]} 
-                    alt={`Step ${currentStep + 1} visualization`}
-                    className="w-full h-full object-cover"
+                    src={stepVideos[currentStep]} 
+                    alt={`Step ${currentStep + 1} demonstration`}
+                    className="w-full h-full object-contain"
                   />
                   <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                    <span className="text-white text-sm font-semibold">Live Demo</span>
+                    <span className="text-white text-sm font-semibold">AI Generated</span>
                   </div>
                 </div>
               ) : (
                 <div className="aspect-video bg-muted flex items-center justify-center">
-                  <Button onClick={() => generateStepVisual(currentStep)} style={{ backgroundColor: color }} className="text-white">
+                  <Button onClick={() => generateStepVideo(currentStep)} style={{ backgroundColor: color }} className="text-white">
                     <Play className="w-4 h-4 mr-2" />
-                    Generate Live Visual
+                    Generate Video
                   </Button>
                 </div>
               )}
