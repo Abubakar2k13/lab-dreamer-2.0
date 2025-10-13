@@ -39,6 +39,7 @@ const Index = () => {
     const updated = storage.addExperiment(newExperiment);
     setExperiments(updated);
     setView('library');
+    setSelectedExperiment(newExperiment); // Open details to show AI prediction immediately
     toast.success('Experiment created successfully!');
   };
 
