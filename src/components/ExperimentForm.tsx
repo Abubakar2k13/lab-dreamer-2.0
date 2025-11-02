@@ -4,11 +4,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Plus, X, Lightbulb } from 'lucide-react';
+import { Plus, X, Lightbulb, Atom } from 'lucide-react';
 import { ExperimentCategory, Experiment } from '@/types/experiment';
 import { getRandomSuggestion } from '@/lib/suggestions';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { PeriodicTable } from './PeriodicTable';
+import { Element } from '@/types/element';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 interface ExperimentFormProps {
   category: ExperimentCategory;
@@ -25,6 +28,8 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
   const [expectedResults, setExpectedResults] = useState('');
   const [safetyNotes, setSafetyNotes] = useState('');
   const [formulas, setFormulas] = useState<string[]>([]);
+  const [selectedElements, setSelectedElements] = useState<Element[]>([]);
+  const [showPeriodicTable, setShowPeriodicTable] = useState(false);
 
   const addMaterial = () => setMaterials([...materials, '']);
   const removeMaterial = (index: number) => setMaterials(materials.filter((_, i) => i !== index));
@@ -48,6 +53,18 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
     const updated = [...formulas];
     updated[index] = value;
     setFormulas(updated);
+  };
+
+  const handleElementSelect = (element: Element) => {
+    // Add element to materials if not already there
+    if (!materials.some(m => m.toLowerCase().includes(element.name.toLowerCase()))) {
+      const elementMaterial = `${element.name} (${element.symbol})`;
+      setMaterials([...materials.filter(m => m.trim()), elementMaterial, '']);
+    }
+    // Add to selected elements
+    if (!selectedElements.some(e => e.symbol === element.symbol)) {
+      setSelectedElements([...selectedElements, element]);
+    }
   };
 
   const loadSuggestion = () => {
@@ -201,6 +218,35 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
           <CardTitle>Materials Needed</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
+          {category === 'chemistry' && (
+            <Collapsible open={showPeriodicTable} onOpenChange={setShowPeriodicTable}>
+              <CollapsibleTrigger asChild>
+                <Button type="button" variant="outline" className="w-full mb-3">
+                  <Atom className="w-4 h-4 mr-2" />
+                  {showPeriodicTable ? 'Hide' : 'Show'} Periodic Table
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="space-y-3">
+                <div className="p-4 border rounded-lg bg-muted/50">
+                  <PeriodicTable 
+                    onSelectElement={handleElementSelect}
+                    selectedElements={selectedElements}
+                  />
+                </div>
+                {selectedElements.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    <span className="text-sm text-muted-foreground">Selected:</span>
+                    {selectedElements.map((el) => (
+                      <Badge key={el.symbol} variant="secondary">
+                        {el.name} ({el.symbol})
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </CollapsibleContent>
+            </Collapsible>
+          )}
+          
           {materials.map((material, index) => (
             <div key={index} className="flex gap-2">
               <Input
