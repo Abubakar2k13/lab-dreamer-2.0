@@ -5,6 +5,7 @@ import { CategoryCard } from '@/components/CategoryCard';
 import { ExperimentForm } from '@/components/ExperimentForm';
 import { ExperimentCard } from '@/components/ExperimentCard';
 import { ExperimentDetail } from '@/components/ExperimentDetail';
+import { ExperimentSearch } from '@/components/ExperimentSearch';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ArrowLeft, FlaskConical, LogOut } from 'lucide-react';
@@ -18,11 +19,14 @@ const Index = () => {
   const [view, setView] = useState<View>('home');
   const [selectedCategory, setSelectedCategory] = useState<ExperimentCategory | null>(null);
   const [experiments, setExperiments] = useState<Experiment[]>([]);
+  const [filteredExperiments, setFilteredExperiments] = useState<Experiment[]>([]);
   const [selectedExperiment, setSelectedExperiment] = useState<Experiment | null>(null);
   const [filterCategory, setFilterCategory] = useState<ExperimentCategory | 'all'>('all');
 
   useEffect(() => {
-    setExperiments(storage.getExperiments());
+    const loaded = storage.getExperiments();
+    setExperiments(loaded);
+    setFilteredExperiments(loaded);
   }, []);
 
   const handleCategorySelect = (category: ExperimentCategory) => {
@@ -38,6 +42,7 @@ const Index = () => {
     };
     const updated = storage.addExperiment(newExperiment);
     setExperiments(updated);
+    setFilteredExperiments(updated);
     setView('library');
     setSelectedExperiment(newExperiment); // Open details to show AI prediction immediately
     toast.success('Experiment created successfully!');
@@ -46,6 +51,7 @@ const Index = () => {
   const handleExperimentDelete = (id: string) => {
     const updated = storage.deleteExperiment(id);
     setExperiments(updated);
+    setFilteredExperiments(updated);
     toast.success('Experiment deleted');
   };
 
@@ -54,9 +60,13 @@ const Index = () => {
     setView('home');
   };
 
-  const filteredExperiments = filterCategory === 'all' 
-    ? experiments 
-    : experiments.filter(exp => exp.category === filterCategory);
+  const handleFilteredResults = (filtered: Experiment[]) => {
+    setFilteredExperiments(filtered);
+  };
+
+  const displayedExperiments = filterCategory === 'all' 
+    ? filteredExperiments 
+    : filteredExperiments.filter(exp => exp.category === filterCategory);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted">
@@ -132,7 +142,12 @@ const Index = () => {
                 </Tabs>
               </div>
 
-              {filteredExperiments.length === 0 ? (
+              <ExperimentSearch 
+                experiments={experiments}
+                onFilteredResults={handleFilteredResults}
+              />
+
+              {displayedExperiments.length === 0 ? (
                 <div className="text-center py-16">
                   <FlaskConical className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
                   <h3 className="text-xl font-semibold mb-2">No experiments yet</h3>
@@ -143,7 +158,7 @@ const Index = () => {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {filteredExperiments.map((experiment) => (
+                  {displayedExperiments.map((experiment) => (
                     <ExperimentCard
                       key={experiment.id}
                       experiment={experiment}

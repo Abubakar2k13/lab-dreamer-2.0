@@ -15,6 +15,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { PhysicsComponentSelector } from './PhysicsComponentSelector';
 import { PhysicsComponent } from '@/types/physicsComponent';
 import { PhysicsComponentDetail } from './PhysicsComponentDetail';
+import { BiologyComponentSelector } from './BiologyComponentSelector';
+import { BiologyComponent } from '@/types/biologyComponent';
+import { BiologyComponentDetail } from './BiologyComponentDetail';
 
 interface ExperimentFormProps {
   category: ExperimentCategory;
@@ -36,6 +39,9 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
   const [selectedPhysicsComponents, setSelectedPhysicsComponents] = useState<PhysicsComponent[]>([]);
   const [showPhysicsSelector, setShowPhysicsSelector] = useState(false);
   const [detailPhysicsComponent, setDetailPhysicsComponent] = useState<PhysicsComponent | null>(null);
+  const [selectedBiologyComponents, setSelectedBiologyComponents] = useState<BiologyComponent[]>([]);
+  const [showBiologySelector, setShowBiologySelector] = useState(false);
+  const [detailBiologyComponent, setDetailBiologyComponent] = useState<BiologyComponent | null>(null);
 
   const addMaterial = () => setMaterials([...materials, '']);
   const removeMaterial = (index: number) => setMaterials(materials.filter((_, i) => i !== index));
@@ -84,6 +90,18 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
           ? `${component.name} (${component.units})`
           : component.name;
         setMaterials([...materials.filter(m => m.trim()), componentMaterial, '']);
+      }
+    }
+  };
+
+  const handleBiologyComponentSelect = (component: BiologyComponent) => {
+    const isAlreadySelected = selectedBiologyComponents.some(c => c.id === component.id);
+    
+    if (!isAlreadySelected) {
+      setSelectedBiologyComponents([...selectedBiologyComponents, component]);
+      // Add to materials if not already there
+      if (!materials.some(m => m.toLowerCase().includes(component.name.toLowerCase()))) {
+        setMaterials([...materials.filter(m => m.trim()), component.name, '']);
       }
     }
   };
@@ -301,6 +319,40 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
               </CollapsibleContent>
             </Collapsible>
           )}
+
+          {category === 'biology' && (
+            <Collapsible open={showBiologySelector} onOpenChange={setShowBiologySelector}>
+              <CollapsibleTrigger asChild>
+                <Button type="button" variant="outline" className="w-full mb-3">
+                  <Atom className="w-4 h-4 mr-2" />
+                  {showBiologySelector ? 'Hide' : 'Show'} Biology Components
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="space-y-3">
+                <div className="p-4 border rounded-lg bg-muted/50">
+                  <BiologyComponentSelector 
+                    onSelectComponent={handleBiologyComponentSelect}
+                    selectedComponents={selectedBiologyComponents}
+                  />
+                </div>
+                {selectedBiologyComponents.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    <span className="text-sm text-muted-foreground">Selected:</span>
+                    {selectedBiologyComponents.map((comp) => (
+                      <Badge 
+                        key={comp.id} 
+                        variant="secondary"
+                        className="cursor-pointer hover:bg-primary/20"
+                        onClick={() => setDetailBiologyComponent(comp)}
+                      >
+                        {comp.name}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </CollapsibleContent>
+            </Collapsible>
+          )}
           
           {materials.map((material, index) => (
             <div key={index} className="flex gap-2">
@@ -428,6 +480,17 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
           onAddToExperiment={() => {
             handlePhysicsComponentSelect(detailPhysicsComponent);
             setDetailPhysicsComponent(null);
+          }}
+        />
+      )}
+
+      {detailBiologyComponent && (
+        <BiologyComponentDetail
+          component={detailBiologyComponent}
+          onClose={() => setDetailBiologyComponent(null)}
+          onAddToExperiment={() => {
+            handleBiologyComponentSelect(detailBiologyComponent);
+            setDetailBiologyComponent(null);
           }}
         />
       )}
