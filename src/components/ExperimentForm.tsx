@@ -12,6 +12,9 @@ import { useToast } from '@/hooks/use-toast';
 import { PeriodicTable } from './PeriodicTable';
 import { Element } from '@/types/element';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { PhysicsComponentSelector } from './PhysicsComponentSelector';
+import { PhysicsComponent } from '@/types/physicsComponent';
+import { PhysicsComponentDetail } from './PhysicsComponentDetail';
 
 interface ExperimentFormProps {
   category: ExperimentCategory;
@@ -30,6 +33,9 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
   const [formulas, setFormulas] = useState<string[]>([]);
   const [selectedElements, setSelectedElements] = useState<Element[]>([]);
   const [showPeriodicTable, setShowPeriodicTable] = useState(false);
+  const [selectedPhysicsComponents, setSelectedPhysicsComponents] = useState<PhysicsComponent[]>([]);
+  const [showPhysicsSelector, setShowPhysicsSelector] = useState(false);
+  const [detailPhysicsComponent, setDetailPhysicsComponent] = useState<PhysicsComponent | null>(null);
 
   const addMaterial = () => setMaterials([...materials, '']);
   const removeMaterial = (index: number) => setMaterials(materials.filter((_, i) => i !== index));
@@ -64,6 +70,21 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
     // Add to selected elements
     if (!selectedElements.some(e => e.symbol === element.symbol)) {
       setSelectedElements([...selectedElements, element]);
+    }
+  };
+
+  const handlePhysicsComponentSelect = (component: PhysicsComponent) => {
+    const isAlreadySelected = selectedPhysicsComponents.some(c => c.id === component.id);
+    
+    if (!isAlreadySelected) {
+      setSelectedPhysicsComponents([...selectedPhysicsComponents, component]);
+      // Add to materials if not already there
+      if (!materials.some(m => m.toLowerCase().includes(component.name.toLowerCase()))) {
+        const componentMaterial = component.units 
+          ? `${component.name} (${component.units})`
+          : component.name;
+        setMaterials([...materials.filter(m => m.trim()), componentMaterial, '']);
+      }
     }
   };
 
@@ -246,6 +267,40 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
               </CollapsibleContent>
             </Collapsible>
           )}
+
+          {category === 'physics' && (
+            <Collapsible open={showPhysicsSelector} onOpenChange={setShowPhysicsSelector}>
+              <CollapsibleTrigger asChild>
+                <Button type="button" variant="outline" className="w-full mb-3">
+                  <Atom className="w-4 h-4 mr-2" />
+                  {showPhysicsSelector ? 'Hide' : 'Show'} Physics Components
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="space-y-3">
+                <div className="p-4 border rounded-lg bg-muted/50">
+                  <PhysicsComponentSelector 
+                    onSelectComponent={handlePhysicsComponentSelect}
+                    selectedComponents={selectedPhysicsComponents}
+                  />
+                </div>
+                {selectedPhysicsComponents.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    <span className="text-sm text-muted-foreground">Selected:</span>
+                    {selectedPhysicsComponents.map((comp) => (
+                      <Badge 
+                        key={comp.id} 
+                        variant="secondary"
+                        className="cursor-pointer hover:bg-primary/20"
+                        onClick={() => setDetailPhysicsComponent(comp)}
+                      >
+                        {comp.name} {comp.symbol && `(${comp.symbol})`}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </CollapsibleContent>
+            </Collapsible>
+          )}
           
           {materials.map((material, index) => (
             <div key={index} className="flex gap-2">
@@ -365,6 +420,17 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
           Create Experiment
         </Button>
       </div>
+
+      {detailPhysicsComponent && (
+        <PhysicsComponentDetail
+          component={detailPhysicsComponent}
+          onClose={() => setDetailPhysicsComponent(null)}
+          onAddToExperiment={() => {
+            handlePhysicsComponentSelect(detailPhysicsComponent);
+            setDetailPhysicsComponent(null);
+          }}
+        />
+      )}
     </form>
   );
 }
