@@ -6,6 +6,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./contexts/AuthContext";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
+import FreeMode from "./pages/FreeMode";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,12 @@ const App = () => {
             path="/" 
             element={
               user ? <Index /> : <Navigate to="/auth" replace />
+            } 
+          />
+          <Route 
+            path="/free-mode" 
+            element={
+              user ? <FreeMode /> : <Navigate to="/auth" replace />
             } 
           />
           <Route 

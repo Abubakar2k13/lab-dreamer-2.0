@@ -8,9 +8,10 @@ import { ExperimentDetail } from '@/components/ExperimentDetail';
 import { ExperimentSearch } from '@/components/ExperimentSearch';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, FlaskConical, LogOut } from 'lucide-react';
+import { ArrowLeft, FlaskConical, LogOut, Flame } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
+import { Link } from 'react-router-dom';
 
 type View = 'home' | 'create' | 'library';
 
@@ -83,10 +84,18 @@ const Index = () => {
                 <p className="text-muted-foreground">Design and test your experiments virtually</p>
               </div>
             </div>
-            <Button variant="ghost" onClick={signOut}>
-              <LogOut className="w-4 h-4 mr-2" />
-              Sign Out
-            </Button>
+            <div className="flex gap-3">
+              <Link to="/free-mode">
+                <Button variant="outline">
+                  <Flame className="w-4 h-4 mr-2" />
+                  Free Mode
+                </Button>
+              </Link>
+              <Button variant="ghost" onClick={signOut}>
+                <LogOut className="w-4 h-4 mr-2" />
+                Sign Out
+              </Button>
+            </div>
           </div>
         </div>
 
