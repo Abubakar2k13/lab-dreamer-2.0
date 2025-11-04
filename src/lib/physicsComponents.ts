@@ -262,6 +262,245 @@ export const physicsComponents: PhysicsComponent[] = [
     applications: ['Heat engines', 'Phase changes', 'Climate control'],
     formulas: ['K = °C + 273.15', 'Q = mcΔT'],
     units: 'K, °C, °F'
+  },
+  {
+    id: 'heat',
+    name: 'Heat',
+    category: 'thermodynamics',
+    symbol: 'Q',
+    description: 'Energy transfer due to temperature difference',
+    properties: [
+      { name: 'Energy', defaultValue: 1000, min: 0, max: 100000, step: 100, unit: 'J' },
+      { name: 'Time', defaultValue: 10, min: 0.1, max: 100, step: 0.1, unit: 's' }
+    ],
+    applications: ['Cooking', 'Heating systems', 'Engines', 'Climate control'],
+    formulas: ['Q = mcΔT', 'Q = mL'],
+    units: 'J (Joules)'
+  },
+  
+  // Additional Forces
+  {
+    id: 'normal-force',
+    name: 'Normal Force',
+    category: 'forces',
+    symbol: 'N',
+    description: 'Support force perpendicular to surface',
+    properties: [
+      { name: 'Weight', defaultValue: 100, min: 0, max: 1000, step: 10, unit: 'N' },
+      { name: 'Angle', defaultValue: 0, min: 0, max: 90, step: 5, unit: '°' }
+    ],
+    applications: ['Friction calculations', 'Inclined planes', 'Support structures'],
+    formulas: ['N = mg cos(θ)', 'N = W - F'],
+    units: 'N (Newtons)'
+  },
+  {
+    id: 'centripetal',
+    name: 'Centripetal Force',
+    category: 'forces',
+    description: 'Force directing object toward center of circular path',
+    properties: [
+      { name: 'Mass', defaultValue: 1, min: 0.1, max: 100, step: 0.1, unit: 'kg' },
+      { name: 'Velocity', defaultValue: 10, min: 0, max: 100, step: 1, unit: 'm/s' },
+      { name: 'Radius', defaultValue: 5, min: 0.1, max: 50, step: 0.1, unit: 'm' }
+    ],
+    applications: ['Circular motion', 'Orbits', 'Amusement rides'],
+    formulas: ['F = mv²/r', 'F = mω²r'],
+    units: 'N (Newtons)'
+  },
+  
+  // Additional Energy
+  {
+    id: 'elastic',
+    name: 'Elastic Energy',
+    category: 'energy',
+    description: 'Stored energy in stretched or compressed objects',
+    properties: [
+      { name: 'Spring Constant', defaultValue: 100, min: 1, max: 10000, step: 10, unit: 'N/m' },
+      { name: 'Displacement', defaultValue: 0.1, min: 0, max: 2, step: 0.01, unit: 'm' }
+    ],
+    applications: ['Springs', 'Bungee jumping', 'Shock absorbers'],
+    formulas: ['E = ½kx²', 'F = -kx'],
+    units: 'J (Joules)'
+  },
+  {
+    id: 'sound',
+    name: 'Sound Energy',
+    category: 'energy',
+    description: 'Energy carried by sound waves',
+    properties: [
+      { name: 'Intensity', defaultValue: 60, min: 0, max: 140, step: 1, unit: 'dB' },
+      { name: 'Frequency', defaultValue: 440, min: 20, max: 20000, step: 10, unit: 'Hz' }
+    ],
+    applications: ['Acoustics', 'Music', 'Sonar', 'Medical ultrasound'],
+    formulas: ['I = P/A', 'β = 10 log(I/I₀)'],
+    units: 'J (Joules)'
+  },
+  
+  // Additional Circuits
+  {
+    id: 'battery',
+    name: 'Battery',
+    category: 'circuits',
+    symbol: 'V',
+    description: 'Source of electrical energy',
+    properties: [
+      { name: 'Voltage', defaultValue: 9, min: 1.5, max: 24, step: 1.5, unit: 'V' },
+      { name: 'Capacity', defaultValue: 1000, min: 100, max: 10000, step: 100, unit: 'mAh' }
+    ],
+    applications: ['Power source', 'Portable devices', 'Electric vehicles'],
+    formulas: ['E = VIt', 'P = VI'],
+    units: 'V (Volts)'
+  },
+  {
+    id: 'led',
+    name: 'LED',
+    category: 'circuits',
+    description: 'Light-emitting diode',
+    properties: [
+      { name: 'Forward Voltage', defaultValue: 2, min: 1.5, max: 4, step: 0.1, unit: 'V' },
+      { name: 'Current', defaultValue: 20, min: 1, max: 100, step: 1, unit: 'mA' }
+    ],
+    applications: ['Lighting', 'Displays', 'Indicators', 'Communications'],
+    formulas: ['R = (Vs - Vf)/I', 'P = VI'],
+    units: 'V/A'
+  },
+  
+  // Additional Optics
+  {
+    id: 'prism',
+    name: 'Prism',
+    category: 'optics',
+    description: 'Transparent object that disperses light',
+    properties: [
+      { name: 'Refractive Index', defaultValue: 1.5, min: 1, max: 3, step: 0.1, unit: 'n' },
+      { name: 'Angle', defaultValue: 60, min: 30, max: 90, step: 5, unit: '°' }
+    ],
+    applications: ['Spectroscopy', 'Dispersion', 'Light separation'],
+    formulas: ['n = sin(A+δ)/sin(A/2)', 'δ = (n-1)A'],
+    units: 'degrees'
+  },
+  {
+    id: 'diffraction',
+    name: 'Diffraction Grating',
+    category: 'optics',
+    description: 'Device with many slits for light interference',
+    properties: [
+      { name: 'Slit Spacing', defaultValue: 1, min: 0.1, max: 10, step: 0.1, unit: 'μm' },
+      { name: 'Wavelength', defaultValue: 550, min: 400, max: 700, step: 10, unit: 'nm' }
+    ],
+    applications: ['Spectroscopy', 'Wavelength measurement', 'Optical sensors'],
+    formulas: ['d sin(θ) = mλ', 'm = 0, ±1, ±2...'],
+    units: 'nm/μm'
+  },
+  
+  // Additional Motion
+  {
+    id: 'displacement',
+    name: 'Displacement',
+    category: 'motion',
+    symbol: 's',
+    description: 'Change in position with direction',
+    properties: [
+      { name: 'Initial Position', defaultValue: 0, min: -100, max: 100, step: 1, unit: 'm' },
+      { name: 'Final Position', defaultValue: 10, min: -100, max: 100, step: 1, unit: 'm' }
+    ],
+    applications: ['Position tracking', 'Navigation', 'Kinematics'],
+    formulas: ['s = v × t', 's = ut + ½at²'],
+    units: 'm (meters)'
+  },
+  {
+    id: 'angular-momentum',
+    name: 'Angular Momentum',
+    category: 'motion',
+    symbol: 'L',
+    description: 'Rotational momentum of spinning objects',
+    properties: [
+      { name: 'Moment of Inertia', defaultValue: 1, min: 0.1, max: 100, step: 0.1, unit: 'kg·m²' },
+      { name: 'Angular Velocity', defaultValue: 10, min: 0, max: 100, step: 1, unit: 'rad/s' }
+    ],
+    applications: ['Gyroscopes', 'Figure skating', 'Planetary motion'],
+    formulas: ['L = Iω', 'L = r × p'],
+    units: 'kg·m²/s'
+  },
+  
+  // Electromagnetism additions
+  {
+    id: 'electricity',
+    name: 'Electricity',
+    category: 'electromagnetism',
+    symbol: 'I',
+    description: 'Flow of electric charge',
+    properties: [
+      { name: 'Current', defaultValue: 1, min: 0, max: 20, step: 0.1, unit: 'A' },
+      { name: 'Voltage', defaultValue: 12, min: 0, max: 240, step: 1, unit: 'V' }
+    ],
+    applications: ['Power transmission', 'Electronics', 'Motors', 'Heating'],
+    formulas: ['I = V/R', 'P = VI'],
+    units: 'A (Amperes)'
+  },
+  {
+    id: 'magnetism',
+    name: 'Magnetism',
+    category: 'electromagnetism',
+    description: 'Force produced by magnets and currents',
+    properties: [
+      { name: 'Pole Strength', defaultValue: 1, min: 0, max: 10, step: 0.1, unit: 'A·m' },
+      { name: 'Distance', defaultValue: 0.1, min: 0.01, max: 10, step: 0.01, unit: 'm' }
+    ],
+    applications: ['Motors', 'Generators', 'Magnetic storage', 'MRI'],
+    formulas: ['F = qvB', 'B = μ₀I/2πr'],
+    units: 'T (Tesla)'
+  },
+  {
+    id: 'electromagnetic-wave',
+    name: 'Electromagnetic Wave',
+    category: 'electromagnetism',
+    description: 'Wave of electric and magnetic fields',
+    properties: [
+      { name: 'Frequency', defaultValue: 500, min: 1, max: 10000, step: 10, unit: 'THz' },
+      { name: 'Wavelength', defaultValue: 600, min: 1, max: 10000, step: 10, unit: 'nm' }
+    ],
+    applications: ['Light', 'Radio', 'X-rays', 'Communications'],
+    formulas: ['c = λf', 'E = hf'],
+    units: 'Hz/m'
+  },
+  {
+    id: 'light',
+    name: 'Light',
+    category: 'optics',
+    description: 'Visible electromagnetic radiation',
+    properties: [
+      { name: 'Intensity', defaultValue: 1000, min: 0, max: 100000, step: 100, unit: 'lux' },
+      { name: 'Wavelength', defaultValue: 550, min: 380, max: 750, step: 10, unit: 'nm' }
+    ],
+    applications: ['Vision', 'Photosynthesis', 'Photography', 'Solar energy'],
+    formulas: ['E = hc/λ', 'I = P/A'],
+    units: 'lux/nm'
+  },
+  {
+    id: 'neutron',
+    name: 'Neutron',
+    category: 'forces',
+    description: 'Neutral subatomic particle in nucleus',
+    properties: [
+      { name: 'Energy', defaultValue: 1, min: 0, max: 100, step: 0.1, unit: 'MeV' },
+      { name: 'Count', defaultValue: 1, min: 1, max: 1000, step: 1, unit: 'particles' }
+    ],
+    applications: ['Nuclear fission', 'Radiation therapy', 'Research'],
+    formulas: ['E = mc²', 'KE = ½mv²'],
+    units: 'MeV'
+  },
+  {
+    id: 'cold',
+    name: 'Cold',
+    category: 'thermodynamics',
+    description: 'Absence of heat energy',
+    properties: [
+      { name: 'Temperature', defaultValue: -20, min: -273, max: 0, step: 1, unit: '°C' }
+    ],
+    applications: ['Refrigeration', 'Cryogenics', 'Food preservation'],
+    formulas: ['Q = mcΔT', 'COP = Q/W'],
+    units: '°C'
   }
 ];
 

@@ -3,17 +3,20 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 import { CombinationArea } from '@/components/CombinationArea';
 import { CombinableItem } from '@/lib/combinations';
 import { elements } from '@/lib/elements';
+import { compounds } from '@/lib/compounds';
 import { physicsComponents } from '@/lib/physicsComponents';
 import { biologyComponents } from '@/lib/biologyComponents';
-import { ArrowLeft, Beaker, Atom, Dna } from 'lucide-react';
+import { ArrowLeft, Beaker, Atom, Dna, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function FreeMode() {
   const [item1, setItem1] = useState<CombinableItem | null>(null);
   const [item2, setItem2] = useState<CombinableItem | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleSelectItem = (item: CombinableItem) => {
     if (!item1) {
@@ -32,13 +35,21 @@ export default function FreeMode() {
     setItem2(null);
   };
 
-  // Convert elements to combinable items
-  const chemistryItems: CombinableItem[] = elements.map(el => ({
-    id: el.symbol,
-    name: el.name,
-    type: 'element',
-    emoji: '⚛️'
-  }));
+  // Convert elements and compounds to combinable items
+  const chemistryItems: CombinableItem[] = [
+    ...elements.map(el => ({
+      id: el.symbol,
+      name: el.name,
+      type: 'element' as const,
+      emoji: '⚛️'
+    })),
+    ...compounds.map(comp => ({
+      id: comp.id,
+      name: comp.name,
+      type: 'element' as const,
+      emoji: comp.emoji
+    }))
+  ];
 
   // Convert physics components to combinable items
   const physicsItems: CombinableItem[] = physicsComponents.map(comp => ({
@@ -55,6 +66,13 @@ export default function FreeMode() {
     type: 'biology',
     emoji: '🧬'
   }));
+
+  // Filter items based on search
+  const filterItems = (items: CombinableItem[]) => {
+    if (!searchQuery) return items;
+    const query = searchQuery.toLowerCase();
+    return items.filter(item => item.name.toLowerCase().includes(query));
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
@@ -81,6 +99,15 @@ export default function FreeMode() {
           <Card>
             <CardHeader>
               <CardTitle>Select Components to Combine</CardTitle>
+              <div className="flex items-center gap-2 mt-4">
+                <Search className="w-4 h-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search components..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="flex-1"
+                />
+              </div>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="chemistry" className="w-full">
@@ -101,7 +128,7 @@ export default function FreeMode() {
 
                 <TabsContent value="chemistry" className="mt-4">
                   <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 max-h-[400px] overflow-y-auto">
-                    {chemistryItems.map(item => (
+                    {filterItems(chemistryItems).map(item => (
                       <Button
                         key={item.id}
                         variant="outline"
@@ -117,7 +144,7 @@ export default function FreeMode() {
 
                 <TabsContent value="physics" className="mt-4">
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-[400px] overflow-y-auto">
-                    {physicsItems.map(item => (
+                    {filterItems(physicsItems).map(item => (
                       <Button
                         key={item.id}
                         variant="outline"
@@ -133,7 +160,7 @@ export default function FreeMode() {
 
                 <TabsContent value="biology" className="mt-4">
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-[400px] overflow-y-auto">
-                    {biologyItems.map(item => (
+                    {filterItems(biologyItems).map(item => (
                       <Button
                         key={item.id}
                         variant="outline"

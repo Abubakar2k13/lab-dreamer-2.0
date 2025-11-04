@@ -248,6 +248,234 @@ export const biologyComponents: BiologyComponent[] = [
     characteristics: ['Fatty acids', 'Hydrophobic', 'Long-term energy'],
     applications: ['Membranes', 'Energy storage', 'Signaling', 'Insulation'],
     relatedProcesses: ['Metabolism', 'Synthesis', 'Transport']
+  },
+  
+  // Additional Organisms
+  {
+    id: 'algae',
+    name: 'Algae',
+    category: 'organisms',
+    description: 'Simple photosynthetic organisms',
+    characteristics: ['Photosynthetic', 'Aquatic', 'Diverse forms'],
+    applications: ['Oxygen production', 'Biofuel', 'Food supplements', 'Bioindicators'],
+    relatedProcesses: ['Photosynthesis', 'Reproduction', 'Nutrient cycling']
+  },
+  {
+    id: 'bacteria',
+    name: 'Bacteria',
+    category: 'organisms',
+    description: 'Single-celled prokaryotic organisms',
+    characteristics: ['No nucleus', 'Cell wall', 'Rapid reproduction', 'Diverse metabolism'],
+    applications: ['Decomposition', 'Nitrogen fixation', 'Probiotics', 'Biotechnology'],
+    relatedProcesses: ['Binary fission', 'Conjugation', 'Fermentation']
+  },
+  {
+    id: 'virus',
+    name: 'Virus',
+    category: 'organisms',
+    description: 'Infectious agent requiring host cells',
+    characteristics: ['DNA or RNA', 'Protein coat', 'Non-living', 'Host-dependent'],
+    applications: ['Disease research', 'Gene therapy', 'Vaccines'],
+    relatedProcesses: ['Infection', 'Replication', 'Mutation']
+  },
+  {
+    id: 'fungi',
+    name: 'Fungi',
+    category: 'organisms',
+    description: 'Eukaryotic decomposers with chitinous walls',
+    characteristics: ['Chitin cell walls', 'Heterotrophic', 'Spore reproduction'],
+    applications: ['Decomposition', 'Antibiotics', 'Food production', 'Symbiosis'],
+    relatedProcesses: ['Decomposition', 'Sporulation', 'Mycorrhizae']
+  },
+  
+  // Additional Cells
+  {
+    id: 'golgi',
+    name: 'Golgi Apparatus',
+    category: 'cells',
+    description: 'Processes and packages proteins',
+    characteristics: ['Stacked membranes', 'Cis and trans faces', 'Vesicle formation'],
+    applications: ['Protein modification', 'Secretion', 'Lysosome formation'],
+    relatedProcesses: ['Glycosylation', 'Sorting', 'Vesicle transport']
+  },
+  {
+    id: 'lysosome',
+    name: 'Lysosome',
+    category: 'cells',
+    description: 'Digestive organelle with hydrolytic enzymes',
+    characteristics: ['Acidic interior', 'Hydrolytic enzymes', 'Membrane-bound'],
+    applications: ['Waste digestion', 'Cell defense', 'Autophagy'],
+    relatedProcesses: ['Digestion', 'Autophagy', 'Phagocytosis']
+  },
+  {
+    id: 'vacuole',
+    name: 'Vacuole',
+    category: 'cells',
+    description: 'Storage compartment in cells',
+    characteristics: ['Membrane-bound', 'Stores water/nutrients', 'Large in plants'],
+    applications: ['Storage', 'Turgor pressure', 'Waste disposal'],
+    relatedProcesses: ['Osmosis', 'Storage', 'Waste removal']
+  },
+  {
+    id: 'cytoplasm',
+    name: 'Cytoplasm',
+    category: 'cells',
+    description: 'Gel-like substance filling cells',
+    characteristics: ['Contains organelles', 'Cytosol', 'Site of metabolism'],
+    applications: ['Metabolic reactions', 'Transport', 'Support'],
+    relatedProcesses: ['Glycolysis', 'Protein synthesis', 'Transport']
+  },
+  {
+    id: 'centriole',
+    name: 'Centriole',
+    category: 'cells',
+    description: 'Organizes cell division',
+    characteristics: ['Cylindrical', 'Nine triplets', 'Forms spindle'],
+    applications: ['Cell division', 'Cilia/flagella formation'],
+    relatedProcesses: ['Mitosis', 'Meiosis', 'Spindle formation']
+  },
+  
+  // Additional Genetics
+  {
+    id: 'mutation',
+    name: 'Mutation',
+    category: 'genetics',
+    description: 'Change in DNA sequence',
+    characteristics: ['Point mutations', 'Insertions/deletions', 'Can be beneficial/harmful'],
+    applications: ['Evolution', 'Genetic diversity', 'Disease research'],
+    relatedProcesses: ['DNA replication', 'Natural selection', 'Genetic variation']
+  },
+  {
+    id: 'transcription-factor',
+    name: 'Transcription Factor',
+    category: 'genetics',
+    description: 'Protein regulating gene expression',
+    characteristics: ['DNA-binding', 'Regulatory', 'Signal response'],
+    applications: ['Gene regulation', 'Development', 'Cell differentiation'],
+    relatedProcesses: ['Transcription', 'Gene expression', 'Cell signaling']
+  },
+  
+  // Additional Anatomy
+  {
+    id: 'white-blood-cell',
+    name: 'White Blood Cell',
+    category: 'anatomy',
+    description: 'Immune system defender',
+    characteristics: ['Nucleus present', 'Various types', 'Mobile', 'Phagocytic'],
+    applications: ['Immune defense', 'Inflammation', 'Disease resistance'],
+    relatedProcesses: ['Phagocytosis', 'Antibody production', 'Inflammation']
+  },
+  {
+    id: 'stem-cell',
+    name: 'Stem Cell',
+    category: 'anatomy',
+    description: 'Undifferentiated cell with renewal capacity',
+    characteristics: ['Self-renewal', 'Differentiation potential', 'Pluripotent/multipotent'],
+    applications: ['Tissue repair', 'Regenerative medicine', 'Research'],
+    relatedProcesses: ['Differentiation', 'Self-renewal', 'Development']
+  },
+  {
+    id: 'heart',
+    name: 'Heart',
+    category: 'anatomy',
+    description: 'Muscular pump for circulation',
+    characteristics: ['Four chambers', 'Cardiac muscle', 'Rhythmic contraction'],
+    applications: ['Blood circulation', 'Oxygen delivery', 'Nutrient transport'],
+    relatedProcesses: ['Cardiac cycle', 'Blood pressure', 'Circulation']
+  },
+  {
+    id: 'lung',
+    name: 'Lung',
+    category: 'anatomy',
+    description: 'Organ for gas exchange',
+    characteristics: ['Alveoli', 'Large surface area', 'Thin membranes'],
+    applications: ['Respiration', 'Gas exchange', 'pH regulation'],
+    relatedProcesses: ['Breathing', 'Gas exchange', 'Ventilation']
+  },
+  
+  // Additional Ecology
+  {
+    id: 'food-chain',
+    name: 'Food Chain',
+    category: 'ecology',
+    description: 'Linear energy transfer sequence',
+    characteristics: ['Producers to consumers', 'Energy flow', 'Trophic levels'],
+    applications: ['Ecology studies', 'Conservation', 'Pest control'],
+    relatedProcesses: ['Energy transfer', 'Predation', 'Decomposition']
+  },
+  {
+    id: 'symbiosis',
+    name: 'Symbiosis',
+    category: 'ecology',
+    description: 'Close relationship between species',
+    characteristics: ['Mutualism/commensalism/parasitism', 'Long-term interaction'],
+    applications: ['Ecology', 'Evolution', 'Agriculture'],
+    relatedProcesses: ['Coevolution', 'Nutrient exchange', 'Protection']
+  },
+  {
+    id: 'carbon-cycle',
+    name: 'Carbon Cycle',
+    category: 'ecology',
+    description: 'Movement of carbon through ecosystem',
+    characteristics: ['Photosynthesis', 'Respiration', 'Decomposition', 'Fossil fuels'],
+    applications: ['Climate science', 'Carbon sequestration', 'Ecosystem management'],
+    relatedProcesses: ['Photosynthesis', 'Respiration', 'Decomposition']
+  },
+  
+  // Additional Biochemistry
+  {
+    id: 'nucleic-acid',
+    name: 'Nucleic Acid',
+    category: 'biochemistry',
+    description: 'DNA and RNA polymers',
+    characteristics: ['Nucleotides', 'Genetic information', 'Double or single strand'],
+    applications: ['Heredity', 'Protein synthesis', 'Biotechnology'],
+    relatedProcesses: ['Replication', 'Transcription', 'Translation']
+  },
+  {
+    id: 'hormone',
+    name: 'Hormone',
+    category: 'biochemistry',
+    description: 'Chemical messenger in body',
+    characteristics: ['Signaling molecules', 'Long-distance action', 'Specific receptors'],
+    applications: ['Growth', 'Metabolism', 'Reproduction', 'Homeostasis'],
+    relatedProcesses: ['Signal transduction', 'Gene expression', 'Metabolism']
+  },
+  {
+    id: 'antibody',
+    name: 'Antibody',
+    category: 'biochemistry',
+    description: 'Immune system protein',
+    characteristics: ['Y-shaped', 'Antigen-specific', 'Immunoglobulin'],
+    applications: ['Immune defense', 'Vaccines', 'Diagnostics', 'Therapy'],
+    relatedProcesses: ['Immune response', 'Antigen binding', 'Neutralization']
+  },
+  {
+    id: 'photosynthesis',
+    name: 'Photosynthesis',
+    category: 'biochemistry',
+    description: 'Process converting light to chemical energy',
+    characteristics: ['Light-dependent', 'Calvin cycle', 'Chlorophyll'],
+    applications: ['Energy production', 'Oxygen generation', 'Carbon fixation'],
+    relatedProcesses: ['Light reactions', 'Carbon fixation', 'ATP synthesis']
+  },
+  {
+    id: 'cellular-respiration',
+    name: 'Cellular Respiration',
+    category: 'biochemistry',
+    description: 'Process extracting energy from glucose',
+    characteristics: ['Glycolysis', 'Krebs cycle', 'Electron transport'],
+    applications: ['Energy production', 'Metabolism', 'ATP generation'],
+    relatedProcesses: ['Glycolysis', 'Krebs cycle', 'Electron transport']
+  },
+  {
+    id: 'substrate',
+    name: 'Substrate',
+    category: 'biochemistry',
+    description: 'Molecule acted upon by enzyme',
+    characteristics: ['Fits active site', 'Undergoes reaction', 'Specific to enzyme'],
+    applications: ['Enzymatic reactions', 'Metabolism', 'Drug targets'],
+    relatedProcesses: ['Enzyme-substrate binding', 'Catalysis', 'Product formation']
   }
 ];
 
