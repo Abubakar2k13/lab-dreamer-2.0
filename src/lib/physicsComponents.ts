@@ -86,6 +86,31 @@ export const physicsComponents: PhysicsComponent[] = [
     formulas: ['Q = mcΔT'],
     units: 'J (Joules)'
   },
+  {
+    id: 'heat',
+    name: 'Heat',
+    category: 'thermodynamics',
+    symbol: 'Q',
+    description: 'Transfer of thermal energy between systems',
+    properties: [
+      { name: 'Temperature', defaultValue: 100, min: 0, max: 1000, step: 10, unit: '°C' }
+    ],
+    applications: ['Cooking', 'Phase changes', 'Chemical reactions'],
+    formulas: ['Q = mcΔT'],
+    units: 'J (Joules)'
+  },
+  {
+    id: 'neutron',
+    name: 'Neutron',
+    category: 'forces',
+    description: 'Neutral subatomic particle used in nuclear reactions',
+    properties: [
+      { name: 'Energy', defaultValue: 1, min: 0, max: 100, step: 1, unit: 'MeV' }
+    ],
+    applications: ['Nuclear fission', 'Neutron scattering', 'Nuclear reactors'],
+    formulas: ['E = mc²'],
+    units: 'MeV'
+  },
   
   // Motion
   {

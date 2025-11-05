@@ -97,6 +97,33 @@ export const biologyComponents: BiologyComponent[] = [
     applications: ['Protein processing', 'Lipid synthesis', 'Calcium storage'],
     relatedProcesses: ['Protein folding', 'Lipid metabolism', 'Detoxification']
   },
+  {
+    id: 'hemoglobin',
+    name: 'Hemoglobin',
+    category: 'biochemistry',
+    description: 'Protein that carries oxygen in blood',
+    characteristics: ['Iron-containing', 'Four subunits', 'Cooperative binding'],
+    applications: ['Oxygen transport', 'Medical diagnostics', 'Blood diseases'],
+    relatedProcesses: ['Oxygen binding', 'Carbon dioxide transport', 'pH buffering']
+  },
+  {
+    id: 'neuron',
+    name: 'Neuron',
+    category: 'anatomy',
+    description: 'Nerve cell that transmits electrical signals',
+    characteristics: ['Dendrites', 'Axon', 'Synapse', 'Action potential'],
+    applications: ['Neural communication', 'Brain function', 'Nervous system'],
+    relatedProcesses: ['Action potential', 'Neurotransmission', 'Synaptic plasticity']
+  },
+  {
+    id: 'muscle',
+    name: 'Muscle Tissue',
+    category: 'anatomy',
+    description: 'Contractile tissue for movement',
+    characteristics: ['Actin and myosin', 'Striated', 'ATP-powered'],
+    applications: ['Movement', 'Exercise physiology', 'Medical research'],
+    relatedProcesses: ['Muscle contraction', 'ATP hydrolysis', 'Calcium signaling']
+  },
   
   // Genetics
   {

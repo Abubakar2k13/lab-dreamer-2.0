@@ -161,13 +161,68 @@ export const elements: Element[] = [
     uses: ['Cement', 'Lime', 'Dietary supplements', 'Steel production'],
     color: '#FFD93D'
   },
-  // Transition metals 21-30
+  {
+    number: 21, symbol: 'Sc', name: 'Scandium', atomicMass: 44.956, category: 'transition-metal',
+    electronConfiguration: '[Ar] 3d¹ 4s²', electronegativity: 1.36, meltingPoint: 1814, boilingPoint: 3109,
+    density: 2.989, discoveryYear: 1879, group: 3, period: 4, block: 'd',
+    description: 'Rare earth metal used in aerospace alloys',
+    uses: ['Aerospace alloys', 'Sports equipment', 'Mercury vapor lamps', 'Fuel cells'],
+    color: '#6BCB77'
+  },
+  {
+    number: 22, symbol: 'Ti', name: 'Titanium', atomicMass: 47.867, category: 'transition-metal',
+    electronConfiguration: '[Ar] 3d² 4s²', electronegativity: 1.54, meltingPoint: 1941, boilingPoint: 3560,
+    density: 4.506, discoveryYear: 1791, group: 4, period: 4, block: 'd',
+    description: 'Strong, lightweight metal with excellent corrosion resistance',
+    uses: ['Aircraft', 'Medical implants', 'Spacecraft', 'White pigment'],
+    color: '#6BCB77'
+  },
+  {
+    number: 23, symbol: 'V', name: 'Vanadium', atomicMass: 50.942, category: 'transition-metal',
+    electronConfiguration: '[Ar] 3d³ 4s²', electronegativity: 1.63, meltingPoint: 2183, boilingPoint: 3680,
+    density: 6.11, discoveryYear: 1801, group: 5, period: 4, block: 'd',
+    description: 'Used to strengthen steel alloys',
+    uses: ['Steel alloys', 'Springs', 'Tools', 'Nuclear reactors'],
+    color: '#6BCB77'
+  },
+  {
+    number: 24, symbol: 'Cr', name: 'Chromium', atomicMass: 51.996, category: 'transition-metal',
+    electronConfiguration: '[Ar] 3d⁵ 4s¹', electronegativity: 1.66, meltingPoint: 2180, boilingPoint: 2944,
+    density: 7.15, discoveryYear: 1797, group: 6, period: 4, block: 'd',
+    description: 'Shiny metal used for chrome plating',
+    uses: ['Stainless steel', 'Chrome plating', 'Pigments', 'Leather tanning'],
+    color: '#6BCB77'
+  },
+  {
+    number: 25, symbol: 'Mn', name: 'Manganese', atomicMass: 54.938, category: 'transition-metal',
+    electronConfiguration: '[Ar] 3d⁵ 4s²', electronegativity: 1.55, meltingPoint: 1519, boilingPoint: 2334,
+    density: 7.44, discoveryYear: 1774, group: 7, period: 4, block: 'd',
+    description: 'Essential for steel production and aluminum alloys',
+    uses: ['Steel production', 'Aluminum alloys', 'Batteries', 'Fertilizers'],
+    color: '#6BCB77'
+  },
   {
     number: 26, symbol: 'Fe', name: 'Iron', atomicMass: 56.845, category: 'transition-metal',
     electronConfiguration: '[Ar] 3d⁶ 4s²', electronegativity: 1.83, meltingPoint: 1811, boilingPoint: 3134,
     density: 7.874, discoveryYear: -1200, group: 8, period: 4, block: 'd',
     description: 'Most common element on Earth by mass',
     uses: ['Steel', 'Construction', 'Machinery', 'Hemoglobin'],
+    color: '#6BCB77'
+  },
+  {
+    number: 27, symbol: 'Co', name: 'Cobalt', atomicMass: 58.933, category: 'transition-metal',
+    electronConfiguration: '[Ar] 3d⁷ 4s²', electronegativity: 1.88, meltingPoint: 1768, boilingPoint: 3200,
+    density: 8.86, discoveryYear: 1735, group: 9, period: 4, block: 'd',
+    description: 'Magnetic metal used in batteries and alloys',
+    uses: ['Lithium-ion batteries', 'Magnets', 'Blue pigments', 'Superalloys'],
+    color: '#6BCB77'
+  },
+  {
+    number: 28, symbol: 'Ni', name: 'Nickel', atomicMass: 58.693, category: 'transition-metal',
+    electronConfiguration: '[Ar] 3d⁸ 4s²', electronegativity: 1.91, meltingPoint: 1728, boilingPoint: 3186,
+    density: 8.912, discoveryYear: 1751, group: 10, period: 4, block: 'd',
+    description: 'Corrosion-resistant metal used in coins and alloys',
+    uses: ['Stainless steel', 'Coins', 'Batteries', 'Electroplating'],
     color: '#6BCB77'
   },
   {
@@ -185,6 +240,38 @@ export const elements: Element[] = [
     description: 'Bluish-white metal used for galvanization',
     uses: ['Galvanization', 'Brass', 'Batteries', 'Dietary supplements'],
     color: '#6BCB77'
+  },
+  {
+    number: 31, symbol: 'Ga', name: 'Gallium', atomicMass: 69.723, category: 'post-transition-metal',
+    electronConfiguration: '[Ar] 3d¹⁰ 4s² 4p¹', electronegativity: 1.81, meltingPoint: 303, boilingPoint: 2477,
+    density: 5.907, discoveryYear: 1875, group: 13, period: 4, block: 'p',
+    description: 'Metal that melts in your hand',
+    uses: ['Semiconductors', 'LEDs', 'Thermometers', 'Solar panels'],
+    color: '#4D96FF'
+  },
+  {
+    number: 32, symbol: 'Ge', name: 'Germanium', atomicMass: 72.64, category: 'metalloid',
+    electronConfiguration: '[Ar] 3d¹⁰ 4s² 4p²', electronegativity: 2.01, meltingPoint: 1211, boilingPoint: 3106,
+    density: 5.323, discoveryYear: 1886, group: 14, period: 4, block: 'p',
+    description: 'Semiconductor used in electronics',
+    uses: ['Fiber optics', 'Solar cells', 'Infrared optics', 'Transistors'],
+    color: '#9B59B6'
+  },
+  {
+    number: 33, symbol: 'As', name: 'Arsenic', atomicMass: 74.922, category: 'metalloid',
+    electronConfiguration: '[Ar] 3d¹⁰ 4s² 4p³', electronegativity: 2.18, meltingPoint: 1090, boilingPoint: 887,
+    density: 5.776, discoveryYear: 1250, group: 15, period: 4, block: 'p',
+    description: 'Toxic metalloid used in semiconductors',
+    uses: ['Semiconductors', 'Pesticides', 'Wood preservatives', 'Alloys'],
+    color: '#9B59B6'
+  },
+  {
+    number: 34, symbol: 'Se', name: 'Selenium', atomicMass: 78.96, category: 'nonmetal',
+    electronConfiguration: '[Ar] 3d¹⁰ 4s² 4p⁴', electronegativity: 2.55, meltingPoint: 494, boilingPoint: 958,
+    density: 4.809, discoveryYear: 1817, group: 16, period: 4, block: 'p',
+    description: 'Essential trace element with photoelectric properties',
+    uses: ['Solar cells', 'Photocopiers', 'Glass decolorization', 'Nutritional supplements'],
+    color: '#95E1D3'
   },
   {
     number: 35, symbol: 'Br', name: 'Bromine', atomicMass: 79.904, category: 'halogen',
@@ -259,11 +346,35 @@ export const elements: Element[] = [
     color: '#E0BBE4'
   },
   {
+    number: 50, symbol: 'Sn', name: 'Tin', atomicMass: 118.71, category: 'post-transition-metal',
+    electronConfiguration: '[Kr] 4d¹⁰ 5s² 5p²', electronegativity: 1.96, meltingPoint: 505, boilingPoint: 2875,
+    density: 7.287, discoveryYear: -3000, group: 14, period: 5, block: 'p',
+    description: 'Silvery metal used in solder and coatings',
+    uses: ['Solder', 'Tin cans', 'Bronze', 'Organ pipes'],
+    color: '#4D96FF'
+  },
+  {
+    number: 78, symbol: 'Pt', name: 'Platinum', atomicMass: 195.084, category: 'transition-metal',
+    electronConfiguration: '[Xe] 4f¹⁴ 5d⁹ 6s¹', electronegativity: 2.28, meltingPoint: 2041, boilingPoint: 4098,
+    density: 21.46, discoveryYear: 1735, group: 10, period: 6, block: 'd',
+    description: 'Precious metal with excellent catalytic properties',
+    uses: ['Catalytic converters', 'Jewelry', 'Electronics', 'Medical devices'],
+    color: '#6BCB77'
+  },
+  {
     number: 92, symbol: 'U', name: 'Uranium', atomicMass: 238.029, category: 'actinide',
     electronConfiguration: '[Rn] 5f³ 6d¹ 7s²', electronegativity: 1.38, meltingPoint: 1405, boilingPoint: 4404,
     density: 18.95, discoveryYear: 1789, group: 3, period: 7, block: 'f',
     description: 'Radioactive element used for nuclear energy',
     uses: ['Nuclear power', 'Nuclear weapons', 'Radiometric dating', 'Glass coloring'],
+    color: '#DDA15E'
+  },
+  {
+    number: 94, symbol: 'Pu', name: 'Plutonium', atomicMass: 244, category: 'actinide',
+    electronConfiguration: '[Rn] 5f⁶ 7s²', electronegativity: 1.28, meltingPoint: 912, boilingPoint: 3505,
+    density: 19.84, discoveryYear: 1940, group: 3, period: 7, block: 'f',
+    description: 'Radioactive element used in nuclear weapons and reactors',
+    uses: ['Nuclear weapons', 'Nuclear reactors', 'Radioisotope thermoelectric generators', 'Research'],
     color: '#DDA15E'
   },
 ];
