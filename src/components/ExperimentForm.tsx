@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Plus, X, Lightbulb, Atom } from 'lucide-react';
 import { ExperimentCategory, Experiment } from '@/types/experiment';
 import { getRandomSuggestion } from '@/lib/suggestions';
+import { ExperimentTemplate } from '@/lib/experimentTemplates';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { PeriodicTable } from './PeriodicTable';
@@ -23,9 +24,10 @@ interface ExperimentFormProps {
   category: ExperimentCategory;
   onSubmit: (experiment: Omit<Experiment, 'id' | 'createdAt'>) => void;
   onCancel: () => void;
+  initialData?: ExperimentTemplate;
 }
 
-export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormProps) {
+export function ExperimentForm({ category, onSubmit, onCancel, initialData }: ExperimentFormProps) {
   const { toast } = useToast();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -42,6 +44,23 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
   const [selectedBiologyComponents, setSelectedBiologyComponents] = useState<BiologyComponent[]>([]);
   const [showBiologySelector, setShowBiologySelector] = useState(false);
   const [detailBiologyComponent, setDetailBiologyComponent] = useState<BiologyComponent | null>(null);
+
+  // Load template data if provided
+  useEffect(() => {
+    if (initialData) {
+      setTitle(initialData.title);
+      setDescription(initialData.description);
+      setMaterials(initialData.materials);
+      setSteps(initialData.steps);
+      setExpectedResults(initialData.expectedResults);
+      setSafetyNotes(initialData.safetyNotes);
+      setFormulas(initialData.formulas || []);
+      toast({
+        title: "Template Loaded",
+        description: "You can now customize this pre-validated experiment",
+      });
+    }
+  }, [initialData]);
 
   const addMaterial = () => setMaterials([...materials, '']);
   const removeMaterial = (index: number) => setMaterials(materials.filter((_, i) => i !== index));
@@ -214,13 +233,22 @@ export function ExperimentForm({ category, onSubmit, onCancel }: ExperimentFormP
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <h2 className="text-2xl font-bold">Create {category} experiment</h2>
+          <h2 className="text-2xl font-bold">
+            {initialData ? 'Customize Template' : 'Create'} {category} experiment
+          </h2>
           <Badge variant="outline" className="capitalize">{category}</Badge>
+          {initialData && (
+            <Badge className="bg-green-500/10 text-green-700 dark:text-green-400">
+              Pre-Validated
+            </Badge>
+          )}
         </div>
-        <Button type="button" variant="outline" size="sm" onClick={loadSuggestion}>
-          <Lightbulb className="w-4 h-4 mr-2" />
-          Get Suggestion
-        </Button>
+        {!initialData && (
+          <Button type="button" variant="outline" size="sm" onClick={loadSuggestion}>
+            <Lightbulb className="w-4 h-4 mr-2" />
+            Get Suggestion
+          </Button>
+        )}
       </div>
 
       <Card>

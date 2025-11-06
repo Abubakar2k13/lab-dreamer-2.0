@@ -6,14 +6,16 @@ import { ExperimentForm } from '@/components/ExperimentForm';
 import { ExperimentCard } from '@/components/ExperimentCard';
 import { ExperimentDetail } from '@/components/ExperimentDetail';
 import { ExperimentSearch } from '@/components/ExperimentSearch';
+import { TemplateLibrary } from '@/components/TemplateLibrary';
+import { ExperimentTemplate } from '@/lib/experimentTemplates';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, FlaskConical, LogOut, Flame } from 'lucide-react';
+import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from 'react-router-dom';
 
-type View = 'home' | 'create' | 'library';
+type View = 'home' | 'create' | 'library' | 'templates';
 
 const Index = () => {
   const { signOut } = useAuth();
@@ -23,6 +25,7 @@ const Index = () => {
   const [filteredExperiments, setFilteredExperiments] = useState<Experiment[]>([]);
   const [selectedExperiment, setSelectedExperiment] = useState<Experiment | null>(null);
   const [filterCategory, setFilterCategory] = useState<ExperimentCategory | 'all'>('all');
+  const [selectedTemplate, setSelectedTemplate] = useState<ExperimentTemplate | null>(null);
 
   useEffect(() => {
     const loaded = storage.getExperiments();
@@ -63,6 +66,12 @@ const Index = () => {
 
   const handleFilteredResults = (filtered: Experiment[]) => {
     setFilteredExperiments(filtered);
+  };
+
+  const handleTemplateSelect = (template: ExperimentTemplate) => {
+    setSelectedTemplate(template);
+    setSelectedCategory(template.category);
+    setView('create');
   };
 
   const displayedExperiments = filterCategory === 'all' 
@@ -112,8 +121,12 @@ const Index = () => {
         {/* Home View */}
         {view === 'home' && (
           <Tabs defaultValue="create" className="space-y-6">
-            <TabsList className="grid w-full max-w-md grid-cols-2">
+            <TabsList className="grid w-full max-w-2xl grid-cols-3">
               <TabsTrigger value="create">Create Experiment</TabsTrigger>
+              <TabsTrigger value="templates">
+                <BookTemplate className="w-4 h-4 mr-2" />
+                Templates
+              </TabsTrigger>
               <TabsTrigger value="library">
                 My Library ({experiments.length})
               </TabsTrigger>
@@ -123,7 +136,7 @@ const Index = () => {
               <div>
                 <h2 className="text-2xl font-bold mb-2">Choose a Category</h2>
                 <p className="text-muted-foreground mb-6">
-                  Select a scientific discipline to begin designing your experiment
+                  Select a scientific discipline to begin designing your experiment from scratch
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -131,6 +144,13 @@ const Index = () => {
                 <CategoryCard category="chemistry" onClick={() => handleCategorySelect('chemistry')} />
                 <CategoryCard category="physics" onClick={() => handleCategorySelect('physics')} />
               </div>
+            </TabsContent>
+
+            <TabsContent value="templates" className="space-y-6">
+              <TemplateLibrary 
+                onSelectTemplate={handleTemplateSelect}
+                onBack={() => {}}
+              />
             </TabsContent>
 
             <TabsContent value="library" className="space-y-6">
@@ -187,6 +207,7 @@ const Index = () => {
             category={selectedCategory}
             onSubmit={handleExperimentCreate}
             onCancel={handleBack}
+            initialData={selectedTemplate || undefined}
           />
         )}
 
