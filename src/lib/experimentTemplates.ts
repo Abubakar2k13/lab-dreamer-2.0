@@ -16,6 +16,9 @@ export interface ExperimentTemplate {
   ageRange: string;
   learningObjectives: string[];
   preValidation: ExperimentValidation;
+  isSaved?: boolean;
+  isShared?: boolean;
+  shareToken?: string;
 }
 
 export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[]> = {

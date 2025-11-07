@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import FreeMode from "./pages/FreeMode";
 import NotFound from "./pages/NotFound";
+import SharedTemplate from "./pages/SharedTemplate";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const App = () => {
               user ? <Navigate to="/" replace /> : <Auth />
             } 
           />
+          <Route path="/shared/:shareToken" element={<SharedTemplate />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </TooltipProvider>

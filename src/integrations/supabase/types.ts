@@ -14,7 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      saved_templates: {
+        Row: {
+          age_range: string
+          category: string
+          created_at: string
+          description: string
+          difficulty: string
+          duration: string
+          expected_results: string
+          formulas: Json | null
+          id: string
+          is_shared: boolean
+          learning_objectives: Json
+          materials: Json
+          pre_validation: Json
+          safety_notes: string
+          share_token: string | null
+          steps: Json
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          age_range: string
+          category: string
+          created_at?: string
+          description: string
+          difficulty: string
+          duration: string
+          expected_results: string
+          formulas?: Json | null
+          id?: string
+          is_shared?: boolean
+          learning_objectives?: Json
+          materials?: Json
+          pre_validation: Json
+          safety_notes: string
+          share_token?: string | null
+          steps?: Json
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          age_range?: string
+          category?: string
+          created_at?: string
+          description?: string
+          difficulty?: string
+          duration?: string
+          expected_results?: string
+          formulas?: Json | null
+          id?: string
+          is_shared?: boolean
+          learning_objectives?: Json
+          materials?: Json
+          pre_validation?: Json
+          safety_notes?: string
+          share_token?: string | null
+          steps?: Json
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
