@@ -6,12 +6,24 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { FlaskConical } from 'lucide-react';
+import { FlaskConical, UserCircle, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 import { z } from 'zod';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 const emailSchema = z.string().email('Invalid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
+
+// Guest mode storage key
+const GUEST_MODE_KEY = 'guest-mode-active';
+
+export const isGuestMode = () => localStorage.getItem(GUEST_MODE_KEY) === 'true';
+
+export const clearGuestData = () => {
+  localStorage.removeItem(GUEST_MODE_KEY);
+  localStorage.removeItem('scientific-experiments');
+  localStorage.removeItem('guest-experiments');
+};
 
 const Auth = () => {
   const [email, setEmail] = useState('');
@@ -47,6 +59,8 @@ const Auth = () => {
         });
         
         if (error) throw error;
+        // Clear any guest data when signing in with real account
+        clearGuestData();
         toast.success('Signed in successfully!');
         navigate('/');
       }
@@ -63,6 +77,14 @@ const Auth = () => {
     }
   };
 
+  const handleGuestMode = () => {
+    // Set guest mode flag
+    localStorage.setItem(GUEST_MODE_KEY, 'true');
+    toast.success('Welcome, Guest! Your experiments will be saved locally.', {
+      description: 'Warning: Logging out will delete all your work!'
+    });
+    navigate('/');
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted flex items-center justify-center p-4">
@@ -78,7 +100,7 @@ const Auth = () => {
             <CardDescription>Sign in to your account or create a new one</CardDescription>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
           <Tabs defaultValue="signin" className="space-y-4">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="signin">Sign In</TabsTrigger>
@@ -149,6 +171,34 @@ const Auth = () => {
               </Button>
             </TabsContent>
           </Tabs>
+
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2 text-muted-foreground">Or</span>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={handleGuestMode}
+              disabled={loading}
+            >
+              <UserCircle className="w-4 h-4 mr-2" />
+              Continue as Guest
+            </Button>
+            
+            <Alert variant="destructive" className="bg-destructive/10 border-destructive/30">
+              <AlertTriangle className="h-4 w-4" />
+              <AlertDescription className="text-xs">
+                Guest mode stores data locally. <strong>Logging out will permanently delete all your experiments!</strong>
+              </AlertDescription>
+            </Alert>
+          </div>
         </CardContent>
       </Card>
     </div>
