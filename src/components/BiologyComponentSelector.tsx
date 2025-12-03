@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { BiologyComponent, BiologyCategory } from '@/types/biologyComponent';
-import { searchBiologyComponents, getComponentsByCategory } from '@/lib/biologyComponents';
+import { searchBiologyComponents, getBiologyComponentsByCategory } from '@/lib/biologyComponents';
 import { Search, Microscope, Dna, Heart, TreePine, Beaker } from 'lucide-react';
 
 interface BiologyComponentSelectorProps {
@@ -43,9 +43,9 @@ export function BiologyComponentSelector({ onSelectComponent, selectedComponents
   ];
 
   const filteredComponents = searchQuery
-    ? searchBiologyComponents(searchQuery, selectedCategory || undefined)
+    ? searchBiologyComponents(searchQuery).filter(c => !selectedCategory || c.category === selectedCategory)
     : selectedCategory
-    ? getComponentsByCategory(selectedCategory)
+    ? getBiologyComponentsByCategory(selectedCategory)
     : [];
 
   const isSelected = (component: BiologyComponent) => 

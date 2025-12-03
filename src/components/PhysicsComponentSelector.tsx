@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { PhysicsComponent, PhysicsCategory } from '@/types/physicsComponent';
-import { searchPhysicsComponents, getComponentsByCategory } from '@/lib/physicsComponents';
+import { searchPhysicsComponents, getPhysicsComponentsByCategory } from '@/lib/physicsComponents';
 import { Search, Zap, Gauge, Wind, Activity, Lightbulb, Droplets } from 'lucide-react';
 
 interface PhysicsComponentSelectorProps {
@@ -47,9 +47,9 @@ export function PhysicsComponentSelector({ onSelectComponent, selectedComponents
   ];
 
   const filteredComponents = searchQuery
-    ? searchPhysicsComponents(searchQuery, selectedCategory || undefined)
+    ? searchPhysicsComponents(searchQuery).filter(c => !selectedCategory || c.category === selectedCategory)
     : selectedCategory
-    ? getComponentsByCategory(selectedCategory)
+    ? getPhysicsComponentsByCategory(selectedCategory)
     : [];
 
   const isSelected = (component: PhysicsComponent) => 

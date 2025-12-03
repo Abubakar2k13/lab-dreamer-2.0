@@ -2,11 +2,13 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
+import { clearGuestData, isGuestMode } from '@/pages/Auth';
 
 interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
+  isGuest: boolean;
   signOut: () => Promise<void>;
 }
 
@@ -16,15 +18,23 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isGuest, setIsGuest] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Check if guest mode is active
+    setIsGuest(isGuestMode());
+
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);
+        // If user signs in, they're not a guest
+        if (session?.user) {
+          setIsGuest(false);
+        }
       }
     );
 
@@ -39,12 +49,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   const signOut = async () => {
+    // If guest mode, clear all guest data
+    if (isGuest) {
+      clearGuestData();
+      setIsGuest(false);
+    }
+    
     await supabase.auth.signOut();
     navigate('/auth');
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signOut }}>
+    <AuthContext.Provider value={{ user, session, loading, isGuest, signOut }}>
       {children}
     </AuthContext.Provider>
   );
