@@ -24,6 +24,269 @@ export interface ExperimentTemplate {
 export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[]> = {
   chemistry: [
     {
+      id: 'chem-baking-soda-volcano',
+      title: 'Baking Soda Volcano Eruption',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '20 minutes',
+      ageRange: '6-12 years',
+      learningObjectives: [
+        'Understand acid-base reactions',
+        'Observe gas production',
+        'Learn about chemical reactions'
+      ],
+      description: 'Create a classic volcanic eruption using baking soda and vinegar to demonstrate acid-base reactions.',
+      materials: [
+        'Baking soda (2 tablespoons)',
+        'Vinegar (1/2 cup)',
+        'Dish soap (few drops)',
+        'Food coloring',
+        'Container or bottle',
+        'Tray to catch overflow'
+      ],
+      steps: [
+        'Place container on tray to catch overflow.',
+        'Add 2 tablespoons of baking soda to container.',
+        'Add few drops of dish soap and food coloring.',
+        'Pour vinegar into container.',
+        'Observe the eruption as CO₂ gas is produced.',
+        'Discuss what happened chemically.'
+      ],
+      expectedResults: 'Vigorous fizzing and foaming as CO₂ gas is released. The soap helps create dramatic foam. The reaction produces sodium acetate, water, and carbon dioxide.',
+      safetyNotes: 'Perform in well-ventilated area. Keep away from eyes. Clean spills promptly.',
+      formulas: ['NaHCO₃ + CH₃COOH → NaCH₃COO + H₂O + CO₂'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Dramatic fizzing reaction producing carbon dioxide gas, creating volcanic eruption effect.',
+        comparedToExpected: 'Results match expectations perfectly.',
+        stepByStepPredictions: [
+          'Vinegar (acid) contacts baking soda (base)',
+          'Acid-base neutralization occurs',
+          'CO₂ gas is produced rapidly',
+          'Soap creates foam from the gas',
+          'Foam overflows like lava'
+        ],
+        corrections: [],
+        safetyWarnings: ['Keep away from eyes'],
+        improvements: ['Add more soap for bigger eruption', 'Try warm vinegar for faster reaction'],
+        materialAnalysis: 'Common household items, completely safe.',
+        formulaValidation: 'Equation correctly shows acid-base neutralization producing CO₂.'
+      }
+    },
+    {
+      id: 'chem-invisible-ink',
+      title: 'Invisible Ink with Lemon Juice',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '25 minutes',
+      ageRange: '8-14 years',
+      learningObjectives: [
+        'Learn about oxidation reactions',
+        'Understand heat-activated chemical changes',
+        'Explore organic chemistry basics'
+      ],
+      description: 'Create secret messages using lemon juice that only appear when heated.',
+      materials: [
+        'Lemon juice (fresh or bottled)',
+        'White paper',
+        'Cotton swab or brush',
+        'Heat source (lamp or iron)',
+        'Small bowl'
+      ],
+      steps: [
+        'Pour lemon juice into small bowl.',
+        'Dip cotton swab into lemon juice.',
+        'Write message on white paper.',
+        'Let the paper dry completely (invisible).',
+        'Apply heat carefully using lamp or iron.',
+        'Watch message appear in brown color.'
+      ],
+      expectedResults: 'Message remains invisible until heated. Heat causes oxidation of citric acid, turning it brown and revealing the message.',
+      safetyNotes: 'Adult supervision required with heat source. Do not overheat paper.',
+      formulas: ['C₆H₈O₇ + O₂ + heat → oxidized products (brown)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 90,
+        actualOutcome: 'Heat oxidizes citric acid in lemon juice, creating brown compounds that reveal the message.',
+        comparedToExpected: 'Works as expected when proper heat is applied.',
+        stepByStepPredictions: [
+          'Lemon juice contains citric acid',
+          'Writing dries clear on paper',
+          'Heat causes oxidation of organic acids',
+          'Oxidized compounds are brown/black',
+          'Message becomes visible'
+        ],
+        corrections: [],
+        safetyWarnings: ['Use heat carefully', 'Do not leave paper unattended near heat'],
+        improvements: ['Try milk or onion juice as alternatives'],
+        materialAnalysis: 'Safe household materials.',
+        formulaValidation: 'Oxidation reaction is simplified but accurate in principle.'
+      }
+    },
+    {
+      id: 'chem-crystal-growing',
+      title: 'Growing Sugar Crystals',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '7-14 days',
+      ageRange: '8-16 years',
+      learningObjectives: [
+        'Understand supersaturation',
+        'Learn about crystal formation',
+        'Practice patience in science'
+      ],
+      description: 'Grow beautiful sugar crystals by creating a supersaturated solution.',
+      materials: [
+        'Sugar (3 cups)',
+        'Water (1 cup)',
+        'Glass jar',
+        'Wooden stick or string',
+        'Food coloring (optional)',
+        'Pencil'
+      ],
+      steps: [
+        'Heat water to boiling.',
+        'Slowly add sugar, stirring until dissolved (supersaturated).',
+        'Add food coloring if desired.',
+        'Pour into glass jar and let cool slightly.',
+        'Suspend stick/string from pencil into solution.',
+        'Place in undisturbed location.',
+        'Check daily for crystal growth over 1-2 weeks.'
+      ],
+      expectedResults: 'Large sugar crystals form on the stick as water evaporates and solution becomes more concentrated, forcing sugar out of solution.',
+      safetyNotes: 'Adult supervision with hot water. Handle carefully.',
+      formulas: ['Saturation point increases with temperature', 'Crystal growth: nucleation → growth'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 94,
+        actualOutcome: 'Crystals grow slowly as supersaturated solution deposits sugar on nucleation sites.',
+        comparedToExpected: 'Results depend on patience and stable conditions.',
+        stepByStepPredictions: [
+          'Hot water dissolves more sugar than cold',
+          'Cooling creates supersaturated solution',
+          'Sugar deposits on string/stick (nucleation sites)',
+          'Crystals grow larger over time',
+          'Evaporation accelerates growth'
+        ],
+        corrections: [],
+        safetyWarnings: ['Careful with boiling water'],
+        improvements: ['Try different colors', 'Compare salt vs sugar crystals'],
+        materialAnalysis: 'Common kitchen ingredients.',
+        formulaValidation: 'Crystallization principles correctly described.'
+      }
+    },
+    {
+      id: 'chem-density-tower',
+      title: 'Liquid Density Tower',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '8-14 years',
+      learningObjectives: [
+        'Understand density differences',
+        'Learn about liquid layering',
+        'Observe immiscible liquids'
+      ],
+      description: 'Create a colorful tower of liquids that stack based on their different densities.',
+      materials: [
+        'Honey',
+        'Corn syrup',
+        'Dish soap',
+        'Water (colored)',
+        'Vegetable oil',
+        'Rubbing alcohol (colored)',
+        'Tall clear container'
+      ],
+      steps: [
+        'Pour honey slowly into container.',
+        'Tilt container and add corn syrup down the side.',
+        'Add dish soap the same way.',
+        'Add colored water carefully.',
+        'Pour vegetable oil down the side.',
+        'Finally add colored rubbing alcohol.',
+        'Observe the distinct layers.'
+      ],
+      expectedResults: 'Each liquid forms a distinct layer based on density. Denser liquids sink, less dense float. Immiscible liquids maintain separation.',
+      safetyNotes: 'Do not drink any liquids. Rubbing alcohol is flammable - keep away from flames.',
+      formulas: ['Density = mass/volume', 'Buoyancy: less dense floats on more dense'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 96,
+        actualOutcome: 'Clear visible layers form based on density differences.',
+        comparedToExpected: 'Works beautifully when liquids added slowly.',
+        stepByStepPredictions: [
+          'Honey sinks to bottom (densest)',
+          'Each liquid floats on denser liquid below',
+          'Immiscible liquids maintain distinct boundaries',
+          'Oil and water naturally separate',
+          'Final tower shows density gradient'
+        ],
+        corrections: [],
+        safetyWarnings: ['Keep rubbing alcohol away from heat/flames'],
+        improvements: ['Drop small objects to see where they float'],
+        materialAnalysis: 'Household items with varying densities.',
+        formulaValidation: 'Density formula and buoyancy principles correctly applied.'
+      }
+    },
+    {
+      id: 'chem-slime-polymer',
+      title: 'Making Polymer Slime',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '20 minutes',
+      ageRange: '8-14 years',
+      learningObjectives: [
+        'Learn about polymers',
+        'Understand cross-linking',
+        'Observe non-Newtonian fluids'
+      ],
+      description: 'Create stretchy slime by cross-linking PVA glue with borax to form a polymer network.',
+      materials: [
+        'White PVA glue (4 oz)',
+        'Borax powder (1 tsp)',
+        'Water (1 cup)',
+        'Food coloring',
+        'Two bowls',
+        'Mixing spoon'
+      ],
+      steps: [
+        'In bowl 1, mix 1 tsp borax with 1 cup warm water until dissolved.',
+        'In bowl 2, pour 4 oz of glue.',
+        'Add food coloring to glue and mix.',
+        'Slowly add borax solution to glue while stirring.',
+        'Keep mixing as slime forms.',
+        'Knead with hands until smooth.',
+        'Test slime properties - stretch, bounce, flow.'
+      ],
+      expectedResults: 'Slime forms as borax cross-links the PVA polymer chains. Result is stretchy, bouncy, and exhibits non-Newtonian behavior.',
+      safetyNotes: 'Do not eat slime. Wash hands after playing. Borax can irritate eyes.',
+      formulas: ['PVA + Borate ions → Cross-linked polymer network'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 93,
+        actualOutcome: 'Successful polymer cross-linking creates classic slime texture.',
+        comparedToExpected: 'Results match expectations when ratios are correct.',
+        stepByStepPredictions: [
+          'PVA glue contains long polymer chains',
+          'Borax provides borate ions',
+          'Borate ions form bridges between polymer chains',
+          'Cross-linking creates gel network',
+          'Result is non-Newtonian fluid'
+        ],
+        corrections: [],
+        safetyWarnings: ['Keep away from eyes', 'Do not ingest'],
+        improvements: ['Add glitter', 'Try different glue-to-borax ratios'],
+        materialAnalysis: 'Common craft supplies.',
+        formulaValidation: 'Cross-linking mechanism correctly described.'
+      }
+    },
+    {
       id: 'chem-acid-base-1',
       title: 'Acid-Base Indicator with Red Cabbage',
       category: 'chemistry',
@@ -198,6 +461,216 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
     }
   ],
   physics: [
+    {
+      id: 'phys-balloon-rocket',
+      title: 'Balloon Rocket - Newton\'s Third Law',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '20 minutes',
+      ageRange: '6-12 years',
+      learningObjectives: [
+        'Understand action-reaction forces',
+        'Learn Newton\'s Third Law',
+        'Observe thrust propulsion'
+      ],
+      description: 'Demonstrate Newton\'s Third Law by creating a balloon-powered rocket on a string.',
+      materials: [
+        'Balloon',
+        'String (5-10 meters)',
+        'Drinking straw',
+        'Tape',
+        'Two chairs or posts'
+      ],
+      steps: [
+        'Tie string between two chairs, keeping it taut.',
+        'Thread straw onto string.',
+        'Blow up balloon and pinch neck (don\'t tie).',
+        'Tape balloon to straw.',
+        'Release balloon and watch it rocket along string.',
+        'Measure distance traveled.',
+        'Repeat with different balloon sizes.'
+      ],
+      expectedResults: 'Balloon shoots along string as air escapes backward. Demonstrates action (air exits) creates reaction (balloon moves forward).',
+      safetyNotes: 'Supervise young children with balloons (choking hazard).',
+      formulas: ['F(action) = -F(reaction)', 'Momentum: p = mv'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 96,
+        actualOutcome: 'Clear demonstration of Newton\'s Third Law with visible thrust effect.',
+        comparedToExpected: 'Works reliably with proper setup.',
+        stepByStepPredictions: [
+          'Air pressure inside balloon is high',
+          'Released air accelerates backward',
+          'Reaction force pushes balloon forward',
+          'Balloon travels until air is exhausted',
+          'Larger balloons travel further'
+        ],
+        corrections: [],
+        safetyWarnings: ['Balloon pieces can be choking hazard'],
+        improvements: ['Race multiple rockets', 'Add fins to balloon'],
+        materialAnalysis: 'Simple household items.',
+        formulaValidation: 'Newton\'s Third Law correctly applied.'
+      }
+    },
+    {
+      id: 'phys-static-electricity',
+      title: 'Static Electricity with Balloons',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '15 minutes',
+      ageRange: '6-12 years',
+      learningObjectives: [
+        'Understand static charge',
+        'Learn about electron transfer',
+        'Observe attractive forces'
+      ],
+      description: 'Explore static electricity by charging balloons and observing their attraction to neutral objects.',
+      materials: [
+        'Balloon',
+        'Wool sweater or hair',
+        'Small paper pieces',
+        'Empty aluminum can',
+        'Wall'
+      ],
+      steps: [
+        'Blow up balloon and tie.',
+        'Rub balloon vigorously on wool or hair for 30 seconds.',
+        'Hold balloon near small paper pieces.',
+        'Observe papers jumping to balloon.',
+        'Try sticking balloon to wall.',
+        'Place charged balloon near aluminum can and watch it roll.'
+      ],
+      expectedResults: 'Balloon becomes negatively charged through friction. Attracts neutral objects through induced polarization. Sticks to wall.',
+      safetyNotes: 'Works best in low humidity. Safe activity.',
+      formulas: ['Coulomb\'s Law: F = kq₁q₂/r²', 'Static charge from triboelectric effect'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 94,
+        actualOutcome: 'Strong static charge attracts light objects and sticks to surfaces.',
+        comparedToExpected: 'Works well in dry conditions.',
+        stepByStepPredictions: [
+          'Friction transfers electrons to balloon',
+          'Balloon becomes negatively charged',
+          'Charged balloon induces polarization in neutral objects',
+          'Opposite charges attract',
+          'Light objects are pulled toward balloon'
+        ],
+        corrections: [],
+        safetyWarnings: [],
+        improvements: ['Try different materials for charging'],
+        materialAnalysis: 'Simple household items.',
+        formulaValidation: 'Triboelectric effect and Coulomb\'s Law correctly referenced.'
+      }
+    },
+    {
+      id: 'phys-egg-drop',
+      title: 'Egg Drop Challenge - Momentum & Impulse',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '45 minutes',
+      ageRange: '10-16 years',
+      learningObjectives: [
+        'Understand impulse and momentum',
+        'Apply engineering design',
+        'Learn about force distribution'
+      ],
+      description: 'Design a protective container to prevent an egg from breaking when dropped from height.',
+      materials: [
+        'Raw eggs',
+        'Cardboard',
+        'Bubble wrap',
+        'Straws',
+        'Tape',
+        'Cotton balls',
+        'Rubber bands',
+        'Scissors'
+      ],
+      steps: [
+        'Research how padding increases impact time.',
+        'Design protective container on paper.',
+        'Build container using available materials.',
+        'Secure egg inside container.',
+        'Drop from 1 meter height.',
+        'If egg survives, increase height.',
+        'Analyze why design succeeded or failed.'
+      ],
+      expectedResults: 'Successful designs increase impact time, reducing force on egg. Padding, crumple zones, and air resistance all help.',
+      safetyNotes: 'Perform drops outside or over protected surface. Clean up broken eggs promptly.',
+      formulas: ['Impulse: J = FΔt = Δp', 'F = Δp/Δt (smaller time = larger force)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Demonstrates relationship between impact time and force.',
+        comparedToExpected: 'Results vary by design quality.',
+        stepByStepPredictions: [
+          'Falling egg has momentum',
+          'Impact stops egg\'s momentum',
+          'Padding extends impact time',
+          'Longer impact time = smaller force',
+          'Smaller force = egg survives'
+        ],
+        corrections: [],
+        safetyWarnings: ['Clean up egg spills'],
+        improvements: ['Competition between designs', 'Weigh containers for efficiency'],
+        materialAnalysis: 'Common recyclable materials.',
+        formulaValidation: 'Impulse-momentum theorem correctly applied.'
+      }
+    },
+    {
+      id: 'phys-rainbow-light',
+      title: 'Making Rainbows - Light Dispersion',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '20 minutes',
+      ageRange: '8-14 years',
+      learningObjectives: [
+        'Understand white light composition',
+        'Learn about refraction',
+        'Observe color spectrum'
+      ],
+      description: 'Create rainbows using prisms or water to demonstrate light dispersion.',
+      materials: [
+        'Glass prism (or CD/DVD)',
+        'Flashlight or sunlight',
+        'White paper',
+        'Glass of water',
+        'Mirror',
+        'Dark room (for best results)'
+      ],
+      steps: [
+        'Shine flashlight through prism onto white paper.',
+        'Observe spectrum of colors (rainbow).',
+        'Alternatively, place mirror in glass of water at angle.',
+        'Shine light on submerged mirror.',
+        'Catch reflected light on paper to see rainbow.',
+        'Identify colors in order: ROYGBIV.'
+      ],
+      expectedResults: 'White light separates into spectrum because different wavelengths refract at different angles. Red bends least, violet most.',
+      safetyNotes: 'Never look directly at bright light sources.',
+      formulas: ['n = c/v (refractive index)', 'Snell\'s Law: n₁sin(θ₁) = n₂sin(θ₂)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 97,
+        actualOutcome: 'Beautiful rainbow spectrum visible through dispersion.',
+        comparedToExpected: 'Works excellently with good light source.',
+        stepByStepPredictions: [
+          'White light enters prism',
+          'Light slows down in glass',
+          'Different wavelengths slow different amounts',
+          'This causes different refraction angles',
+          'Colors separate into spectrum'
+        ],
+        corrections: [],
+        safetyWarnings: ['Avoid looking at bright lights'],
+        improvements: ['Use sunlight for brightest rainbow'],
+        materialAnalysis: 'Simple optical materials.',
+        formulaValidation: 'Snell\'s Law explains refraction correctly.'
+      }
+    },
     {
       id: 'phys-pendulum-1',
       title: 'Simple Pendulum and Gravitational Acceleration',
@@ -388,6 +861,275 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
     }
   ],
   biology: [
+    {
+      id: 'bio-seed-germination',
+      title: 'Seed Germination Conditions',
+      category: 'biology',
+      difficulty: 'beginner',
+      duration: '7-10 days',
+      ageRange: '6-12 years',
+      learningObjectives: [
+        'Understand requirements for germination',
+        'Learn scientific method',
+        'Practice observation and recording'
+      ],
+      description: 'Investigate what conditions seeds need to germinate by testing water, light, and warmth.',
+      materials: [
+        'Bean or pea seeds (20)',
+        'Paper towels',
+        'Plastic bags (4)',
+        'Water',
+        'Labels',
+        'Ruler'
+      ],
+      steps: [
+        'Set up 4 bags with damp paper towels and 5 seeds each.',
+        'Bag 1: Place in warm, light location.',
+        'Bag 2: Place in warm, dark location.',
+        'Bag 3: Place in refrigerator (cold, dark).',
+        'Bag 4: Let paper towel dry out (dry, warm).',
+        'Observe and record daily for 7-10 days.',
+        'Measure root and shoot growth.',
+        'Compare results and draw conclusions.'
+      ],
+      expectedResults: 'Seeds need water and warmth to germinate. Light is not essential initially. Cold and dry conditions prevent germination.',
+      safetyNotes: 'Wash hands after handling seeds. Avoid mold growth.',
+      formulas: ['Germination rate = (seeds germinated / total seeds) × 100%'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Clear demonstration of germination requirements.',
+        comparedToExpected: 'Results consistently show water and warmth as key factors.',
+        stepByStepPredictions: [
+          'Water activates seed enzymes',
+          'Warmth speeds metabolic reactions',
+          'Seeds in warm, moist conditions germinate first',
+          'Cold slows/stops germination',
+          'Dry conditions prevent germination'
+        ],
+        corrections: [],
+        safetyWarnings: ['Discard moldy seeds'],
+        improvements: ['Try different seed types', 'Test exact temperature ranges'],
+        materialAnalysis: 'Simple materials, reliable results.',
+        formulaValidation: 'Germination rate calculation is standard.'
+      }
+    },
+    {
+      id: 'bio-fingerprints',
+      title: 'Fingerprint Analysis',
+      category: 'biology',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '8-14 years',
+      learningObjectives: [
+        'Learn about fingerprint patterns',
+        'Understand uniqueness of individuals',
+        'Practice observation skills'
+      ],
+      description: 'Examine and classify fingerprint patterns to understand their uniqueness.',
+      materials: [
+        'Ink pad',
+        'White paper',
+        'Magnifying glass',
+        'Tape',
+        'Pencil',
+        'Classification chart'
+      ],
+      steps: [
+        'Press fingertip onto ink pad.',
+        'Roll fingertip onto white paper.',
+        'Repeat for all fingers.',
+        'Examine prints with magnifying glass.',
+        'Identify patterns: loop, whorl, or arch.',
+        'Compare prints with classmates.',
+        'Try lifting prints from surfaces using tape.'
+      ],
+      expectedResults: 'Each person has unique fingerprints. Patterns can be classified into three main types. No two prints are identical.',
+      safetyNotes: 'Use washable ink. Wash hands after activity.',
+      formulas: ['Three main patterns: loops (65%), whorls (30%), arches (5%)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 98,
+        actualOutcome: 'Successful identification and classification of fingerprint patterns.',
+        comparedToExpected: 'Patterns are clearly visible with good technique.',
+        stepByStepPredictions: [
+          'Ink transfers fingerprint ridges',
+          'Magnification reveals ridge details',
+          'Patterns can be categorized',
+          'Each finger has different pattern',
+          'No two people share prints'
+        ],
+        corrections: [],
+        safetyWarnings: [],
+        improvements: ['Create fingerprint database', 'Try forensic dusting powder'],
+        materialAnalysis: 'Simple office supplies.',
+        formulaValidation: 'Pattern frequency statistics are accurate.'
+      }
+    },
+    {
+      id: 'bio-leaf-chromatography',
+      title: 'Plant Pigment Chromatography',
+      category: 'biology',
+      difficulty: 'intermediate',
+      duration: '45 minutes',
+      ageRange: '12-18 years',
+      learningObjectives: [
+        'Understand photosynthetic pigments',
+        'Learn chromatography technique',
+        'Identify chlorophyll types'
+      ],
+      description: 'Separate and identify the different pigments in plant leaves using paper chromatography.',
+      materials: [
+        'Fresh green leaves (spinach)',
+        'Isopropyl alcohol',
+        'Coffee filter paper',
+        'Tall glass jar',
+        'Pencil',
+        'Mortar and pestle',
+        'Scissors'
+      ],
+      steps: [
+        'Crush leaves with alcohol in mortar.',
+        'Cut filter paper strip to fit jar.',
+        'Draw pencil line 2cm from bottom.',
+        'Dab leaf extract on line repeatedly.',
+        'Pour small amount of alcohol in jar.',
+        'Suspend paper with extract line above alcohol.',
+        'Wait 30-45 minutes as solvent rises.',
+        'Remove and identify colored bands.'
+      ],
+      expectedResults: 'Multiple pigment bands separate: carotenoids (yellow/orange), xanthophylls (yellow), chlorophyll a (blue-green), chlorophyll b (yellow-green).',
+      safetyNotes: 'Use alcohol in ventilated area. Avoid open flames. Adult supervision recommended.',
+      formulas: ['Rf = distance pigment traveled / distance solvent traveled'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Clear separation of multiple pigments showing leaf complexity.',
+        comparedToExpected: 'Four or more distinct bands visible.',
+        stepByStepPredictions: [
+          'Crushing releases pigments into alcohol',
+          'Alcohol carries pigments up paper',
+          'Different pigments have different solubilities',
+          'Less soluble pigments travel less',
+          'Bands separate by solubility'
+        ],
+        corrections: [],
+        safetyWarnings: ['Alcohol is flammable', 'Ventilate area'],
+        improvements: ['Compare different leaf types', 'Calculate Rf values'],
+        materialAnalysis: 'Readily available materials.',
+        formulaValidation: 'Rf formula is standard chromatography calculation.'
+      }
+    },
+    {
+      id: 'bio-yeast-fermentation',
+      title: 'Yeast Fermentation and CO₂ Production',
+      category: 'biology',
+      difficulty: 'intermediate',
+      duration: '60 minutes',
+      ageRange: '12-18 years',
+      learningObjectives: [
+        'Understand anaerobic respiration',
+        'Measure metabolic activity',
+        'Learn about fermentation applications'
+      ],
+      description: 'Investigate yeast fermentation by measuring CO₂ production with different sugar types.',
+      materials: [
+        'Dry yeast (3 packets)',
+        'Sugar, honey, artificial sweetener',
+        'Warm water',
+        'Balloons (3)',
+        'Plastic bottles (3)',
+        'Measuring cups',
+        'Thermometer'
+      ],
+      steps: [
+        'Add 1 tbsp yeast and 1 cup warm water (40°C) to each bottle.',
+        'Add 2 tbsp sugar to bottle 1.',
+        'Add 2 tbsp honey to bottle 2.',
+        'Add 2 tbsp artificial sweetener to bottle 3.',
+        'Stretch balloon over each bottle neck.',
+        'Observe balloon inflation over 30 minutes.',
+        'Measure and compare balloon sizes.',
+        'Discuss results.'
+      ],
+      expectedResults: 'Sugar and honey bottles produce CO₂ (balloons inflate). Artificial sweetener produces little/no CO₂ as yeast cannot metabolize it.',
+      safetyNotes: 'Use warm, not hot water. Safe activity.',
+      formulas: ['C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (fermentation)', 'Rate = CO₂ produced / time'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 96,
+        actualOutcome: 'Clear demonstration of fermentation with visible CO₂ production.',
+        comparedToExpected: 'Results match predictions about fermentable sugars.',
+        stepByStepPredictions: [
+          'Yeast activates in warm water',
+          'Yeast enzymes break down fermentable sugars',
+          'Glucose is converted to ethanol and CO₂',
+          'CO₂ inflates balloon',
+          'No fermentation with artificial sweeteners'
+        ],
+        corrections: [],
+        safetyWarnings: ['Check water temperature'],
+        improvements: ['Test different temperatures', 'Measure balloon circumference precisely'],
+        materialAnalysis: 'Common kitchen ingredients.',
+        formulaValidation: 'Fermentation equation is biochemically accurate.'
+      }
+    },
+    {
+      id: 'bio-heart-rate',
+      title: 'Exercise and Heart Rate',
+      category: 'biology',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '10-16 years',
+      learningObjectives: [
+        'Understand cardiovascular response',
+        'Learn to measure pulse',
+        'Analyze data graphically'
+      ],
+      description: 'Measure how heart rate changes with different levels of physical activity.',
+      materials: [
+        'Stopwatch',
+        'Recording sheet',
+        'Pen',
+        'Open space for exercise',
+        'Graph paper'
+      ],
+      steps: [
+        'Learn to find pulse at wrist or neck.',
+        'Rest for 5 minutes, then measure resting heart rate (15 sec × 4).',
+        'Do light walking for 2 minutes, measure heart rate.',
+        'Rest until heart rate returns to normal.',
+        'Do jumping jacks for 2 minutes, measure heart rate.',
+        'Rest and measure recovery time.',
+        'Graph heart rate vs. activity level.'
+      ],
+      expectedResults: 'Heart rate increases with exercise intensity. More intense exercise = higher heart rate. Fitter individuals recover faster.',
+      safetyNotes: 'Stop if feeling dizzy or unwell. Have water available.',
+      formulas: ['Heart rate (bpm) = beats in 15 seconds × 4', 'Max HR ≈ 220 - age'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 97,
+        actualOutcome: 'Clear correlation between exercise and heart rate.',
+        comparedToExpected: 'Results consistently show expected pattern.',
+        stepByStepPredictions: [
+          'Exercise increases oxygen demand',
+          'Heart pumps faster to deliver oxygen',
+          'More intense exercise = higher heart rate',
+          'After exercise, heart rate gradually decreases',
+          'Recovery time indicates fitness level'
+        ],
+        corrections: [],
+        safetyWarnings: ['Don\'t overexert', 'Stay hydrated'],
+        improvements: ['Compare different exercises', 'Track over weeks'],
+        materialAnalysis: 'No special equipment needed.',
+        formulaValidation: 'Heart rate formulas are medically standard.'
+      }
+    },
     {
       id: 'bio-osmosis-1',
       title: 'Osmosis in Plant Cells with Potato Cylinders',
