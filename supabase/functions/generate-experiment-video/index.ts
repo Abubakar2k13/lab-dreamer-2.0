@@ -6,6 +6,55 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+// Input validation
+const MAX_TITLE_LENGTH = 200;
+const MAX_MATERIALS = 50;
+const MAX_STEPS = 30;
+const MAX_STRING_LENGTH = 1000;
+const VALID_CATEGORIES = ['chemistry', 'physics', 'biology'];
+
+function validateInput(data: any): { valid: boolean; error?: string } {
+  if (!data || typeof data !== 'object') {
+    return { valid: false, error: 'Invalid request body' };
+  }
+
+  const { title, steps, category, materials, currentStep } = data;
+
+  if (!title || typeof title !== 'string' || title.length > MAX_TITLE_LENGTH) {
+    return { valid: false, error: 'Invalid title' };
+  }
+
+  if (!category || !VALID_CATEGORIES.includes(category)) {
+    return { valid: false, error: 'Invalid category' };
+  }
+
+  if (!Array.isArray(steps) || steps.length > MAX_STEPS || steps.length === 0) {
+    return { valid: false, error: 'Invalid steps' };
+  }
+
+  for (const step of steps) {
+    if (typeof step !== 'string' || step.length > MAX_STRING_LENGTH) {
+      return { valid: false, error: 'Invalid step item' };
+    }
+  }
+
+  if (!Array.isArray(materials) || materials.length > MAX_MATERIALS) {
+    return { valid: false, error: 'Invalid materials' };
+  }
+
+  for (const material of materials) {
+    if (typeof material !== 'string' || material.length > MAX_STRING_LENGTH) {
+      return { valid: false, error: 'Invalid material item' };
+    }
+  }
+
+  if (!currentStep || typeof currentStep !== 'number' || currentStep < 1 || currentStep > steps.length) {
+    return { valid: false, error: 'Invalid current step' };
+  }
+
+  return { valid: true };
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -36,11 +85,26 @@ serve(async (req) => {
       );
     }
 
-    const { title, steps, category, materials, currentStep } = await req.json();
+    const requestData = await req.json();
+    
+    // Validate input
+    const validation = validateInput(requestData);
+    if (!validation.valid) {
+      return new Response(
+        JSON.stringify({ error: validation.error }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const { title, steps, category, materials, currentStep } = requestData;
     
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+      console.error('API key not configured');
+      return new Response(
+        JSON.stringify({ error: 'Service configuration error' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     // Create a detailed prompt for the current step visualization
@@ -67,8 +131,6 @@ Requirements:
 
 Style: Photorealistic, professional educational science demonstration, well-lit laboratory environment`;
 
-    console.log('Generating visualization for step', currentStep);
-
     // Use Lovable AI Gateway for image generation
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -89,20 +151,24 @@ Style: Photorealistic, professional educational science demonstration, well-lit 
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error('AI Gateway error:', response.status, errorText);
-      throw new Error(`AI Gateway error: ${response.status}`);
+      console.error('AI Gateway error:', response.status);
+      return new Response(
+        JSON.stringify({ error: 'Image generation service unavailable' }),
+        { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     const data = await response.json();
-    console.log('AI Gateway response:', JSON.stringify(data).substring(0, 200));
 
     // Extract the image URL from the response
     const imageUrl = data.choices?.[0]?.message?.images?.[0]?.image_url?.url;
     
     if (!imageUrl) {
-      console.error('No image URL in response:', data);
-      throw new Error('No image URL in AI response');
+      console.error('No image in response');
+      return new Response(
+        JSON.stringify({ error: 'Failed to generate image' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     return new Response(
@@ -116,10 +182,7 @@ Style: Photorealistic, professional educational science demonstration, well-lit 
   } catch (error) {
     console.error('Error in generate-experiment-video:', error);
     return new Response(
-      JSON.stringify({ 
-        error: error instanceof Error ? error.message : 'Unknown error',
-        details: 'Failed to generate video'
-      }),
+      JSON.stringify({ error: 'An unexpected error occurred' }),
       { 
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 500 

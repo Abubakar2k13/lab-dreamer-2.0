@@ -14,6 +14,7 @@ import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate } from 'lucide-rea
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from 'react-router-dom';
+import { GuestModeBanner } from '@/components/GuestModeBanner';
 
 type View = 'home' | 'create' | 'library' | 'templates';
 
@@ -80,6 +81,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted">
+      <GuestModeBanner />
       <div className="container py-8">
         {/* Header */}
         <div className="mb-8">

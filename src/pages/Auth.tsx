@@ -83,7 +83,8 @@ const Auth = () => {
     toast.success('Welcome, Guest! Your experiments will be saved locally.', {
       description: 'Warning: Logging out will delete all your work!'
     });
-    navigate('/');
+    // Force a page reload to ensure AuthContext picks up the new state
+    window.location.href = '/';
   };
 
   return (
