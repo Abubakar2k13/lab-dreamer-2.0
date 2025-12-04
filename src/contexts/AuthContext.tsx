@@ -22,8 +22,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if guest mode is active
-    setIsGuest(isGuestMode());
+    // Check if guest mode is active first
+    const guestActive = isGuestMode();
+    setIsGuest(guestActive);
+    
+    // If guest mode is active, stop loading immediately
+    if (guestActive) {
+      setLoading(false);
+    }
 
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
