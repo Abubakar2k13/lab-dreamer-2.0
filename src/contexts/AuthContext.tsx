@@ -15,10 +15,11 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  // Initialize state from localStorage immediately to avoid flash
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [isGuest, setIsGuest] = useState(false);
+  const [isGuest, setIsGuest] = useState(() => isGuestMode());
+  const [loading, setLoading] = useState(() => !isGuestMode());
   const navigate = useNavigate();
 
   useEffect(() => {
