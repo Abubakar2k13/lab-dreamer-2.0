@@ -6,6 +6,44 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+// Input validation
+const MAX_STEP_LENGTH = 1000;
+const MAX_MATERIALS = 50;
+const MAX_STRING_LENGTH = 500;
+const VALID_CATEGORIES = ['chemistry', 'physics', 'biology'];
+
+function validateInput(data: any): { valid: boolean; error?: string } {
+  if (!data || typeof data !== 'object') {
+    return { valid: false, error: 'Invalid request body' };
+  }
+
+  const { step, stepNumber, category, materials } = data;
+
+  if (!step || typeof step !== 'string' || step.length > MAX_STEP_LENGTH) {
+    return { valid: false, error: 'Invalid step' };
+  }
+
+  if (!stepNumber || typeof stepNumber !== 'number' || stepNumber < 1 || stepNumber > 100) {
+    return { valid: false, error: 'Invalid step number' };
+  }
+
+  if (!category || !VALID_CATEGORIES.includes(category)) {
+    return { valid: false, error: 'Invalid category' };
+  }
+
+  if (!Array.isArray(materials) || materials.length > MAX_MATERIALS) {
+    return { valid: false, error: 'Invalid materials' };
+  }
+
+  for (const material of materials) {
+    if (typeof material !== 'string' || material.length > MAX_STRING_LENGTH) {
+      return { valid: false, error: 'Invalid material item' };
+    }
+  }
+
+  return { valid: true };
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -36,11 +74,26 @@ serve(async (req) => {
       );
     }
 
-    const { step, stepNumber, category, materials } = await req.json();
+    const requestData = await req.json();
+    
+    // Validate input
+    const validation = validateInput(requestData);
+    if (!validation.valid) {
+      return new Response(
+        JSON.stringify({ error: validation.error }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const { step, stepNumber, category, materials } = requestData;
     
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+      console.error('API key not configured');
+      return new Response(
+        JSON.stringify({ error: 'Service configuration error' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     // Create detailed prompt for visual generation
@@ -49,8 +102,6 @@ Materials visible: ${materials.join(', ')}.
 Style: Educational, clear, professional laboratory setting, realistic science equipment, bright lighting, clean background.
 Step ${stepNumber} of the experiment procedure.
 High quality, detailed, scientific accuracy.`;
-
-    console.log('Generating visual for step:', stepNumber);
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -71,16 +122,22 @@ High quality, detailed, scientific accuracy.`;
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error('AI Gateway error:', response.status, errorText);
-      throw new Error(`AI Gateway error: ${response.status}`);
+      console.error('AI Gateway error:', response.status);
+      return new Response(
+        JSON.stringify({ error: 'Image generation service unavailable' }),
+        { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     const data = await response.json();
     const imageUrl = data.choices?.[0]?.message?.images?.[0]?.image_url?.url;
 
     if (!imageUrl) {
-      throw new Error('No image generated');
+      console.error('No image in response');
+      return new Response(
+        JSON.stringify({ error: 'Failed to generate image' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     return new Response(
@@ -91,7 +148,7 @@ High quality, detailed, scientific accuracy.`;
   } catch (error) {
     console.error('Error in generate-experiment-visuals:', error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' }),
+      JSON.stringify({ error: 'An unexpected error occurred' }),
       { 
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
