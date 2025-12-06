@@ -13,7 +13,7 @@ import SharedTemplate from "./pages/SharedTemplate";
 const queryClient = new QueryClient();
 
 const App = () => {
-  const { user, loading } = useAuth();
+  const { user, loading, isGuest } = useAuth();
 
   if (loading) {
     return (
@@ -22,6 +22,9 @@ const App = () => {
       </div>
     );
   }
+
+  // Allow access if user is authenticated OR in guest mode
+  const isAuthenticated = user || isGuest;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -32,19 +35,19 @@ const App = () => {
           <Route 
             path="/" 
             element={
-              user ? <Index /> : <Navigate to="/auth" replace />
+              isAuthenticated ? <Index /> : <Navigate to="/auth" replace />
             } 
           />
           <Route 
             path="/free-mode" 
             element={
-              user ? <FreeMode /> : <Navigate to="/auth" replace />
+              isAuthenticated ? <FreeMode /> : <Navigate to="/auth" replace />
             } 
           />
           <Route 
             path="/auth" 
             element={
-              user ? <Navigate to="/" replace /> : <Auth />
+              isAuthenticated ? <Navigate to="/" replace /> : <Auth />
             } 
           />
           <Route path="/shared/:shareToken" element={<SharedTemplate />} />
