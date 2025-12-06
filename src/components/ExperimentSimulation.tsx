@@ -8,6 +8,8 @@ import { Progress } from '@/components/ui/progress';
 import { Experiment } from '@/types/experiment';
 import { Play, Pause, RotateCcw, Calculator, Beaker, CheckCircle2, AlertTriangle, CheckCircle, XCircle, Lightbulb } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { RateLimitNotice } from './RateLimitNotice';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface ExperimentSimulationProps {
   experiment: Experiment;
@@ -20,12 +22,14 @@ const categoryColors = {
 };
 
 export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) {
+  const { session } = useAuth();
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [formulaInputs, setFormulaInputs] = useState<Record<string, string>>({});
   const [formulaResults, setFormulaResults] = useState<Record<string, string>>({});
   const [stepVideos, setStepVideos] = useState<Record<number, string>>({});
   const [loadingVideo, setLoadingVideo] = useState(false);
+  const [rateLimitRetryAfter, setRateLimitRetryAfter] = useState<number | null>(null);
   
   const color = categoryColors[experiment.category];
   const progress = ((currentStep + 1) / experiment.steps.length) * 100;
@@ -36,11 +40,17 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
     
     setLoadingVideo(true);
     try {
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
       const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-experiment-video`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify({
           title: experiment.title,
           steps: experiment.steps,
@@ -49,6 +59,13 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
           currentStep: stepIndex + 1
         })
       });
+
+      // Handle rate limiting
+      if (response.status === 429) {
+        const data = await response.json();
+        setRateLimitRetryAfter(data.retryAfter || 60);
+        return;
+      }
 
       if (response.ok) {
         const { imageUrl } = await response.json();
@@ -131,6 +148,13 @@ export function ExperimentSimulation({ experiment }: ExperimentSimulationProps) 
 
   return (
     <div className="space-y-6">
+      {rateLimitRetryAfter && (
+        <RateLimitNotice 
+          retryAfter={rateLimitRetryAfter} 
+          onExpire={() => setRateLimitRetryAfter(null)} 
+        />
+      )}
+      
       {/* AI Validation Results */}
       {validation && (
         <div className="space-y-4">
