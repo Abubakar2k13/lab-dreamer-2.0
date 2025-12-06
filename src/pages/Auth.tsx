@@ -10,6 +10,7 @@ import { FlaskConical, UserCircle, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { PasswordStrengthIndicator, getPasswordStrength } from '@/components/PasswordStrengthIndicator';
 
 const emailSchema = z.string().email('Invalid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
@@ -162,11 +163,12 @@ const Auth = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={loading}
                 />
+                <PasswordStrengthIndicator password={password} />
               </div>
               <Button
                 className="w-full"
                 onClick={() => handleEmailAuth('signup')}
-                disabled={loading}
+                disabled={loading || getPasswordStrength(password).score < 2}
               >
                 {loading ? 'Creating account...' : 'Sign Up'}
               </Button>

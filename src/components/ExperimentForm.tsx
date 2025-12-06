@@ -19,6 +19,8 @@ import { PhysicsComponentDetail } from './PhysicsComponentDetail';
 import { BiologyComponentSelector } from './BiologyComponentSelector';
 import { BiologyComponent } from '@/types/biologyComponent';
 import { BiologyComponentDetail } from './BiologyComponentDetail';
+import { RateLimitNotice } from './RateLimitNotice';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface ExperimentFormProps {
   category: ExperimentCategory;
@@ -29,6 +31,7 @@ interface ExperimentFormProps {
 
 export function ExperimentForm({ category, onSubmit, onCancel, initialData }: ExperimentFormProps) {
   const { toast } = useToast();
+  const { session } = useAuth();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [materials, setMaterials] = useState<string[]>(['']);
@@ -44,6 +47,7 @@ export function ExperimentForm({ category, onSubmit, onCancel, initialData }: Ex
   const [selectedBiologyComponents, setSelectedBiologyComponents] = useState<BiologyComponent[]>([]);
   const [showBiologySelector, setShowBiologySelector] = useState(false);
   const [detailBiologyComponent, setDetailBiologyComponent] = useState<BiologyComponent | null>(null);
+  const [rateLimitRetryAfter, setRateLimitRetryAfter] = useState<number | null>(null);
 
   // Load template data if provided
   useEffect(() => {
@@ -155,12 +159,18 @@ export function ExperimentForm({ category, onSubmit, onCancel, initialData }: Ex
     });
 
     try {
-      // Call AI validation
+      // Call AI validation with auth header
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
       const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/validate-experiment`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify({
           title,
           category,
@@ -171,6 +181,13 @@ export function ExperimentForm({ category, onSubmit, onCancel, initialData }: Ex
           formulas: formulas.filter(f => f.trim())
         })
       });
+
+      // Handle rate limiting
+      if (response.status === 429) {
+        const data = await response.json();
+        setRateLimitRetryAfter(data.retryAfter || 60);
+        return;
+      }
 
       if (!response.ok) {
         throw new Error('Validation failed');
@@ -231,6 +248,13 @@ export function ExperimentForm({ category, onSubmit, onCancel, initialData }: Ex
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      {rateLimitRetryAfter && (
+        <RateLimitNotice 
+          retryAfter={rateLimitRetryAfter} 
+          onExpire={() => setRateLimitRetryAfter(null)} 
+        />
+      )}
+      
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <h2 className="text-2xl font-bold">
