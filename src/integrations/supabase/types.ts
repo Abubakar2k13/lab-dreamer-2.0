@@ -82,7 +82,69 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      shared_templates_public: {
+        Row: {
+          age_range: string | null
+          category: string | null
+          created_at: string | null
+          description: string | null
+          difficulty: string | null
+          duration: string | null
+          expected_results: string | null
+          formulas: Json | null
+          id: string | null
+          is_shared: boolean | null
+          learning_objectives: Json | null
+          materials: Json | null
+          pre_validation: Json | null
+          safety_notes: string | null
+          share_token: string | null
+          steps: Json | null
+          title: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          age_range?: string | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          difficulty?: string | null
+          duration?: string | null
+          expected_results?: string | null
+          formulas?: Json | null
+          id?: string | null
+          is_shared?: boolean | null
+          learning_objectives?: Json | null
+          materials?: Json | null
+          pre_validation?: Json | null
+          safety_notes?: string | null
+          share_token?: string | null
+          steps?: Json | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          age_range?: string | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          difficulty?: string | null
+          duration?: string | null
+          expected_results?: string | null
+          formulas?: Json | null
+          id?: string | null
+          is_shared?: boolean | null
+          learning_objectives?: Json | null
+          materials?: Json | null
+          pre_validation?: Json | null
+          safety_notes?: string | null
+          share_token?: string | null
+          steps?: Json | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never
