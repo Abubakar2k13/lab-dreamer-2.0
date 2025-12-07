@@ -10,7 +10,7 @@ import { TemplateLibrary } from '@/components/TemplateLibrary';
 import { ExperimentTemplate } from '@/lib/experimentTemplates';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate } from 'lucide-react';
+import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate, Settings } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from 'react-router-dom';
@@ -100,6 +100,11 @@ const Index = () => {
                 <Button variant="outline">
                   <Flame className="w-4 h-4 mr-2" />
                   Free Mode
+                </Button>
+              </Link>
+              <Link to="/settings">
+                <Button variant="ghost" size="icon">
+                  <Settings className="w-4 h-4" />
                 </Button>
               </Link>
               <Button variant="ghost" onClick={signOut}>
