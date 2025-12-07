@@ -9,6 +9,7 @@ import Auth from "./pages/Auth";
 import FreeMode from "./pages/FreeMode";
 import NotFound from "./pages/NotFound";
 import SharedTemplate from "./pages/SharedTemplate";
+import Settings from "./pages/Settings";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,12 @@ const App = () => {
             path="/free-mode" 
             element={
               isAuthenticated ? <FreeMode /> : <Navigate to="/auth" replace />
+            } 
+          />
+          <Route 
+            path="/settings" 
+            element={
+              isAuthenticated ? <Settings /> : <Navigate to="/auth" replace />
             } 
           />
           <Route 
