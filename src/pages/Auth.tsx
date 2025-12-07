@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { FlaskConical, UserCircle, AlertTriangle } from 'lucide-react';
+import { FlaskConical, UserCircle, AlertTriangle, Mail, KeyRound } from 'lucide-react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -30,10 +30,85 @@ export const clearGuestData = () => {
 const Auth = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [isPasswordReset, setIsPasswordReset] = useState(false);
+  const [showEmailVerificationReminder, setShowEmailVerificationReminder] = useState(false);
+  const [unverifiedEmail, setUnverifiedEmail] = useState('');
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  // Check for password reset flow
+  useEffect(() => {
+    const isReset = searchParams.get('reset') === 'true';
+    if (isReset) {
+      setIsPasswordReset(true);
+    }
+
+    // Listen for auth state changes to detect password recovery event
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordReset(true);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [searchParams]);
+
+  const handlePasswordUpdate = async () => {
+    try {
+      setLoading(true);
+      
+      if (password !== confirmPassword) {
+        toast.error('Passwords do not match');
+        return;
+      }
+
+      passwordSchema.parse(password);
+
+      const { error } = await supabase.auth.updateUser({
+        password: password
+      });
+
+      if (error) throw error;
+      
+      toast.success('Password updated successfully!');
+      setIsPasswordReset(false);
+      setPassword('');
+      setConfirmPassword('');
+      navigate('/');
+    } catch (error: any) {
+      if (error instanceof z.ZodError) {
+        toast.error(error.errors[0].message);
+      } else {
+        toast.error(error.message || 'Failed to update password');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    try {
+      setLoading(true);
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: unverifiedEmail,
+        options: {
+          emailRedirectTo: `${window.location.origin}/`
+        }
+      });
+      
+      if (error) throw error;
+      toast.success('Verification email sent! Please check your inbox.');
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to resend verification email');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleForgotPassword = async () => {
     try {
@@ -77,8 +152,9 @@ const Auth = () => {
         });
         
         if (error) throw error;
-        toast.success('Account created! Please check your email.');
-        navigate('/');
+        toast.success('Account created! Please check your email to verify your account.');
+        setUnverifiedEmail(email);
+        setShowEmailVerificationReminder(true);
       } else {
         // Configure session persistence based on remember me
         if (!rememberMe) {
@@ -102,6 +178,10 @@ const Auth = () => {
         toast.error(error.errors[0].message);
       } else if (error.message.includes('already registered')) {
         toast.error('This email is already registered. Please sign in instead.');
+      } else if (error.message.includes('Email not confirmed')) {
+        setUnverifiedEmail(email);
+        setShowEmailVerificationReminder(true);
+        toast.error('Please verify your email before signing in.');
       } else {
         toast.error(error.message || 'Authentication failed');
       }
@@ -119,6 +199,124 @@ const Auth = () => {
     // Force a page reload to ensure AuthContext picks up the new state
     window.location.href = '/';
   };
+
+  // Password Reset Form
+  if (isPasswordReset) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted flex items-center justify-center p-4">
+        <Card className="w-full max-w-md">
+          <CardHeader className="space-y-4">
+            <div className="flex items-center justify-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                <KeyRound className="w-6 h-6 text-primary" />
+              </div>
+            </div>
+            <div className="text-center">
+              <CardTitle className="text-2xl">Reset Password</CardTitle>
+              <CardDescription>Enter your new password below</CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="new-password">New Password</Label>
+              <Input
+                id="new-password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+              />
+              <PasswordStrengthIndicator password={password} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="confirm-password">Confirm Password</Label>
+              <Input
+                id="confirm-password"
+                type="password"
+                placeholder="••••••••"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                disabled={loading}
+              />
+              {confirmPassword && password !== confirmPassword && (
+                <p className="text-xs text-destructive">Passwords do not match</p>
+              )}
+            </div>
+            <Button
+              className="w-full"
+              onClick={handlePasswordUpdate}
+              disabled={loading || getPasswordStrength(password).score < 2 || password !== confirmPassword}
+            >
+              {loading ? 'Updating...' : 'Update Password'}
+            </Button>
+            <Button
+              variant="ghost"
+              className="w-full"
+              onClick={() => {
+                setIsPasswordReset(false);
+                navigate('/auth');
+              }}
+            >
+              Back to Sign In
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  // Email Verification Reminder
+  if (showEmailVerificationReminder) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted flex items-center justify-center p-4">
+        <Card className="w-full max-w-md">
+          <CardHeader className="space-y-4">
+            <div className="flex items-center justify-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Mail className="w-6 h-6 text-primary" />
+              </div>
+            </div>
+            <div className="text-center">
+              <CardTitle className="text-2xl">Verify Your Email</CardTitle>
+              <CardDescription>We've sent a verification link to your email</CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Alert className="bg-primary/10 border-primary/30">
+              <Mail className="h-4 w-4" />
+              <AlertDescription>
+                Please check <strong>{unverifiedEmail}</strong> for a verification link.
+                Click the link to activate your account.
+              </AlertDescription>
+            </Alert>
+            
+            <div className="text-center text-sm text-muted-foreground">
+              <p>Didn't receive the email?</p>
+              <p className="text-xs mt-1">Check your spam folder or request a new link below.</p>
+            </div>
+
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={handleResendVerification}
+              disabled={loading}
+            >
+              {loading ? 'Sending...' : 'Resend Verification Email'}
+            </Button>
+            
+            <Button
+              variant="ghost"
+              className="w-full"
+              onClick={() => setShowEmailVerificationReminder(false)}
+            >
+              Back to Sign In
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted flex items-center justify-center p-4">
