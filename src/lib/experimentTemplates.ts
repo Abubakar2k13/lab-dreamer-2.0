@@ -340,71 +340,6 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
       }
     },
     {
-      id: 'chem-sodium-water',
-      title: 'Alkali Metal Reactivity Demonstration',
-      category: 'chemistry',
-      difficulty: 'advanced',
-      duration: '20 minutes',
-      ageRange: '16-18 years',
-      learningObjectives: [
-        'Observe highly exothermic reactions',
-        'Understand alkali metal reactivity trends',
-        'Practice advanced safety protocols'
-      ],
-      description: 'Safely demonstrate the vigorous reaction between alkali metals and water under controlled conditions (teacher demonstration only).',
-      materials: [
-        'Small piece of sodium metal (5mm cube)',
-        'Large glass trough with water',
-        'Safety screen',
-        'Tongs',
-        'Mineral oil for storage',
-        'Universal indicator solution',
-        'Safety goggles and gloves'
-      ],
-      steps: [
-        'Set up demonstration area with safety screen between students and trough.',
-        'Fill large glass trough with water and add universal indicator.',
-        'Ensure all students are wearing safety goggles and are at safe distance.',
-        'Using tongs, remove small sodium piece from mineral oil and dry with paper.',
-        'Drop sodium into water from safe distance behind safety screen.',
-        'Observe violent reaction: fizzing, heat production, hydrogen gas release, and flame.',
-        'Note color change of indicator showing production of sodium hydroxide (base).',
-        'Wait for reaction to complete before approaching trough.'
-      ],
-      expectedResults: 'Sodium reacts violently with water, producing hydrogen gas (visible bubbles and flame), sodium hydroxide (indicator turns blue/purple), and significant heat. The sodium piece melts and moves rapidly across water surface.',
-      safetyNotes: 'TEACHER DEMONSTRATION ONLY. Use safety screen. All observers must wear goggles. Keep fire extinguisher nearby. Use only small amounts of sodium. Never allow student contact with alkali metals.',
-      formulas: ['2Na + 2H₂O → 2NaOH + H₂ + heat', 'ΔH = -368 kJ/mol'],
-      preValidation: {
-        isFeasible: true,
-        safetyLevel: 'caution',
-        scientificAccuracy: 98,
-        actualOutcome: 'Vigorous exothermic reaction produces hydrogen gas, sodium hydroxide solution, and significant heat. May ignite hydrogen gas creating flame.',
-        comparedToExpected: 'Reaction is more violent than many expect - emphasizing need for safety precautions.',
-        stepByStepPredictions: [
-          'Sodium immediately begins reacting upon water contact',
-          'Heat from reaction melts sodium (melting point 98°C)',
-          'Hydrogen gas bubbles form and may ignite',
-          'Sodium hydroxide dissolves making solution strongly basic',
-          'Reaction completes within 30-60 seconds'
-        ],
-        corrections: [],
-        safetyWarnings: [
-          'NEVER perform without proper safety equipment',
-          'Use only minimal amounts of sodium',
-          'Ensure adequate ventilation',
-          'Keep water source nearby for emergency',
-          'Students must maintain safe distance'
-        ],
-        improvements: [
-          'Compare with lithium (less reactive) for trend analysis',
-          'Collect and test hydrogen gas separately',
-          'Measure temperature increase quantitatively'
-        ],
-        materialAnalysis: 'Sodium metal is highly reactive and must be stored under mineral oil. Requires specialized handling and disposal protocols.',
-        formulaValidation: 'Balanced equation correctly shows 2:1 sodium to water ratio. Enthalpy change accurately reflects highly exothermic nature of reaction.'
-      }
-    },
-    {
       id: 'chem-electrolysis',
       title: 'Water Electrolysis and Gas Collection',
       category: 'chemistry',
@@ -457,6 +392,388 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
         improvements: ['Use DC power supply for better control', 'Add salt bridge for clearer separation', 'Measure current to calculate theoretical yield'],
         materialAnalysis: 'All materials are readily available. Pencil graphite serves as inert electrode. Baking soda is safe electrolyte.',
         formulaValidation: 'Overall equation and half-reactions correctly represent electrolysis process. Electron balance and stoichiometry are accurate.'
+      }
+    },
+    {
+      id: 'chem-exothermic-endothermic',
+      title: 'Exothermic vs Endothermic Reactions',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '25 minutes',
+      ageRange: '10-14 years',
+      learningObjectives: [
+        'Understand energy changes in reactions',
+        'Differentiate exothermic and endothermic',
+        'Measure temperature changes'
+      ],
+      description: 'Compare heat-releasing (exothermic) and heat-absorbing (endothermic) reactions using household materials.',
+      materials: [
+        'Baking soda',
+        'Vinegar',
+        'Citric acid',
+        'Water',
+        'Hand warmers (iron-based)',
+        'Instant cold pack',
+        'Thermometer',
+        'Cups or beakers'
+      ],
+      steps: [
+        'Measure initial room temperature water in each container.',
+        'For exothermic: activate hand warmer and record temperature increase over time.',
+        'For exothermic: mix vinegar and baking soda, measure temperature.',
+        'For endothermic: activate cold pack and record temperature decrease.',
+        'For endothermic: dissolve citric acid in water, measure temperature.',
+        'Compare and graph temperature changes.',
+        'Discuss energy flow in each reaction.'
+      ],
+      expectedResults: 'Exothermic reactions release heat (temperature increases). Endothermic reactions absorb heat (temperature decreases). Hand warmers can reach 40°C+, cold packs drop below 5°C.',
+      safetyNotes: 'Do not overhandle activated hand warmers. Cold packs can cause mild frostbite with prolonged contact.',
+      formulas: ['Exothermic: ΔH < 0 (heat released)', 'Endothermic: ΔH > 0 (heat absorbed)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 94,
+        actualOutcome: 'Clear temperature differences demonstrate energy flow in chemical reactions.',
+        comparedToExpected: 'Results clearly show heat release vs absorption.',
+        stepByStepPredictions: [
+          'Chemical bonds break and form during reactions',
+          'Breaking bonds requires energy',
+          'Forming bonds releases energy',
+          'Net energy determines exothermic or endothermic',
+          'Temperature change is measurable evidence'
+        ],
+        corrections: [],
+        safetyWarnings: ['Avoid prolonged skin contact with extreme temperatures'],
+        improvements: ['Calculate energy released using specific heat capacity'],
+        materialAnalysis: 'Common household and pharmacy items.',
+        formulaValidation: 'Enthalpy sign conventions correctly explained.'
+      }
+    },
+    {
+      id: 'chem-rusting-iron',
+      title: 'Iron Rusting and Oxidation',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '5-7 days observation',
+      ageRange: '10-16 years',
+      learningObjectives: [
+        'Understand oxidation reactions',
+        'Learn factors affecting corrosion',
+        'Practice scientific observation'
+      ],
+      description: 'Investigate the conditions required for iron to rust by exposing steel wool to different environments.',
+      materials: [
+        'Steel wool pads (4)',
+        'Glass jars (4)',
+        'Water',
+        'Salt',
+        'Vegetable oil',
+        'Vinegar',
+        'Labels'
+      ],
+      steps: [
+        'Label jars: A) Dry, B) Water only, C) Salt water, D) Oil-covered water.',
+        'Place steel wool in each jar according to label.',
+        'For jar D, coat steel wool with oil before adding water.',
+        'Observe daily for 5-7 days.',
+        'Record rust formation in each condition.',
+        'Compare results and determine factors affecting rust.'
+      ],
+      expectedResults: 'Salt water causes fastest rusting. Plain water causes moderate rusting. Dry conditions show minimal rusting. Oil coating prevents rusting by blocking oxygen.',
+      safetyNotes: 'Handle steel wool carefully to avoid cuts. Dispose of rusty materials properly.',
+      formulas: ['4Fe + 3O₂ + 6H₂O → 4Fe(OH)₃ (rust)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 96,
+        actualOutcome: 'Clear demonstration of oxidation conditions and prevention methods.',
+        comparedToExpected: 'Results clearly show oxygen and water requirements for rust.',
+        stepByStepPredictions: [
+          'Iron requires oxygen and water to rust',
+          'Salt accelerates electron transfer (galvanic corrosion)',
+          'Oil blocks oxygen access, preventing oxidation',
+          'Dry conditions lack water for electrochemical reaction',
+          'Rust is hydrated iron oxide'
+        ],
+        corrections: [],
+        safetyWarnings: ['Steel wool can cause cuts'],
+        improvements: ['Test other rust prevention methods', 'Measure rust mass'],
+        materialAnalysis: 'Common household items.',
+        formulaValidation: 'Rust formation equation correctly shows oxidation products.'
+      }
+    },
+    {
+      id: 'chem-milk-plastic',
+      title: 'Making Plastic from Milk',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '30 minutes + drying time',
+      ageRange: '8-14 years',
+      learningObjectives: [
+        'Learn about polymers in nature',
+        'Understand protein denaturation',
+        'Create biodegradable plastic'
+      ],
+      description: 'Create casein plastic from milk, demonstrating how polymers can be derived from natural sources.',
+      materials: [
+        'Whole milk (1 cup)',
+        'White vinegar (4 tablespoons)',
+        'Pot for heating',
+        'Strainer or cheesecloth',
+        'Spoon',
+        'Paper towels',
+        'Molds (optional)'
+      ],
+      steps: [
+        'Heat milk in pot until hot but not boiling.',
+        'Add vinegar slowly while stirring.',
+        'Continue stirring as curds form and separate from whey.',
+        'Pour through strainer to collect curds.',
+        'Press curds with paper towels to remove moisture.',
+        'Knead curds while still warm to form moldable mass.',
+        'Shape into desired form and let dry for 2 days.',
+        'Result: hard, plastic-like material.'
+      ],
+      expectedResults: 'Acid denatures casein proteins, causing them to clump together. The resulting material can be molded when warm and hardens when dry.',
+      safetyNotes: 'Adult supervision with heat. Handle hot milk carefully.',
+      formulas: ['Casein (protein) + Acid → Denatured casein polymer'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 92,
+        actualOutcome: 'Successful formation of biodegradable casein plastic.',
+        comparedToExpected: 'Results produce moldable material that hardens well.',
+        stepByStepPredictions: [
+          'Milk contains casein protein',
+          'Acid causes protein denaturation',
+          'Denatured proteins aggregate into curds',
+          'Kneading aligns polymer chains',
+          'Drying creates hard plastic material'
+        ],
+        corrections: [],
+        safetyWarnings: ['Hot liquids can cause burns'],
+        improvements: ['Add food coloring', 'Try different mold shapes'],
+        materialAnalysis: 'Kitchen ingredients only.',
+        formulaValidation: 'Protein denaturation process correctly described.'
+      }
+    },
+    {
+      id: 'chem-chromatography',
+      title: 'Paper Chromatography',
+      category: 'chemistry',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '10-16 years',
+      learningObjectives: [
+        'Understand separation techniques',
+        'Learn about solubility differences',
+        'Analyze mixtures'
+      ],
+      description: 'Separate ink colors using paper chromatography to reveal the pigments in black markers.',
+      materials: [
+        'Filter paper or coffee filters',
+        'Black water-soluble markers (various brands)',
+        'Cups or jars',
+        'Water',
+        'Pencils',
+        'Tape',
+        'Ruler'
+      ],
+      steps: [
+        'Cut filter paper into strips about 2cm wide.',
+        'Draw a line with black marker 2cm from bottom of each strip.',
+        'Tape strips to pencils and rest across cup openings.',
+        'Add water to cups until it just touches bottom of paper (below ink line).',
+        'Watch water rise up paper, carrying pigments.',
+        'Remove when water is near top.',
+        'Compare separation patterns between marker brands.'
+      ],
+      expectedResults: 'Black ink separates into component colors (blues, purples, reds, yellows) based on different solubilities and molecular sizes. Different brands show different compositions.',
+      safetyNotes: 'Use water-soluble markers. Keep paper dry until experiment starts.',
+      formulas: ['Rf = distance traveled by pigment / distance traveled by solvent'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Clear separation of pigments showing composite nature of black ink.',
+        comparedToExpected: 'Results clearly demonstrate chromatographic separation.',
+        stepByStepPredictions: [
+          'Water is absorbed by paper through capillary action',
+          'Water carries dissolved pigments up the paper',
+          'Different pigments have different solubilities',
+          'More soluble pigments travel further',
+          'Pigments separate into distinct bands'
+        ],
+        corrections: [],
+        safetyWarnings: [],
+        improvements: ['Try different solvents (rubbing alcohol)', 'Test food coloring'],
+        materialAnalysis: 'Common household and school supplies.',
+        formulaValidation: 'Rf value calculation correctly defined.'
+      }
+    },
+    {
+      id: 'chem-elephant-toothpaste',
+      title: 'Elephant Toothpaste',
+      category: 'chemistry',
+      difficulty: 'intermediate',
+      duration: '20 minutes',
+      ageRange: '12-16 years',
+      learningObjectives: [
+        'Understand catalysis',
+        'Observe rapid decomposition',
+        'Learn about reaction rates'
+      ],
+      description: 'Create a dramatic foam eruption by rapidly decomposing hydrogen peroxide with a catalyst.',
+      materials: [
+        'Hydrogen peroxide 12% (1/2 cup)',
+        'Dry yeast packet',
+        'Warm water (3 tablespoons)',
+        'Dish soap (squirt)',
+        'Food coloring',
+        'Plastic bottle',
+        'Tray to catch foam'
+      ],
+      steps: [
+        'Place bottle on tray to catch overflow.',
+        'Pour hydrogen peroxide into bottle.',
+        'Add dish soap and food coloring to bottle.',
+        'In separate container, mix yeast with warm water.',
+        'Pour yeast mixture into bottle.',
+        'Stand back and watch the dramatic foam eruption!',
+        'Discuss the catalytic action of yeast enzyme (catalase).'
+      ],
+      expectedResults: 'Rapid foam production as yeast catalase enzyme decomposes hydrogen peroxide into water and oxygen. Foam is warm due to exothermic reaction.',
+      safetyNotes: 'Use 12% or higher H₂O₂ with caution. Wear gloves and goggles. Do not touch foam immediately - it is warm.',
+      formulas: ['2H₂O₂ → 2H₂O + O₂ (catalyzed by catalase)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'caution',
+        scientificAccuracy: 95,
+        actualOutcome: 'Dramatic rapid foam production demonstrating catalysis.',
+        comparedToExpected: 'Results are visually impressive and clearly show catalytic effect.',
+        stepByStepPredictions: [
+          'Yeast contains catalase enzyme',
+          'Catalase rapidly breaks down H₂O₂',
+          'Oxygen gas is released quickly',
+          'Dish soap traps oxygen in foam',
+          'Exothermic reaction warms the foam'
+        ],
+        corrections: [],
+        safetyWarnings: ['Higher concentration H₂O₂ can burn skin', 'Foam may be hot'],
+        improvements: ['Try different catalysts (potassium iodide)'],
+        materialAnalysis: 'Hydrogen peroxide available at beauty supply stores.',
+        formulaValidation: 'Decomposition equation correctly balanced.'
+      }
+    },
+    {
+      id: 'chem-copper-sulfate-crystals',
+      title: 'Copper Sulfate Crystal Growing',
+      category: 'chemistry',
+      difficulty: 'intermediate',
+      duration: '1-2 weeks',
+      ageRange: '12-18 years',
+      learningObjectives: [
+        'Grow geometric crystals',
+        'Understand ionic compounds',
+        'Practice crystallography'
+      ],
+      description: 'Grow beautiful blue copper sulfate crystals through controlled crystallization.',
+      materials: [
+        'Copper sulfate powder (100g)',
+        'Distilled water (200ml)',
+        'Glass beaker or jar',
+        'Stirring rod',
+        'String or wire',
+        'Pencil',
+        'Hot plate or stove',
+        'Filter paper'
+      ],
+      steps: [
+        'Heat distilled water to near boiling.',
+        'Slowly add copper sulfate while stirring until no more dissolves.',
+        'Filter the hot solution to remove impurities.',
+        'Let solution cool slowly overnight.',
+        'Select best seed crystal that forms.',
+        'Tie seed crystal to string, suspend in fresh saturated solution.',
+        'Check daily, remove and dry crystal to view progress.',
+        'Continue growing for 1-2 weeks for large crystals.'
+      ],
+      expectedResults: 'Deep blue triclinic crystals form with characteristic geometric faces. Slow cooling and undisturbed conditions produce the largest, most perfect crystals.',
+      safetyNotes: 'Copper sulfate is toxic - do not ingest. Wash hands thoroughly. Adult supervision required.',
+      formulas: ['CuSO₄·5H₂O (copper sulfate pentahydrate)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'caution',
+        scientificAccuracy: 96,
+        actualOutcome: 'Beautiful geometric blue crystals form with proper technique.',
+        comparedToExpected: 'Results produce museum-quality crystals with patience.',
+        stepByStepPredictions: [
+          'Hot water dissolves more copper sulfate',
+          'Cooling creates supersaturated solution',
+          'Ions organize into crystal lattice',
+          'Crystal grows as more ions deposit',
+          'Slow growth produces better crystal faces'
+        ],
+        corrections: [],
+        safetyWarnings: ['Toxic if ingested', 'Keep away from children and pets'],
+        improvements: ['Control temperature precisely for perfect crystals'],
+        materialAnalysis: 'Copper sulfate available from garden/pool supply stores.',
+        formulaValidation: 'Hydrated formula correctly shown.'
+      }
+    },
+    {
+      id: 'chem-titration-basics',
+      title: 'Acid-Base Titration',
+      category: 'chemistry',
+      difficulty: 'advanced',
+      duration: '45 minutes',
+      ageRange: '15-18 years',
+      learningObjectives: [
+        'Learn quantitative analysis',
+        'Calculate unknown concentrations',
+        'Use indicators to find endpoints'
+      ],
+      description: 'Determine the concentration of an acid using a standardized base solution and indicator.',
+      materials: [
+        'Vinegar (unknown concentration)',
+        'Sodium hydroxide solution (0.1M)',
+        'Phenolphthalein indicator',
+        'Burette or graduated dropper',
+        'Conical flask',
+        'Pipette or syringe (10ml)',
+        'Stand and clamp'
+      ],
+      steps: [
+        'Set up burette with NaOH solution.',
+        'Measure 10ml of vinegar into conical flask.',
+        'Add 2-3 drops of phenolphthalein indicator.',
+        'Slowly add NaOH from burette, swirling constantly.',
+        'Stop when solution turns pale pink (endpoint).',
+        'Record volume of NaOH used.',
+        'Repeat 3 times for accuracy.',
+        'Calculate acetic acid concentration using stoichiometry.'
+      ],
+      expectedResults: 'Pink color appears at equivalence point when all acid is neutralized. Typical vinegar is about 5% acetic acid (0.8-0.9M).',
+      safetyNotes: 'NaOH is corrosive - wear goggles and gloves. Handle carefully. Neutralize spills.',
+      formulas: ['CH₃COOH + NaOH → CH₃COONa + H₂O', 'C₁V₁ = C₂V₂ (for 1:1 reactions)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'caution',
+        scientificAccuracy: 97,
+        actualOutcome: 'Accurate determination of acid concentration through stoichiometric calculation.',
+        comparedToExpected: 'Results should give 4-6% acetic acid for commercial vinegar.',
+        stepByStepPredictions: [
+          'Phenolphthalein is colorless in acid',
+          'NaOH neutralizes acetic acid',
+          'At equivalence, moles acid = moles base',
+          'Phenolphthalein turns pink in excess base',
+          'Calculation gives acid concentration'
+        ],
+        corrections: [],
+        safetyWarnings: ['NaOH causes chemical burns', 'Wear protective equipment'],
+        improvements: ['Use pH meter for more precise endpoint'],
+        materialAnalysis: 'Chemicals available from science suppliers.',
+        formulaValidation: 'Stoichiometric calculations correctly applied.'
       }
     }
   ],
@@ -681,10 +998,9 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
       learningObjectives: [
         'Measure period of oscillation',
         'Calculate gravitational acceleration',
-        'Analyze relationship between length and period',
-        'Practice data collection and graphing'
+        'Analyze relationship between length and period'
       ],
-      description: 'Investigate the relationship between pendulum length and period of oscillation to experimentally determine gravitational acceleration.',
+      description: 'Investigate the relationship between pendulum length and period of oscillation.',
       materials: [
         'String or thread (1 meter)',
         'Metal washers or small masses (50-100g)',
@@ -692,7 +1008,7 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
         'Meter stick',
         'Protractor',
         'Support stand or doorframe',
-        'Graph paper or computer for plotting'
+        'Graph paper'
       ],
       steps: [
         'Attach mass to string to create pendulum. Start with 50cm length.',
@@ -704,37 +1020,246 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
         'Plot period squared (T²) versus length (L) graph.',
         'Calculate slope and determine g using formula: slope = 4π²/g'
       ],
-      expectedResults: 'Period squared is directly proportional to length. Graph shows linear relationship with slope ≈ 4.0 s²/m. Calculated gravitational acceleration should be close to 9.8 m/s².',
-      safetyNotes: 'Ensure mass is securely attached. Keep clear of swinging pendulum. Use area where dropped mass cannot cause injury.',
+      expectedResults: 'Period squared is directly proportional to length. Graph shows linear relationship with slope ≈ 4.0 s²/m. Calculated g should be close to 9.8 m/s².',
+      safetyNotes: 'Ensure mass is securely attached. Keep clear of swinging pendulum.',
       formulas: ['T = 2π√(L/g)', 'T² = (4π²/g)L', 'g = 4π²L/T²'],
       preValidation: {
         isFeasible: true,
         safetyLevel: 'safe',
         scientificAccuracy: 94,
-        actualOutcome: 'Linear T² vs L relationship confirmed. Experimental g values typically range from 9.5-10.1 m/s² depending on measurement precision.',
-        comparedToExpected: 'Results closely match theoretical predictions. Small deviations due to air resistance and measurement uncertainty.',
+        actualOutcome: 'Linear T² vs L relationship confirmed. Experimental g values typically 9.5-10.1 m/s².',
+        comparedToExpected: 'Results closely match theoretical predictions.',
         stepByStepPredictions: [
           'Longer pendulums have longer periods',
-          'Period independent of mass (for small angles)',
-          'Period independent of amplitude (for small angles)',
+          'Period independent of mass',
+          'Period independent of amplitude (small angles)',
           'T² vs L graph is linear through origin',
           'Slope yields gravitational acceleration'
         ],
         corrections: [],
-        safetyWarnings: ['Secure mass firmly', 'Use small angles only', 'Clear area of obstacles'],
-        improvements: [
-          'Use photogate timer for better precision',
-          'Test with different masses to verify independence',
-          'Calculate percent error compared to accepted g value',
-          'Investigate effect of large angles'
-        ],
-        materialAnalysis: 'Simple household materials sufficient. Any dense mass works. String should be non-elastic.',
-        formulaValidation: 'Period formula derived from energy conservation and small angle approximation. Linearized equation allows easy determination of g from slope.'
+        safetyWarnings: ['Secure mass firmly', 'Use small angles only'],
+        improvements: ['Use photogate timer for better precision'],
+        materialAnalysis: 'Simple household materials sufficient.',
+        formulaValidation: 'Period formula correctly derived.'
       }
     },
     {
-      id: 'phys-lens-1',
-      title: 'Converging Lens and Image Formation',
+      id: 'phys-buoyancy',
+      title: 'Archimedes Principle and Buoyancy',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '10-14 years',
+      learningObjectives: [
+        'Understand buoyant force',
+        'Learn Archimedes principle',
+        'Predict floating and sinking'
+      ],
+      description: 'Investigate why objects float or sink by exploring buoyancy and displaced water.',
+      materials: [
+        'Large container with water',
+        'Various objects (clay, aluminum foil, coins, cork)',
+        'Overflow container',
+        'Measuring cup',
+        'Scale',
+        'Modeling clay'
+      ],
+      steps: [
+        'Set up overflow container to catch displaced water.',
+        'Predict which objects will float or sink.',
+        'Test each object and record results.',
+        'Shape clay into ball - observe it sinks.',
+        'Reshape same clay into boat shape - observe it floats.',
+        'Measure displaced water volume for floating objects.',
+        'Compare weight of object to weight of displaced water.'
+      ],
+      expectedResults: 'Objects float when they displace water equal to their weight. Shape affects displacement volume. Boat-shaped clay floats because it displaces more water.',
+      safetyNotes: 'Wipe up water spills promptly.',
+      formulas: ['Buoyant force = weight of displaced fluid', 'F_b = ρ_fluid × V_displaced × g'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 96,
+        actualOutcome: 'Clear demonstration of buoyancy principles.',
+        comparedToExpected: 'Results match Archimedes principle.',
+        stepByStepPredictions: [
+          'Object pushes water aside when submerged',
+          'Displaced water creates upward force',
+          'If buoyant force > weight, object floats',
+          'Shape determines displacement volume',
+          'Same mass can float or sink depending on shape'
+        ],
+        corrections: [],
+        safetyWarnings: [],
+        improvements: ['Calculate density of floating objects'],
+        materialAnalysis: 'Common household items.',
+        formulaValidation: 'Archimedes principle correctly stated.'
+      }
+    },
+    {
+      id: 'phys-simple-motor',
+      title: 'Building a Simple Electric Motor',
+      category: 'physics',
+      difficulty: 'intermediate',
+      duration: '45 minutes',
+      ageRange: '12-16 years',
+      learningObjectives: [
+        'Understand electromagnetic principles',
+        'Learn about motors and generators',
+        'Build a working device'
+      ],
+      description: 'Construct a simple DC motor using wire, magnets, and a battery to demonstrate electromagnetic principles.',
+      materials: [
+        'Insulated copper wire (about 1 meter)',
+        'D battery',
+        'Strong magnets (neodymium preferred)',
+        'Two safety pins or paper clips',
+        'Rubber bands',
+        'Sandpaper',
+        'Tape'
+      ],
+      steps: [
+        'Wind copper wire into tight coil (10-15 loops, about 3cm diameter).',
+        'Leave straight ends extending from coil.',
+        'Sand off insulation completely from one end.',
+        'Sand off insulation from only one side of the other end.',
+        'Attach safety pins to battery terminals using rubber bands.',
+        'Rest coil ends in safety pin loops.',
+        'Place magnets on battery under the coil.',
+        'Give coil a gentle push to start rotation.'
+      ],
+      expectedResults: 'Coil rotates continuously as magnetic field from magnet interacts with electromagnetic field from current-carrying coil. Half-sanded wire acts as commutator.',
+      safetyNotes: 'Battery may get warm with extended use. Handle magnets carefully - they can pinch.',
+      formulas: ['F = BIL (force on current-carrying wire)', 'Torque creates rotation'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 93,
+        actualOutcome: 'Working motor demonstrates electromagnetic force.',
+        comparedToExpected: 'Requires fine-tuning but works reliably.',
+        stepByStepPredictions: [
+          'Current flows through wire coil',
+          'Magnetic field forms around current-carrying wire',
+          'Permanent magnet interacts with electromagnet',
+          'Force causes coil to rotate',
+          'Half-sanded wire reverses current at right time'
+        ],
+        corrections: [],
+        safetyWarnings: ['Battery may heat up', 'Strong magnets can pinch'],
+        improvements: ['Try different coil sizes', 'Add more magnets'],
+        materialAnalysis: 'Simple electronics supplies.',
+        formulaValidation: 'Electromagnetic force equation correct.'
+      }
+    },
+    {
+      id: 'phys-sound-waves',
+      title: 'Visualizing Sound Waves',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '25 minutes',
+      ageRange: '8-14 years',
+      learningObjectives: [
+        'Understand sound as vibration',
+        'Observe wave patterns',
+        'Explore frequency and amplitude'
+      ],
+      description: 'Visualize sound waves using simple materials to see how sound travels through air.',
+      materials: [
+        'Bluetooth speaker or phone',
+        'Plastic wrap',
+        'Large bowl or container',
+        'Salt or rice grains',
+        'Rubber band',
+        'Tuning forks (optional)'
+      ],
+      steps: [
+        'Stretch plastic wrap tightly over bowl opening.',
+        'Secure with rubber band.',
+        'Sprinkle salt or rice on plastic wrap surface.',
+        'Hold speaker near (not touching) the plastic wrap.',
+        'Play low frequency tones and observe grain movement.',
+        'Change frequency and amplitude; observe differences.',
+        'Try speaking or singing near the surface.'
+      ],
+      expectedResults: 'Grains bounce and form patterns as sound waves vibrate the plastic. Lower frequencies create larger movements. Louder sounds move grains more.',
+      safetyNotes: 'Keep volume at reasonable levels to protect hearing.',
+      formulas: ['v = fλ (wave speed = frequency × wavelength)', 'Sound travels at ~343 m/s in air'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 94,
+        actualOutcome: 'Clear visualization of sound waves through grain movement.',
+        comparedToExpected: 'Works well with proper setup and bass frequencies.',
+        stepByStepPredictions: [
+          'Sound waves are pressure variations in air',
+          'Pressure waves hit plastic wrap',
+          'Wrap vibrates at sound frequency',
+          'Grains bounce due to vibration',
+          'Pattern reflects wave characteristics'
+        ],
+        corrections: [],
+        safetyWarnings: ['Protect hearing from loud sounds'],
+        improvements: ['Use strobe light to freeze patterns'],
+        materialAnalysis: 'Kitchen items and common electronics.',
+        formulaValidation: 'Wave equation correctly stated.'
+      }
+    },
+    {
+      id: 'phys-friction',
+      title: 'Investigating Friction',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '10-14 years',
+      learningObjectives: [
+        'Understand friction forces',
+        'Compare different surfaces',
+        'Measure coefficient of friction'
+      ],
+      description: 'Investigate how different surfaces affect friction using inclined planes.',
+      materials: [
+        'Smooth board (for ramp)',
+        'Various surfaces (sandpaper, carpet, plastic)',
+        'Small wooden block or toy car',
+        'Protractor',
+        'Ruler',
+        'Books for stacking'
+      ],
+      steps: [
+        'Create inclined plane using board and books.',
+        'Place block on surface at low angle.',
+        'Gradually increase angle until block starts sliding.',
+        'Measure and record the angle for different surfaces.',
+        'Calculate coefficient of friction: μ = tan(θ).',
+        'Repeat with different block weights.',
+        'Compare static vs kinetic friction.'
+      ],
+      expectedResults: 'Rougher surfaces require steeper angles to cause sliding. Coefficient of friction is tangent of the critical angle. Weight doesnt affect coefficient.',
+      safetyNotes: 'Ensure ramp is stable. Catch falling objects.',
+      formulas: ['μ = tan(θ) at point of sliding', 'F_friction = μN'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Clear measurement of friction differences between surfaces.',
+        comparedToExpected: 'Results demonstrate friction principles effectively.',
+        stepByStepPredictions: [
+          'Gravity component parallel to ramp increases with angle',
+          'Friction opposes motion',
+          'Sliding begins when gravity component exceeds friction',
+          'At critical angle, forces are balanced',
+          'Rougher surfaces have higher friction coefficients'
+        ],
+        corrections: [],
+        safetyWarnings: [],
+        improvements: ['Add lubricants to test their effect'],
+        materialAnalysis: 'Common household materials.',
+        formulaValidation: 'Friction coefficient formula correctly derived.'
+      }
+    },
+    {
+      id: 'phys-lens-magnification',
+      title: 'Lens Magnification and Image Formation',
       category: 'physics',
       difficulty: 'intermediate',
       duration: '50 minutes',
@@ -742,340 +1267,378 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
       learningObjectives: [
         'Understand real and virtual images',
         'Apply thin lens equation',
-        'Measure focal length experimentally',
-        'Investigate magnification'
+        'Measure focal length experimentally'
       ],
-      description: 'Explore image formation by converging lenses using various object distances and verify the thin lens equation.',
+      description: 'Explore image formation by converging lenses using various object distances.',
       materials: [
         'Converging lens (focal length 10-20cm)',
         'Optical bench or meter stick',
-        'Object (small illuminated arrow or LED)',
+        'Small illuminated object (LED)',
         'White screen',
         'Lens holder',
-        'Ruler or measuring tape',
-        'Dark room or dim lighting'
+        'Ruler'
       ],
       steps: [
-        'Set up optical bench with object holder, lens holder, and screen in line.',
-        'Place bright object at one end of bench.',
+        'Set up optical bench with object, lens, and screen.',
+        'Place bright object at one end.',
         'Position lens approximately 2 focal lengths from object.',
         'Move screen until sharp inverted image appears.',
-        'Measure object distance (u) and image distance (v) from lens center.',
-        'Measure object and image heights to calculate magnification.',
-        'Repeat for object distances: 3f, 2f, 1.5f, 1.2f, where f is focal length.',
-        'For each position, calculate 1/u + 1/v and compare to 1/f.',
-        'Try to form image with object at focal point and closer than focal point.'
+        'Measure object distance (u) and image distance (v).',
+        'Calculate 1/u + 1/v and compare to 1/f.',
+        'Repeat for different object distances.'
       ],
-      expectedResults: 'Real inverted images form when object is beyond focal point. Image is same size as object when both are at 2f. No real image forms when object is at f or closer. Thin lens equation 1/f = 1/u + 1/v is verified for all cases.',
-      safetyNotes: 'Do not use direct sunlight with lens (fire hazard). Handle glass lenses carefully. Keep electrical components away from water.',
-      formulas: ['1/f = 1/u + 1/v', 'm = v/u = h_i/h_o', 'Power (P) = 1/f (in meters)'],
+      expectedResults: 'Real inverted images form when object is beyond focal point. At 2f, image equals object size. Thin lens equation is verified.',
+      safetyNotes: 'Do not use direct sunlight with lens. Handle glass carefully.',
+      formulas: ['1/f = 1/u + 1/v', 'Magnification: m = -v/u = h_image/h_object'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 96,
+        actualOutcome: 'Thin lens equation verified through measurement.',
+        comparedToExpected: 'Results closely match theoretical predictions.',
+        stepByStepPredictions: [
+          'Light rays from object converge through lens',
+          'Real image forms where rays cross',
+          'Image inverted and varies in size with distance',
+          'Closer objects give larger, more distant images',
+          'Lens equation relates object, image distances and focal length'
+        ],
+        corrections: [],
+        safetyWarnings: ['Lens can focus sunlight and start fires'],
+        improvements: ['Compare with diverging lens'],
+        materialAnalysis: 'Simple optics equipment.',
+        formulaValidation: 'Thin lens equation correctly applied.'
+      }
+    },
+    {
+      id: 'phys-circuits',
+      title: 'Series and Parallel Circuits',
+      category: 'physics',
+      difficulty: 'intermediate',
+      duration: '45 minutes',
+      ageRange: '12-16 years',
+      learningObjectives: [
+        'Compare circuit configurations',
+        'Apply Ohms law',
+        'Measure voltage and current'
+      ],
+      description: 'Build and compare series and parallel circuits to understand current and voltage distribution.',
+      materials: [
+        'Battery pack (3-6V)',
+        'LED bulbs or small light bulbs (3)',
+        'Wires with alligator clips',
+        'Multimeter (optional)',
+        'Switch (optional)',
+        'Breadboard (optional)'
+      ],
+      steps: [
+        'Connect two bulbs in series with battery.',
+        'Observe brightness and record.',
+        'Disconnect one bulb and observe what happens.',
+        'Now connect same bulbs in parallel.',
+        'Compare brightness to series configuration.',
+        'Disconnect one bulb in parallel - observe others.',
+        'If multimeter available, measure voltage across each bulb.',
+        'Calculate resistance using Ohms law.'
+      ],
+      expectedResults: 'Series: bulbs are dimmer, removing one breaks circuit. Parallel: bulbs are brighter, removing one doesnt affect others. Voltage divides in series, current divides in parallel.',
+      safetyNotes: 'Use low voltage batteries. Check for short circuits.',
+      formulas: ['V = IR (Ohms law)', 'Series: R_total = R1 + R2', 'Parallel: 1/R_total = 1/R1 + 1/R2'],
       preValidation: {
         isFeasible: true,
         safetyLevel: 'safe',
         scientificAccuracy: 97,
-        actualOutcome: 'Clear demonstration of image formation. Thin lens equation verified within experimental error (typically <5%).',
-        comparedToExpected: 'Results match ray optics predictions. Real images observed beyond focal point, virtual images closer than focal point.',
+        actualOutcome: 'Clear demonstration of circuit configuration effects.',
+        comparedToExpected: 'Results match theoretical predictions.',
         stepByStepPredictions: [
-          'Object beyond 2f produces smaller, inverted real image',
-          'Object at 2f produces same-size, inverted real image',
-          'Object between f and 2f produces larger, inverted real image',
-          'Object at f produces no image (parallel rays)',
-          'Object closer than f produces magnified, upright virtual image',
-          'Thin lens equation holds for all real image positions'
+          'Series: same current through all components',
+          'Series: voltage divides between components',
+          'Parallel: same voltage across all components',
+          'Parallel: current divides between branches',
+          'Parallel provides multiple paths for current'
         ],
         corrections: [],
-        safetyWarnings: ['Never use direct sunlight through lens', 'Handle glass carefully', 'Ensure stable setup to prevent falls'],
-        improvements: [
-          'Plot 1/v vs 1/u graph (should be linear)',
-          'Determine focal length from multiple methods',
-          'Investigate chromatic aberration',
-          'Compare with diverging lens behavior'
-        ],
-        materialAnalysis: 'Convex lens can be obtained from old cameras or ordered from science suppliers. LED provides bright point source. Optical bench aids precise measurements.',
-        formulaValidation: 'Thin lens equation derived from paraxial ray approximation and is fundamental to geometric optics. Magnification formula follows from similar triangles.'
+        safetyWarnings: ['Avoid short circuits which heat wires'],
+        improvements: ['Calculate power consumption'],
+        materialAnalysis: 'Basic electronics components.',
+        formulaValidation: 'Ohms law and resistance formulas correct.'
       }
     },
     {
-      id: 'phys-electric-motor',
-      title: 'Simple DC Motor Construction',
+      id: 'phys-catapult',
+      title: 'Catapult Physics - Projectile Motion',
       category: 'physics',
-      difficulty: 'intermediate',
-      duration: '60 minutes',
-      ageRange: '13-16 years',
+      difficulty: 'beginner',
+      duration: '45 minutes',
+      ageRange: '10-14 years',
       learningObjectives: [
-        'Understand electromagnetic induction',
-        'Apply Lorentz force principle',
-        'Build functional electric motor',
-        'Investigate factors affecting motor speed'
+        'Understand projectile motion',
+        'Investigate launch angle effects',
+        'Apply kinetic and potential energy concepts'
       ],
-      description: 'Build a simple DC motor using wire coils and permanent magnets to demonstrate the conversion of electrical energy to mechanical energy.',
+      description: 'Build a simple catapult to investigate projectile motion and the optimal launch angle.',
       materials: [
-        'Insulated copper wire (1 meter, 24-26 gauge)',
-        'AA battery (1.5V)',
-        'Two safety pins',
-        'Small neodymium magnets (2)',
-        'Battery holder or tape',
-        'Sandpaper or knife',
-        'Cork or clay for base'
+        'Popsicle sticks (10-15)',
+        'Rubber bands',
+        'Plastic spoon',
+        'Small pompoms or marshmallows',
+        'Tape',
+        'Measuring tape',
+        'Protractor'
       ],
       steps: [
-        'Wrap copper wire around battery 10-15 times to form coil, leaving 5cm leads on each end.',
-        'Remove coil carefully and wrap wire ends around coil to secure shape.',
-        'Sand insulation completely off one wire end. On other end, sand only top half of insulation.',
-        'Insert safety pins into cork/clay base on each side of battery.',
-        'Place battery between pins and position coil so ends rest in safety pin loops.',
-        'Position magnets directly under coil, poles facing up.',
-        'Give coil gentle spin to start - it should continue rotating.',
-        'Observe direction of rotation and speed.',
-        'Test effect of: more battery voltage, stronger magnets, more coil turns.'
+        'Stack 8 popsicle sticks and secure with rubber bands at each end.',
+        'Place one stick through the bundle perpendicular to it.',
+        'Attach spoon to the top stick using rubber bands.',
+        'Adjust angle of launch arm.',
+        'Launch projectile and measure distance.',
+        'Test different pull-back distances.',
+        'Test different angles and find optimal angle.',
+        'Graph distance vs angle.'
       ],
-      expectedResults: 'Coil spins continuously when powered. Half-sanded wire acts as commutator, breaking circuit during half rotation. Stronger magnets and more voltage increase speed. Rotation direction reverses if magnet polarity or current direction reversed.',
-      safetyNotes: 'Battery and wire may become warm with extended use - allow cooling periods. Use fresh batteries only. Adult supervision recommended when using knife for sanding.',
-      formulas: ['F = BIL (Lorentz force)', 'τ = NIAB (Torque)', 'P = IV (Electrical power)', 'ε = -dΦ/dt (Induced EMF)'],
+      expectedResults: '45° gives maximum horizontal distance for ideal projectile motion. More pull-back gives more distance. Higher angles give more height but less distance.',
+      safetyNotes: 'Use soft projectiles. Never aim at people or fragile objects.',
+      formulas: ['Range: R = v²sin(2θ)/g', 'Maximum range at θ = 45°'],
       preValidation: {
         isFeasible: true,
         safetyLevel: 'safe',
-        scientificAccuracy: 93,
-        actualOutcome: 'Functional DC motor demonstrating energy conversion. Rotation speed depends on magnetic field strength, current, and number of coil turns.',
-        comparedToExpected: 'Motor operates as predicted. Half-sanded commutator successfully creates discontinuous contact.',
+        scientificAccuracy: 92,
+        actualOutcome: 'Projectile motion principles demonstrated.',
+        comparedToExpected: 'Results may deviate from ideal due to air resistance.',
         stepByStepPredictions: [
-          'Current flows through coil creating magnetic field',
-          'Magnetic field interacts with permanent magnet field',
-          'Lorentz force causes rotational torque on coil',
-          'Half-sanded commutator breaks circuit at vertical position',
-          'Momentum carries coil through de-energized half-rotation',
-          'Current resumes as bare wire contacts pin, continuing rotation'
+          'Pulling back spoon stores elastic potential energy',
+          'Release converts to kinetic energy',
+          'Projectile follows parabolic path',
+          'Angle determines trajectory shape',
+          '45° balances height and horizontal speed'
         ],
         corrections: [],
-        safetyWarnings: ['Monitor battery and wire temperature', 'Use insulated wire only', 'Keep magnets away from electronic devices'],
-        improvements: [
-          'Add multiple coils for smoother operation',
-          'Construct proper commutator with split ring',
-          'Measure rotational speed with tachometer',
-          'Calculate efficiency comparing electrical and mechanical power',
-          'Attach load to measure torque'
+        safetyWarnings: ['Use soft projectiles only'],
+        improvements: ['Add launcher power measurement'],
+        materialAnalysis: 'Craft supplies readily available.',
+        formulaValidation: 'Range equation correctly given.'
+      }
+    },
+    {
+      id: 'phys-thermal-conductivity',
+      title: 'Comparing Thermal Conductivity',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '10-14 years',
+      learningObjectives: [
+        'Understand heat conduction',
+        'Compare materials thermal properties',
+        'Learn about insulators and conductors'
+      ],
+      description: 'Compare how quickly different materials conduct heat using butter and metal/wood/plastic rods.',
+      materials: [
+        'Metal rod or spoon',
+        'Wooden rod or spoon',
+        'Plastic rod or spoon',
+        'Butter or margarine',
+        'Hot water in container',
+        'Timer',
+        'Peas or small beads'
+      ],
+      steps: [
+        'Attach small pieces of butter at same distance from end on each rod.',
+        'Press peas into butter pieces.',
+        'Place all rods in hot water simultaneously (butter end up).',
+        'Start timer.',
+        'Record when butter melts and pea falls on each rod.',
+        'Compare conduction times.',
+        'Classify materials as conductors or insulators.'
+      ],
+      expectedResults: 'Metal conducts heat fastest (pea falls first). Plastic and wood are poor conductors (insulators). Temperature difference drives heat flow.',
+      safetyNotes: 'Use caution with hot water. Do not touch heated metal.',
+      formulas: ['Q/t = kA(T₂-T₁)/L', 'k = thermal conductivity'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Clear ranking of thermal conductivities.',
+        comparedToExpected: 'Results clearly show metal > plastic > wood.',
+        stepByStepPredictions: [
+          'Hot water heats rod ends',
+          'Heat travels through material',
+          'Metals have free electrons that transfer energy quickly',
+          'Insulators have tightly bound electrons',
+          'Butter melts when sufficient heat arrives'
         ],
-        materialAnalysis: 'All materials are common and inexpensive. Neodymium magnets provide strong field in small size. Safety pins serve as low-friction bearings.',
-        formulaValidation: 'Lorentz force equation correctly describes force on current-carrying wire in magnetic field. Torque formula accounts for multiple turns and coil area.'
+        corrections: [],
+        safetyWarnings: ['Hot metal can burn'],
+        improvements: ['Use thermometers for quantitative data'],
+        materialAnalysis: 'Kitchen utensils work well.',
+        formulaValidation: 'Fouriers law correctly referenced.'
+      }
+    },
+    {
+      id: 'phys-center-of-mass',
+      title: 'Finding Center of Mass',
+      category: 'physics',
+      difficulty: 'beginner',
+      duration: '25 minutes',
+      ageRange: '10-14 years',
+      learningObjectives: [
+        'Locate center of mass experimentally',
+        'Understand stability and balance',
+        'Apply to irregular shapes'
+      ],
+      description: 'Find the center of mass of irregular shapes using the plumb line method.',
+      materials: [
+        'Cardboard shapes (irregular)',
+        'String',
+        'Small weight (washer or clip)',
+        'Push pin',
+        'Cork board',
+        'Pencil',
+        'Ruler'
+      ],
+      steps: [
+        'Cut an irregular shape from cardboard.',
+        'Poke hole near one edge.',
+        'Hang shape freely from pin through hole.',
+        'Hang plumb line (string with weight) from same pin.',
+        'Draw line along string on cardboard.',
+        'Repeat from 2-3 different holes.',
+        'Center of mass is where all lines intersect.',
+        'Verify by balancing shape on finger at that point.'
+      ],
+      expectedResults: 'All plumb lines intersect at a single point - the center of mass. Shape balances perfectly when supported at this point.',
+      safetyNotes: 'Use care with push pins.',
+      formulas: ['Center of mass: weighted average of positions', 'Σmᵢrᵢ / Σmᵢ'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 96,
+        actualOutcome: 'Center of mass accurately located.',
+        comparedToExpected: 'Method works for any shape.',
+        stepByStepPredictions: [
+          'Hanging object rotates until center of mass is below support',
+          'Plumb line shows vertical direction',
+          'Center of mass lies along plumb line',
+          'Multiple lines narrow down exact location',
+          'Object balances at center of mass'
+        ],
+        corrections: [],
+        safetyWarnings: ['Careful with sharp pins'],
+        improvements: ['Try 3D objects'],
+        materialAnalysis: 'Simple craft supplies.',
+        formulaValidation: 'Center of mass definition correct.'
       }
     }
   ],
   biology: [
     {
+      id: 'bio-photosynthesis-leaf',
+      title: 'Testing for Starch in Leaves',
+      category: 'biology',
+      difficulty: 'beginner',
+      duration: '45 minutes',
+      ageRange: '10-14 years',
+      learningObjectives: [
+        'Understand photosynthesis produces glucose',
+        'Learn starch storage in leaves',
+        'Perform iodine test'
+      ],
+      description: 'Test leaves for the presence of starch to demonstrate photosynthesis has occurred.',
+      materials: [
+        'Green leaf (exposed to light)',
+        'Green leaf (kept in dark 24-48 hours)',
+        'Boiling water',
+        'Ethanol (rubbing alcohol)',
+        'Iodine solution',
+        'Petri dish',
+        'Forceps',
+        'Heat source'
+      ],
+      steps: [
+        'Boil leaf in water for 1 minute to stop reactions.',
+        'Transfer to hot ethanol to remove chlorophyll (adult supervision).',
+        'Wait until leaf turns pale/white.',
+        'Rinse in water to soften.',
+        'Place in petri dish and add iodine solution.',
+        'Observe color change - blue/black indicates starch.',
+        'Compare light-exposed and dark-kept leaves.',
+        'Record and explain differences.'
+      ],
+      expectedResults: 'Light-exposed leaves turn blue/black (starch present). Dark-kept leaves remain brown (no starch). This proves photosynthesis requires light.',
+      safetyNotes: 'Adult supervision required. Ethanol is flammable - no open flames nearby. Use water bath to heat ethanol.',
+      formulas: ['6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂', 'Glucose → Starch (storage)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'caution',
+        scientificAccuracy: 96,
+        actualOutcome: 'Clear distinction between light and dark treated leaves.',
+        comparedToExpected: 'Results clearly demonstrate photosynthesis requirements.',
+        stepByStepPredictions: [
+          'Photosynthesis produces glucose in light',
+          'Excess glucose converted to starch for storage',
+          'No light = no photosynthesis = no starch',
+          'Iodine turns blue/black with starch',
+          'Color difference proves light requirement'
+        ],
+        corrections: [],
+        safetyWarnings: ['Ethanol is flammable', 'Use water bath not direct heat'],
+        improvements: ['Test variegated leaves to show chlorophyll requirement'],
+        materialAnalysis: 'Standard lab supplies.',
+        formulaValidation: 'Photosynthesis equation correct.'
+      }
+    },
+    {
       id: 'bio-seed-germination',
       title: 'Seed Germination Conditions',
       category: 'biology',
       difficulty: 'beginner',
-      duration: '7-10 days',
-      ageRange: '6-12 years',
+      duration: '7-14 days observation',
+      ageRange: '8-12 years',
       learningObjectives: [
-        'Understand requirements for germination',
-        'Learn scientific method',
-        'Practice observation and recording'
+        'Identify germination requirements',
+        'Set up controlled experiments',
+        'Practice data collection over time'
       ],
-      description: 'Investigate what conditions seeds need to germinate by testing water, light, and warmth.',
+      description: 'Investigate which conditions are necessary for seeds to germinate.',
       materials: [
-        'Bean or pea seeds (20)',
-        'Paper towels',
-        'Plastic bags (4)',
+        'Bean or cress seeds (20+)',
+        'Cotton wool or paper towels',
+        'Plastic containers (4)',
         'Water',
+        'Refrigerator access',
         'Labels',
         'Ruler'
       ],
       steps: [
-        'Set up 4 bags with damp paper towels and 5 seeds each.',
-        'Bag 1: Place in warm, light location.',
-        'Bag 2: Place in warm, dark location.',
-        'Bag 3: Place in refrigerator (cold, dark).',
-        'Bag 4: Let paper towel dry out (dry, warm).',
-        'Observe and record daily for 7-10 days.',
-        'Measure root and shoot growth.',
-        'Compare results and draw conclusions.'
+        'Set up 4 containers with cotton wool and 5 seeds each.',
+        'Container A: Water + Light + Warmth (control)',
+        'Container B: No water + Light + Warmth',
+        'Container C: Water + Light + Cold (refrigerator)',
+        'Container D: Water + Dark + Warmth',
+        'Observe daily for 1-2 weeks.',
+        'Measure and record root/shoot length.',
+        'Compare germination rates.'
       ],
-      expectedResults: 'Seeds need water and warmth to germinate. Light is not essential initially. Cold and dry conditions prevent germination.',
-      safetyNotes: 'Wash hands after handling seeds. Avoid mold growth.',
-      formulas: ['Germination rate = (seeds germinated / total seeds) × 100%'],
+      expectedResults: 'Seeds need water and warmth to germinate. Light is not essential initially. Cold slows/prevents germination. Dry seeds do not germinate.',
+      safetyNotes: 'Wash hands after handling seeds. Mold may grow - avoid inhaling.',
+      formulas: ['Germination rate = (germinated seeds / total seeds) × 100%'],
       preValidation: {
         isFeasible: true,
         safetyLevel: 'safe',
         scientificAccuracy: 95,
-        actualOutcome: 'Clear demonstration of germination requirements.',
-        comparedToExpected: 'Results consistently show water and warmth as key factors.',
+        actualOutcome: 'Clear identification of essential germination factors.',
+        comparedToExpected: 'Results demonstrate water and temperature requirements.',
         stepByStepPredictions: [
-          'Water activates seed enzymes',
-          'Warmth speeds metabolic reactions',
-          'Seeds in warm, moist conditions germinate first',
-          'Cold slows/stops germination',
-          'Dry conditions prevent germination'
+          'Water activates enzymes in seed',
+          'Enzymes break down stored food',
+          'Energy released for growth',
+          'Temperature affects enzyme activity',
+          'Light not needed until leaves develop'
         ],
         corrections: [],
-        safetyWarnings: ['Discard moldy seeds'],
-        improvements: ['Try different seed types', 'Test exact temperature ranges'],
-        materialAnalysis: 'Simple materials, reliable results.',
-        formulaValidation: 'Germination rate calculation is standard.'
-      }
-    },
-    {
-      id: 'bio-fingerprints',
-      title: 'Fingerprint Analysis',
-      category: 'biology',
-      difficulty: 'beginner',
-      duration: '30 minutes',
-      ageRange: '8-14 years',
-      learningObjectives: [
-        'Learn about fingerprint patterns',
-        'Understand uniqueness of individuals',
-        'Practice observation skills'
-      ],
-      description: 'Examine and classify fingerprint patterns to understand their uniqueness.',
-      materials: [
-        'Ink pad',
-        'White paper',
-        'Magnifying glass',
-        'Tape',
-        'Pencil',
-        'Classification chart'
-      ],
-      steps: [
-        'Press fingertip onto ink pad.',
-        'Roll fingertip onto white paper.',
-        'Repeat for all fingers.',
-        'Examine prints with magnifying glass.',
-        'Identify patterns: loop, whorl, or arch.',
-        'Compare prints with classmates.',
-        'Try lifting prints from surfaces using tape.'
-      ],
-      expectedResults: 'Each person has unique fingerprints. Patterns can be classified into three main types. No two prints are identical.',
-      safetyNotes: 'Use washable ink. Wash hands after activity.',
-      formulas: ['Three main patterns: loops (65%), whorls (30%), arches (5%)'],
-      preValidation: {
-        isFeasible: true,
-        safetyLevel: 'safe',
-        scientificAccuracy: 98,
-        actualOutcome: 'Successful identification and classification of fingerprint patterns.',
-        comparedToExpected: 'Patterns are clearly visible with good technique.',
-        stepByStepPredictions: [
-          'Ink transfers fingerprint ridges',
-          'Magnification reveals ridge details',
-          'Patterns can be categorized',
-          'Each finger has different pattern',
-          'No two people share prints'
-        ],
-        corrections: [],
-        safetyWarnings: [],
-        improvements: ['Create fingerprint database', 'Try forensic dusting powder'],
-        materialAnalysis: 'Simple office supplies.',
-        formulaValidation: 'Pattern frequency statistics are accurate.'
-      }
-    },
-    {
-      id: 'bio-leaf-chromatography',
-      title: 'Plant Pigment Chromatography',
-      category: 'biology',
-      difficulty: 'intermediate',
-      duration: '45 minutes',
-      ageRange: '12-18 years',
-      learningObjectives: [
-        'Understand photosynthetic pigments',
-        'Learn chromatography technique',
-        'Identify chlorophyll types'
-      ],
-      description: 'Separate and identify the different pigments in plant leaves using paper chromatography.',
-      materials: [
-        'Fresh green leaves (spinach)',
-        'Isopropyl alcohol',
-        'Coffee filter paper',
-        'Tall glass jar',
-        'Pencil',
-        'Mortar and pestle',
-        'Scissors'
-      ],
-      steps: [
-        'Crush leaves with alcohol in mortar.',
-        'Cut filter paper strip to fit jar.',
-        'Draw pencil line 2cm from bottom.',
-        'Dab leaf extract on line repeatedly.',
-        'Pour small amount of alcohol in jar.',
-        'Suspend paper with extract line above alcohol.',
-        'Wait 30-45 minutes as solvent rises.',
-        'Remove and identify colored bands.'
-      ],
-      expectedResults: 'Multiple pigment bands separate: carotenoids (yellow/orange), xanthophylls (yellow), chlorophyll a (blue-green), chlorophyll b (yellow-green).',
-      safetyNotes: 'Use alcohol in ventilated area. Avoid open flames. Adult supervision recommended.',
-      formulas: ['Rf = distance pigment traveled / distance solvent traveled'],
-      preValidation: {
-        isFeasible: true,
-        safetyLevel: 'safe',
-        scientificAccuracy: 95,
-        actualOutcome: 'Clear separation of multiple pigments showing leaf complexity.',
-        comparedToExpected: 'Four or more distinct bands visible.',
-        stepByStepPredictions: [
-          'Crushing releases pigments into alcohol',
-          'Alcohol carries pigments up paper',
-          'Different pigments have different solubilities',
-          'Less soluble pigments travel less',
-          'Bands separate by solubility'
-        ],
-        corrections: [],
-        safetyWarnings: ['Alcohol is flammable', 'Ventilate area'],
-        improvements: ['Compare different leaf types', 'Calculate Rf values'],
-        materialAnalysis: 'Readily available materials.',
-        formulaValidation: 'Rf formula is standard chromatography calculation.'
-      }
-    },
-    {
-      id: 'bio-yeast-fermentation',
-      title: 'Yeast Fermentation and CO₂ Production',
-      category: 'biology',
-      difficulty: 'intermediate',
-      duration: '60 minutes',
-      ageRange: '12-18 years',
-      learningObjectives: [
-        'Understand anaerobic respiration',
-        'Measure metabolic activity',
-        'Learn about fermentation applications'
-      ],
-      description: 'Investigate yeast fermentation by measuring CO₂ production with different sugar types.',
-      materials: [
-        'Dry yeast (3 packets)',
-        'Sugar, honey, artificial sweetener',
-        'Warm water',
-        'Balloons (3)',
-        'Plastic bottles (3)',
-        'Measuring cups',
-        'Thermometer'
-      ],
-      steps: [
-        'Add 1 tbsp yeast and 1 cup warm water (40°C) to each bottle.',
-        'Add 2 tbsp sugar to bottle 1.',
-        'Add 2 tbsp honey to bottle 2.',
-        'Add 2 tbsp artificial sweetener to bottle 3.',
-        'Stretch balloon over each bottle neck.',
-        'Observe balloon inflation over 30 minutes.',
-        'Measure and compare balloon sizes.',
-        'Discuss results.'
-      ],
-      expectedResults: 'Sugar and honey bottles produce CO₂ (balloons inflate). Artificial sweetener produces little/no CO₂ as yeast cannot metabolize it.',
-      safetyNotes: 'Use warm, not hot water. Safe activity.',
-      formulas: ['C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (fermentation)', 'Rate = CO₂ produced / time'],
-      preValidation: {
-        isFeasible: true,
-        safetyLevel: 'safe',
-        scientificAccuracy: 96,
-        actualOutcome: 'Clear demonstration of fermentation with visible CO₂ production.',
-        comparedToExpected: 'Results match predictions about fermentable sugars.',
-        stepByStepPredictions: [
-          'Yeast activates in warm water',
-          'Yeast enzymes break down fermentable sugars',
-          'Glucose is converted to ethanol and CO₂',
-          'CO₂ inflates balloon',
-          'No fermentation with artificial sweeteners'
-        ],
-        corrections: [],
-        safetyWarnings: ['Check water temperature'],
-        improvements: ['Test different temperatures', 'Measure balloon circumference precisely'],
-        materialAnalysis: 'Common kitchen ingredients.',
-        formulaValidation: 'Fermentation equation is biochemically accurate.'
+        safetyWarnings: ['Dispose of moldy containers properly'],
+        improvements: ['Try different seed types', 'Test soil vs no soil'],
+        materialAnalysis: 'Kitchen and garden supplies.',
+        formulaValidation: 'Germination rate calculation correct.'
       }
     },
     {
@@ -1086,17 +1649,17 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
       duration: '30 minutes',
       ageRange: '10-16 years',
       learningObjectives: [
+        'Measure pulse rate accurately',
         'Understand cardiovascular response',
-        'Learn to measure pulse',
-        'Analyze data graphically'
+        'Analyze fitness through recovery time'
       ],
-      description: 'Measure how heart rate changes with different levels of physical activity.',
+      description: 'Investigate how different types and intensities of exercise affect heart rate.',
       materials: [
-        'Stopwatch',
-        'Recording sheet',
-        'Pen',
-        'Open space for exercise',
-        'Graph paper'
+        'Stopwatch or timer',
+        'Notebook',
+        'Graph paper',
+        'Space for exercise',
+        'Water for hydration'
       ],
       steps: [
         'Learn to find pulse at wrist or neck.',
@@ -1124,7 +1687,7 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
           'Recovery time indicates fitness level'
         ],
         corrections: [],
-        safetyWarnings: ['Don\'t overexert', 'Stay hydrated'],
+        safetyWarnings: ['Dont overexert', 'Stay hydrated'],
         improvements: ['Compare different exercises', 'Track over weeks'],
         materialAnalysis: 'No special equipment needed.',
         formulaValidation: 'Heart rate formulas are medically standard.'
@@ -1135,13 +1698,12 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
       title: 'Osmosis in Plant Cells with Potato Cylinders',
       category: 'biology',
       difficulty: 'beginner',
-      duration: '90 minutes (including 60 min observation)',
+      duration: '90 minutes',
       ageRange: '12-16 years',
       learningObjectives: [
         'Understand osmosis and water potential',
         'Observe turgidity and plasmolysis',
-        'Calculate percentage mass change',
-        'Relate cell structure to function'
+        'Calculate percentage mass change'
       ],
       description: 'Investigate osmosis by measuring mass changes in potato cylinders placed in solutions of different concentrations.',
       materials: [
@@ -1156,48 +1718,40 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
         'Labels'
       ],
       steps: [
-        'Prepare six salt/sugar solutions: 0% (distilled water), 0.2%, 0.4%, 0.6%, 0.8%, 1.0%.',
-        'Label six beakers with concentrations and pour 50ml of each solution.',
+        'Prepare six salt/sugar solutions: 0%, 0.2%, 0.4%, 0.6%, 0.8%, 1.0%.',
         'Cut 6 potato cylinders using cork borer, each 5cm long.',
-        'Blot cylinders dry and measure mass of each to 0.01g. Record initial masses.',
-        'Place one cylinder in each beaker, ensuring fully submerged.',
+        'Blot cylinders dry and measure mass to 0.01g.',
+        'Place one cylinder in each beaker, fully submerged.',
         'Leave for 60 minutes.',
-        'Remove cylinders, blot dry, and measure final mass of each.',
+        'Remove cylinders, blot dry, measure final mass.',
         'Calculate percentage mass change: [(final-initial)/initial] × 100',
         'Plot graph of concentration vs. percentage mass change.'
       ],
-      expectedResults: 'Cylinders in dilute solutions gain mass (water enters by osmosis). Cylinders in concentrated solutions lose mass (water exits). Graph shows negative correlation. Zero mass change point indicates isotonic concentration.',
-      safetyNotes: 'Use caution with cork borer and knives. Wash hands after handling potatoes. Clean all equipment after use.',
-      formulas: ['% change = [(final mass - initial mass) / initial mass] × 100', 'Water potential (Ψ) = Ψs + Ψp'],
+      expectedResults: 'Cylinders in dilute solutions gain mass. Cylinders in concentrated solutions lose mass. Zero mass change indicates isotonic concentration.',
+      safetyNotes: 'Use caution with cork borer and knives. Wash hands after handling potatoes.',
+      formulas: ['% change = [(final - initial) / initial] × 100', 'Water potential (Ψ) = Ψs + Ψp'],
       preValidation: {
         isFeasible: true,
         safetyLevel: 'safe',
         scientificAccuracy: 96,
-        actualOutcome: 'Clear demonstration of osmosis. Mass changes correlate with solution concentration. Students can determine isotonic point where net osmosis is zero.',
-        comparedToExpected: 'Results closely match predictions. Slight variations due to potato variety and cell membrane integrity.',
+        actualOutcome: 'Clear demonstration of osmosis with mass changes.',
+        comparedToExpected: 'Results closely match predictions.',
         stepByStepPredictions: [
-          'In hypotonic solutions, water enters potato cells by osmosis',
+          'Water enters cells in hypotonic solutions',
           'Cells become turgid, increasing mass',
-          'In hypertonic solutions, water leaves cells',
+          'Water leaves cells in hypertonic solutions',
           'Cells become plasmolyzed, decreasing mass',
-          'Isotonic solution shows minimal mass change',
-          'Graph intersection with x-axis indicates potato cell sap concentration'
+          'Isotonic solution shows minimal change'
         ],
         corrections: [],
-        safetyWarnings: ['Adult supervision for cutting', 'Ensure cork borer is sharp to avoid slipping'],
-        improvements: [
-          'Use microscope to observe plasmolysis',
-          'Test multiple vegetables for comparison',
-          'Measure length changes as well as mass',
-          'Calculate water potential values',
-          'Investigate temperature effects'
-        ],
-        materialAnalysis: 'Potatoes are ideal as cells are large and tissue is uniform. All materials are household items. Balance accuracy affects precision.',
-        formulaValidation: 'Percentage change formula is standard for comparing relative changes. Water potential equation combines solute and pressure components correctly.'
+        safetyWarnings: ['Adult supervision for cutting'],
+        improvements: ['Use microscope to observe plasmolysis'],
+        materialAnalysis: 'Common kitchen items.',
+        formulaValidation: 'Percentage change formula correctly applied.'
       }
     },
     {
-      id: 'bio-photosynthesis',
+      id: 'bio-photosynthesis-elodea',
       title: 'Rate of Photosynthesis Using Elodea',
       category: 'biology',
       difficulty: 'intermediate',
@@ -1206,130 +1760,540 @@ export const experimentTemplates: Record<ExperimentCategory, ExperimentTemplate[
       learningObjectives: [
         'Measure photosynthetic rate',
         'Investigate limiting factors',
-        'Understand light-dependent reactions',
-        'Practice quantitative data collection'
+        'Understand light-dependent reactions'
       ],
-      description: 'Measure the rate of photosynthesis in aquatic plants by counting oxygen bubbles produced under different light intensities.',
+      description: 'Measure the rate of photosynthesis in aquatic plants by counting oxygen bubbles.',
       materials: [
-        'Elodea or pondweed sprigs (3-4)',
-        'Large beaker or glass container',
+        'Elodea or pondweed sprigs',
+        'Large beaker',
         'Lamp with adjustable position',
-        'Funnel',
-        'Test tube',
         'Sodium bicarbonate (baking soda)',
         'Water',
         'Ruler',
-        'Stopwatch',
-        'Thermometer'
+        'Stopwatch'
       ],
       steps: [
-        'Fill beaker with water and dissolve 1/2 teaspoon baking soda (CO₂ source).',
-        'Place several Elodea sprigs in beaker with cut ends pointing up.',
-        'Place inverted funnel over plants with stem above water level.',
-        'Fill test tube with water and invert over funnel stem.',
-        'Position lamp 10cm from beaker. Allow 5 minutes for plant to adjust.',
-        'Count oxygen bubbles rising from cut stems for 1 minute. Repeat 3 times.',
-        'Move lamp to 20cm, 30cm, 40cm distances and repeat counting.',
-        'Monitor water temperature throughout (should remain constant).',
+        'Fill beaker with water and dissolve 1/2 teaspoon baking soda.',
+        'Place Elodea sprigs with cut ends pointing up.',
+        'Position lamp 10cm from beaker. Allow 5 minutes adjustment.',
+        'Count oxygen bubbles for 1 minute. Repeat 3 times.',
+        'Move lamp to 20cm, 30cm, 40cm and repeat counting.',
         'Plot graph of bubble rate vs. light distance.'
       ],
-      expectedResults: 'Bubble production rate decreases as lamp distance increases (inverse square law). Rate is highest closest to light source. Graph shows exponential decrease. Temperature increase may also affect rate.',
-      safetyNotes: 'Lamp may become hot - do not touch during experiment. Ensure electrical safety around water. Use LED lamp to minimize heating.',
-      formulas: ['6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂', 'Light intensity ∝ 1/distance²', 'Rate of photosynthesis = bubbles per minute'],
+      expectedResults: 'Bubble production decreases as lamp distance increases. Rate is highest closest to light source.',
+      safetyNotes: 'Lamp may become hot. Ensure electrical safety around water.',
+      formulas: ['6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂', 'Light intensity ∝ 1/distance²'],
       preValidation: {
         isFeasible: true,
         safetyLevel: 'safe',
         scientificAccuracy: 92,
-        actualOutcome: 'Bubble production provides measurable indicator of photosynthetic rate. Light intensity significantly affects rate, demonstrating limiting factor principle.',
-        comparedToExpected: 'Clear relationship between light and photosynthetic rate. Bubble counting may have variability but trend is evident.',
+        actualOutcome: 'Bubble production indicates photosynthetic rate.',
+        comparedToExpected: 'Clear relationship between light and rate.',
         stepByStepPredictions: [
-          'Light energy drives photosynthesis in chloroplasts',
+          'Light energy drives photosynthesis',
           'Water is split producing oxygen gas',
-          'Oxygen dissolves in water and forms bubbles at cut ends',
-          'Higher light intensity increases rate up to saturation point',
-          'Rate decreases with distance following inverse square law',
-          'Temperature and CO₂ may also limit rate'
+          'Higher light intensity increases rate',
+          'Rate decreases with distance',
+          'CO₂ may also limit rate'
         ],
         corrections: [],
-        safetyWarnings: ['Keep lamp away from water', 'Monitor temperature', 'Use care with glass equipment'],
-        improvements: [
-          'Collect oxygen gas in graduated tube for volume measurement',
-          'Test different CO₂ concentrations',
-          'Investigate temperature effects',
-          'Use light meter for precise intensity measurement',
-          'Test different wavelengths of light',
-          'Calculate rate per gram of plant tissue'
-        ],
-        materialAnalysis: 'Elodea is ideal as it photosynthesizes rapidly and produces visible bubbles. Baking soda provides sufficient CO₂. Fresh, healthy plants are essential.',
-        formulaValidation: 'Photosynthesis equation correctly represents overall process. Inverse square law applies to light intensity from point source.'
+        safetyWarnings: ['Keep lamp away from water'],
+        improvements: ['Test different CO₂ concentrations'],
+        materialAnalysis: 'Pet store supplies and household items.',
+        formulaValidation: 'Photosynthesis equation correct.'
       }
     },
     {
       id: 'bio-enzyme-catalase',
-      title: 'Catalase Enzyme Activity and Substrate Concentration',
+      title: 'Catalase Enzyme Activity',
       category: 'biology',
       difficulty: 'intermediate',
       duration: '50 minutes',
       ageRange: '15-18 years',
       learningObjectives: [
-        'Understand enzyme function and specificity',
-        'Investigate effect of substrate concentration',
-        'Measure reaction rate',
+        'Understand enzyme function',
+        'Investigate substrate concentration effects',
         'Analyze enzyme kinetics'
       ],
-      description: 'Investigate how catalase enzyme from liver breaks down hydrogen peroxide at different substrate concentrations, measuring oxygen production.',
+      description: 'Investigate how catalase breaks down hydrogen peroxide at different concentrations.',
       materials: [
-        'Fresh liver (chicken or beef, 20g)',
+        'Fresh liver (20g)',
         'Hydrogen peroxide 3% (50ml)',
         'Distilled water',
-        'Blender or mortar and pestle',
-        'Filter paper or cheesecloth',
+        'Blender or mortar',
         'Test tubes (5)',
-        'Measuring cylinders',
         'Stopwatch',
         'Ruler',
-        'Dish soap (1 drop per tube)'
+        'Dish soap'
       ],
       steps: [
-        'Blend liver with 50ml water to create enzyme solution. Filter to remove solids.',
-        'Prepare hydrogen peroxide dilutions: 3%, 2%, 1%, 0.5%, 0.25% in labeled test tubes.',
-        'Add one drop of dish soap to each tube (helps visualize oxygen as foam).',
-        'Add 2ml enzyme solution to first tube and immediately start timer.',
-        'Measure foam height at 1 minute. Record value.',
-        'Repeat for each concentration, using fresh enzyme solution each time.',
-        'Plot graph of foam height (reaction rate) vs. substrate concentration.',
-        'Calculate initial rate of reaction for each concentration.'
+        'Blend liver with 50ml water. Filter to remove solids.',
+        'Prepare H₂O₂ dilutions: 3%, 2%, 1%, 0.5%, 0.25%.',
+        'Add one drop dish soap to each tube.',
+        'Add 2ml enzyme solution to first tube, start timer.',
+        'Measure foam height at 1 minute.',
+        'Repeat for each concentration.',
+        'Plot foam height vs. substrate concentration.'
       ],
-      expectedResults: 'Higher hydrogen peroxide concentrations produce more oxygen (taller foam) initially. Reaction rate increases with substrate concentration but may level off at high concentrations (enzyme saturation). Graph shows hyperbolic curve characteristic of Michaelis-Menten kinetics.',
-      safetyNotes: 'Wear safety goggles and gloves. Handle hydrogen peroxide with care - it can bleach skin and clothing. Wash hands after handling liver. Dispose of biological waste properly.',
-      formulas: ['2H₂O₂ → 2H₂O + O₂ (catalase enzyme)', 'v = Vmax[S] / (Km + [S]) (Michaelis-Menten)', 'Initial rate = Δ[product] / Δtime'],
+      expectedResults: 'Higher H₂O₂ concentrations produce more foam initially. Rate levels off at high concentrations (enzyme saturation).',
+      safetyNotes: 'Wear goggles and gloves. Handle H₂O₂ carefully. Wash hands after handling liver.',
+      formulas: ['2H₂O₂ → 2H₂O + O₂', 'v = Vmax[S] / (Km + [S])'],
       preValidation: {
         isFeasible: true,
         safetyLevel: 'safe',
         scientificAccuracy: 95,
-        actualOutcome: 'Clear demonstration of enzyme activity. Foam height correlates with reaction rate. Substrate concentration significantly affects rate up to saturation point.',
-        comparedToExpected: 'Results match enzyme kinetics theory. Hyperbolic relationship observed between substrate concentration and rate.',
+        actualOutcome: 'Foam height correlates with reaction rate.',
+        comparedToExpected: 'Hyperbolic relationship observed.',
         stepByStepPredictions: [
-          'Catalase enzyme binds to hydrogen peroxide substrate',
-          'Enzyme-substrate complex forms',
-          'Hydrogen peroxide is broken down into water and oxygen',
-          'Oxygen gas creates foam with dish soap',
-          'Higher substrate concentration increases collision frequency',
-          'At high concentrations, all enzyme active sites occupied (saturation)',
-          'Rate plateaus when enzyme is saturated'
+          'Catalase binds to H₂O₂ substrate',
+          'H₂O₂ broken into water and oxygen',
+          'Oxygen creates foam',
+          'Higher substrate = faster rate (initially)',
+          'Enzyme saturates at high concentrations'
         ],
         corrections: [],
-        safetyWarnings: ['Handle hydrogen peroxide carefully', 'Use gloves when handling liver', 'Ensure good ventilation'],
-        improvements: [
-          'Test effect of temperature on enzyme activity',
-          'Investigate pH effects',
-          'Add enzyme inhibitors to demonstrate competitive inhibition',
-          'Use oxygen sensor for quantitative measurement',
-          'Calculate Vmax and Km from data',
-          'Compare catalase activity in different tissues'
+        safetyWarnings: ['Handle H₂O₂ carefully', 'Use gloves'],
+        improvements: ['Test temperature effects'],
+        materialAnalysis: 'Liver is rich source of catalase.',
+        formulaValidation: 'Michaelis-Menten kinetics correctly referenced.'
+      }
+    },
+    {
+      id: 'bio-dna-extraction',
+      title: 'DNA Extraction from Fruit',
+      category: 'biology',
+      difficulty: 'beginner',
+      duration: '30 minutes',
+      ageRange: '10-16 years',
+      learningObjectives: [
+        'Understand DNA is in all living cells',
+        'Learn basic extraction techniques',
+        'Observe DNA precipitation'
+      ],
+      description: 'Extract visible DNA from strawberries or bananas using household materials.',
+      materials: [
+        'Strawberries or banana (ripe)',
+        'Dish soap',
+        'Salt',
+        'Rubbing alcohol (cold)',
+        'Zip-lock bag',
+        'Coffee filter',
+        'Clear glass',
+        'Wooden skewer'
+      ],
+      steps: [
+        'Chill rubbing alcohol in freezer for 30 minutes.',
+        'Mash fruit in zip-lock bag until smooth.',
+        'Add 1 tbsp dish soap and 1/2 tsp salt, mix gently.',
+        'Filter mixture through coffee filter into glass.',
+        'Add equal volume of cold rubbing alcohol slowly.',
+        'Let layers separate for 2-3 minutes.',
+        'Use wooden skewer to spool out white stringy DNA.',
+        'Observe the extracted DNA.'
+      ],
+      expectedResults: 'White, stringy material (DNA) precipitates at interface between layers. Can be spooled out on skewer.',
+      safetyNotes: 'Do not drink any solutions. Wash hands after experiment.',
+      formulas: ['DNA structure: sugar-phosphate backbone with nucleotide bases'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 93,
+        actualOutcome: 'Visible DNA strands can be collected.',
+        comparedToExpected: 'Works well with ripe strawberries.',
+        stepByStepPredictions: [
+          'Mashing breaks cell walls',
+          'Soap dissolves cell membranes',
+          'Salt neutralizes DNA charge',
+          'DNA precipitates in cold alcohol',
+          'White strands are DNA clumped together'
         ],
-        materialAnalysis: 'Liver is rich source of catalase enzyme. Fresh tissue essential for high activity. Hydrogen peroxide is common household item. Dish soap makes oxygen visible.',
-        formulaValidation: 'Catalase reaction equation correctly shows decomposition. Michaelis-Menten equation is fundamental model of enzyme kinetics accurately describing saturation behavior.'
+        corrections: [],
+        safetyWarnings: ['Alcohol can irritate eyes'],
+        improvements: ['Try different fruits', 'Compare quantities'],
+        materialAnalysis: 'Kitchen ingredients only.',
+        formulaValidation: 'DNA structure correctly described.'
+      }
+    },
+    {
+      id: 'bio-respiration',
+      title: 'Measuring Respiration Rate',
+      category: 'biology',
+      difficulty: 'intermediate',
+      duration: '40 minutes',
+      ageRange: '14-18 years',
+      learningObjectives: [
+        'Understand cellular respiration',
+        'Measure CO₂ production',
+        'Compare germinating and dormant seeds'
+      ],
+      description: 'Compare respiration rates by measuring carbon dioxide production from germinating seeds.',
+      materials: [
+        'Germinating pea seeds',
+        'Dry pea seeds (same quantity)',
+        'Glass beads (control)',
+        'Limewater or indicator solution',
+        'Test tubes',
+        'Rubber stoppers with tubing',
+        'Thermometer'
+      ],
+      steps: [
+        'Soak germinating seeds for 24-48 hours beforehand.',
+        'Set up three tubes: germinating seeds, dry seeds, glass beads.',
+        'Connect tubes to limewater via tubing.',
+        'Leave in warm place for 30 minutes.',
+        'Observe limewater for cloudiness (CO₂ indicator).',
+        'Compare CO₂ production between groups.',
+        'Relate results to respiration rates.'
+      ],
+      expectedResults: 'Germinating seeds produce most CO₂ (cloudy limewater). Dry seeds produce little. Glass beads produce none.',
+      safetyNotes: 'Do not drink limewater. Wash hands after handling.',
+      formulas: ['C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP', 'Limewater: Ca(OH)₂ + CO₂ → CaCO₃ (cloudy)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 94,
+        actualOutcome: 'Clear difference in CO₂ production between groups.',
+        comparedToExpected: 'Results demonstrate respiration in living cells.',
+        stepByStepPredictions: [
+          'Germinating seeds are metabolically active',
+          'Active cells respire to produce energy',
+          'Respiration produces CO₂',
+          'CO₂ turns limewater cloudy',
+          'Dormant seeds have minimal respiration'
+        ],
+        corrections: [],
+        safetyWarnings: ['Limewater is mildly corrosive'],
+        improvements: ['Measure CO₂ quantitatively'],
+        materialAnalysis: 'Science lab supplies.',
+        formulaValidation: 'Respiration equation correctly balanced.'
+      }
+    },
+    {
+      id: 'bio-diffusion',
+      title: 'Diffusion in Agar',
+      category: 'biology',
+      difficulty: 'beginner',
+      duration: '60 minutes',
+      ageRange: '12-16 years',
+      learningObjectives: [
+        'Understand diffusion',
+        'Measure diffusion rates',
+        'Apply to biological membranes'
+      ],
+      description: 'Observe diffusion of dye through agar gel to understand passive transport.',
+      materials: [
+        'Agar powder',
+        'Water',
+        'Petri dishes',
+        'Food coloring (different colors)',
+        'Ruler',
+        'Timer',
+        'Toothpicks or straws'
+      ],
+      steps: [
+        'Prepare agar according to package directions.',
+        'Pour into petri dishes and let solidify.',
+        'Make small wells in agar using straw.',
+        'Add drops of different food colors to wells.',
+        'Measure initial well diameter.',
+        'Record color spread at 10, 20, 30, 60 minutes.',
+        'Calculate rate of diffusion.',
+        'Compare different dye colors.'
+      ],
+      expectedResults: 'Dye spreads outward from wells at measurable rate. Smaller molecules diffuse faster. Temperature affects diffusion speed.',
+      safetyNotes: 'Agar gets hot when preparing. Food coloring stains.',
+      formulas: ['Diffusion rate ∝ concentration gradient', 'Rate ∝ 1/√(molecular weight)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 94,
+        actualOutcome: 'Clear visualization of diffusion process.',
+        comparedToExpected: 'Results show predictable diffusion patterns.',
+        stepByStepPredictions: [
+          'Dye molecules are concentrated in well',
+          'Random molecular motion causes spreading',
+          'Molecules move from high to low concentration',
+          'Diffusion continues until equilibrium',
+          'Larger molecules diffuse more slowly'
+        ],
+        corrections: [],
+        safetyWarnings: ['Hot agar can burn'],
+        improvements: ['Test temperature effects'],
+        materialAnalysis: 'Cooking supplies readily available.',
+        formulaValidation: 'Diffusion principles correctly stated.'
+      }
+    },
+    {
+      id: 'bio-yeast-fermentation',
+      title: 'Yeast Fermentation',
+      category: 'biology',
+      difficulty: 'beginner',
+      duration: '45 minutes',
+      ageRange: '10-14 years',
+      learningObjectives: [
+        'Understand fermentation',
+        'Observe CO₂ production',
+        'Compare sugar types'
+      ],
+      description: 'Investigate yeast fermentation by measuring carbon dioxide production with different sugars.',
+      materials: [
+        'Active dry yeast',
+        'Different sugars (table, honey, artificial)',
+        'Warm water',
+        'Balloons',
+        'Plastic bottles (3)',
+        'Measuring spoons',
+        'Ruler'
+      ],
+      steps: [
+        'Add 1 packet yeast to each bottle with warm water.',
+        'Add 2 tbsp of different sugar to each bottle.',
+        'Stretch balloon over each bottle opening.',
+        'Swirl gently to mix.',
+        'Place in warm location.',
+        'Measure balloon inflation at 10, 20, 30 minutes.',
+        'Compare CO₂ production between sugar types.'
+      ],
+      expectedResults: 'Real sugars produce significant CO₂ (balloon inflates). Artificial sweeteners produce none. Honey works but may be slower.',
+      safetyNotes: 'Use warm, not hot water (40°C/104°F). Supervise young children with balloons.',
+      formulas: ['C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + ATP', 'Glucose → Ethanol + Carbon dioxide'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 95,
+        actualOutcome: 'Clear CO₂ production from real sugars.',
+        comparedToExpected: 'Dramatic balloon inflation with table sugar.',
+        stepByStepPredictions: [
+          'Yeast cells activate in warm water',
+          'Yeast enzymes break down sugar',
+          'Fermentation produces CO₂ and alcohol',
+          'CO₂ inflates balloon',
+          'Artificial sweeteners cannot be metabolized'
+        ],
+        corrections: [],
+        safetyWarnings: ['Balloons can be choking hazard'],
+        improvements: ['Test temperature effects'],
+        materialAnalysis: 'Kitchen baking supplies.',
+        formulaValidation: 'Fermentation equation correct.'
+      }
+    },
+    {
+      id: 'bio-microscope-cells',
+      title: 'Observing Plant and Animal Cells',
+      category: 'biology',
+      difficulty: 'intermediate',
+      duration: '45 minutes',
+      ageRange: '12-18 years',
+      learningObjectives: [
+        'Use microscope properly',
+        'Identify cell structures',
+        'Compare plant and animal cells'
+      ],
+      description: 'Prepare and observe plant (onion) and animal (cheek) cells under microscope.',
+      materials: [
+        'Microscope',
+        'Onion',
+        'Glass slides and coverslips',
+        'Iodine solution',
+        'Methylene blue stain',
+        'Cotton swabs',
+        'Dropper',
+        'Forceps'
+      ],
+      steps: [
+        'Peel thin transparent layer from onion.',
+        'Place flat on slide, add drop of iodine, add coverslip.',
+        'View under microscope, start at low power.',
+        'Draw and label cells (wall, membrane, nucleus).',
+        'Gently scrape inside of cheek with swab.',
+        'Smear cells on new slide, add methylene blue, coverslip.',
+        'View and draw cheek cells.',
+        'Compare plant vs animal cell features.'
+      ],
+      expectedResults: 'Onion cells show cell wall, rectangular shape. Cheek cells lack wall, irregular shape. Both show nucleus clearly.',
+      safetyNotes: 'Handle slides carefully. Iodine stains skin. Dont share cheek swabs.',
+      formulas: ['Total magnification = eyepiece × objective'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 97,
+        actualOutcome: 'Clear visualization of cellular structures.',
+        comparedToExpected: 'Classic cell biology observations.',
+        stepByStepPredictions: [
+          'Stains bind to cell structures',
+          'Iodine stains starch and nuclei',
+          'Methylene blue stains nuclei',
+          'Plant cells have rigid cell walls',
+          'Animal cells have only cell membrane'
+        ],
+        corrections: [],
+        safetyWarnings: ['Broken glass hazard', 'Stains may stain skin'],
+        improvements: ['Try other plant tissues'],
+        materialAnalysis: 'Basic microscopy supplies.',
+        formulaValidation: 'Magnification calculation correct.'
+      }
+    },
+    {
+      id: 'bio-food-tests',
+      title: 'Testing Foods for Nutrients',
+      category: 'biology',
+      difficulty: 'intermediate',
+      duration: '45 minutes',
+      ageRange: '12-16 years',
+      learningObjectives: [
+        'Identify macronutrients',
+        'Perform biochemical tests',
+        'Analyze food composition'
+      ],
+      description: 'Test various foods for the presence of starch, sugar, protein, and fat.',
+      materials: [
+        'Food samples (bread, egg, oil, apple)',
+        'Iodine solution',
+        'Benedicts solution',
+        'Biuret reagent',
+        'Brown paper',
+        'Test tubes',
+        'Hot water bath',
+        'Droppers'
+      ],
+      steps: [
+        'Starch test: Add iodine to food samples. Blue-black = starch present.',
+        'Sugar test: Add Benedicts, heat in water bath. Orange/red = sugar.',
+        'Protein test: Add Biuret reagent. Purple = protein present.',
+        'Fat test: Rub food on brown paper. Translucent spot = fat.',
+        'Test each food sample with all tests.',
+        'Record results in table.',
+        'Analyze nutritional content of each food.'
+      ],
+      expectedResults: 'Bread: positive starch. Egg: positive protein. Oil: positive fat. Apple: positive sugar. Results vary by food.',
+      safetyNotes: 'Benedicts test requires heating. Chemicals can irritate skin. Wear goggles.',
+      formulas: ['Iodine + Starch → Blue-black complex', 'Cu²⁺ + reducing sugar + heat → Cu₂O (orange)'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'caution',
+        scientificAccuracy: 96,
+        actualOutcome: 'Clear identification of nutrients in foods.',
+        comparedToExpected: 'Results match known food compositions.',
+        stepByStepPredictions: [
+          'Each reagent tests for specific nutrient',
+          'Color changes indicate positive result',
+          'Heating required for Benedicts test',
+          'Fat leaves permanent grease mark',
+          'Foods contain mixtures of nutrients'
+        ],
+        corrections: [],
+        safetyWarnings: ['Use caution with hot water bath'],
+        improvements: ['Test processed vs whole foods'],
+        materialAnalysis: 'Standard biology lab reagents.',
+        formulaValidation: 'Test reactions correctly described.'
+      }
+    },
+    {
+      id: 'bio-transpiration',
+      title: 'Transpiration in Plants',
+      category: 'biology',
+      difficulty: 'intermediate',
+      duration: '2-4 hours observation',
+      ageRange: '12-16 years',
+      learningObjectives: [
+        'Understand water movement in plants',
+        'Measure transpiration rate',
+        'Investigate environmental factors'
+      ],
+      description: 'Measure water loss through transpiration in plant leaves under different conditions.',
+      materials: [
+        'Potted plant or cut stems',
+        'Plastic bags',
+        'Petroleum jelly',
+        'Balance or measuring cylinder',
+        'Fan (optional)',
+        'Lamp',
+        'Timer'
+      ],
+      steps: [
+        'Set up several plant samples of same species.',
+        'Control: normal conditions.',
+        'Cover leaves with petroleum jelly (blocks stomata).',
+        'Place bag over plant to catch water vapor.',
+        'Put one plant in windy conditions (fan).',
+        'Measure water loss over 2-4 hours.',
+        'Compare transpiration rates between conditions.'
+      ],
+      expectedResults: 'Plants lose water through stomata. Blocked stomata reduce water loss. Wind and light increase transpiration.',
+      safetyNotes: 'Handle plants gently. Clean up water spills.',
+      formulas: ['Transpiration rate = water loss / time', 'Affected by humidity, temperature, wind, light'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'safe',
+        scientificAccuracy: 93,
+        actualOutcome: 'Measurable water loss demonstrating transpiration.',
+        comparedToExpected: 'Environmental factors clearly affect rate.',
+        stepByStepPredictions: [
+          'Stomata open for gas exchange',
+          'Water vapor exits through stomata',
+          'Wind removes humid air, increasing rate',
+          'Light opens stomata wider',
+          'Blocking stomata reduces water loss'
+        ],
+        corrections: [],
+        safetyWarnings: [],
+        improvements: ['Use potometer for precise measurement'],
+        materialAnalysis: 'Garden and household items.',
+        formulaValidation: 'Transpiration factors correctly listed.'
+      }
+    },
+    {
+      id: 'bio-bacteria-growth',
+      title: 'Factors Affecting Bacterial Growth',
+      category: 'biology',
+      difficulty: 'advanced',
+      duration: '3-5 days observation',
+      ageRange: '14-18 years',
+      learningObjectives: [
+        'Understand microbial growth',
+        'Practice aseptic technique',
+        'Analyze antibacterial effectiveness'
+      ],
+      description: 'Investigate how different conditions or substances affect bacterial growth on agar plates.',
+      materials: [
+        'Nutrient agar plates (4-6)',
+        'Sterile cotton swabs',
+        'Test substances (soap, salt, garlic, antibiotics)',
+        'Paper discs',
+        'Incubator or warm place (37°C)',
+        'Permanent marker',
+        'Tape'
+      ],
+      steps: [
+        'Divide each agar plate into sections with marker.',
+        'Swab bacteria from door handle or sink onto plates.',
+        'Place paper discs soaked in test substances in sections.',
+        'Tape plates closed (do not reopen).',
+        'Incubate at warm temperature for 3-5 days.',
+        'Observe clear zones around discs (inhibition zones).',
+        'Measure zone diameters and compare effectiveness.'
+      ],
+      expectedResults: 'Antibiotics and antiseptics create clear zones where bacteria cannot grow. Zone size indicates effectiveness.',
+      safetyNotes: 'Do not open plates after incubation. Dispose of in bleach solution. Wash hands thoroughly. No mouth pipetting.',
+      formulas: ['Zone of inhibition diameter ∝ antimicrobial effectiveness'],
+      preValidation: {
+        isFeasible: true,
+        safetyLevel: 'caution',
+        scientificAccuracy: 94,
+        actualOutcome: 'Clear zones visible around effective antimicrobials.',
+        comparedToExpected: 'Results show range of effectiveness.',
+        stepByStepPredictions: [
+          'Bacteria grow on nutrient-rich agar',
+          'Antimicrobials diffuse into agar',
+          'Bacteria are killed or inhibited near disc',
+          'Clear zone forms where no growth',
+          'Larger zones indicate stronger effect'
+        ],
+        corrections: [],
+        safetyWarnings: ['Never open contaminated plates', 'Dispose properly'],
+        improvements: ['Test antibiotic resistance'],
+        materialAnalysis: 'Microbiology supplies needed.',
+        formulaValidation: 'Zone measurement principle correct.'
       }
     }
   ]
