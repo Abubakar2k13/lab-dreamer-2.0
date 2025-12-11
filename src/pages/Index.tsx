@@ -10,13 +10,14 @@ import { TemplateLibrary } from '@/components/TemplateLibrary';
 import { ExperimentTemplate } from '@/lib/experimentTemplates';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate, Settings } from 'lucide-react';
+import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate, Settings, Heart, Bookmark } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from 'react-router-dom';
 import { GuestModeBanner } from '@/components/GuestModeBanner';
 
 type View = 'home' | 'create' | 'library' | 'templates';
+type LibraryFilter = 'all' | 'favorites' | 'bookmarked';
 
 const Index = () => {
   const { signOut } = useAuth();
@@ -26,6 +27,7 @@ const Index = () => {
   const [filteredExperiments, setFilteredExperiments] = useState<Experiment[]>([]);
   const [selectedExperiment, setSelectedExperiment] = useState<Experiment | null>(null);
   const [filterCategory, setFilterCategory] = useState<ExperimentCategory | 'all'>('all');
+  const [libraryFilter, setLibraryFilter] = useState<LibraryFilter>('all');
   const [selectedTemplate, setSelectedTemplate] = useState<ExperimentTemplate | null>(null);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ const Index = () => {
     setExperiments(updated);
     setFilteredExperiments(updated);
     setView('library');
-    setSelectedExperiment(newExperiment); // Open details to show AI prediction immediately
+    setSelectedExperiment(newExperiment);
     toast.success('Experiment created successfully!');
   };
 
@@ -58,6 +60,22 @@ const Index = () => {
     setExperiments(updated);
     setFilteredExperiments(updated);
     toast.success('Experiment deleted');
+  };
+
+  const handleToggleFavorite = (id: string) => {
+    const updated = storage.toggleFavorite(id);
+    setExperiments(updated);
+    setFilteredExperiments(updated);
+    const exp = updated.find(e => e.id === id);
+    toast.success(exp?.isFavorite ? 'Added to favorites' : 'Removed from favorites');
+  };
+
+  const handleToggleBookmark = (id: string) => {
+    const updated = storage.toggleBookmark(id);
+    setExperiments(updated);
+    setFilteredExperiments(updated);
+    const exp = updated.find(e => e.id === id);
+    toast.success(exp?.isBookmarked ? 'Bookmarked' : 'Bookmark removed');
   };
 
   const handleBack = () => {
@@ -75,9 +93,28 @@ const Index = () => {
     setView('create');
   };
 
-  const displayedExperiments = filterCategory === 'all' 
-    ? filteredExperiments 
-    : filteredExperiments.filter(exp => exp.category === filterCategory);
+  // Apply both category and library filters
+  const getDisplayedExperiments = () => {
+    let result = filteredExperiments;
+    
+    // Filter by category
+    if (filterCategory !== 'all') {
+      result = result.filter(exp => exp.category === filterCategory);
+    }
+    
+    // Filter by library type
+    if (libraryFilter === 'favorites') {
+      result = result.filter(exp => exp.isFavorite);
+    } else if (libraryFilter === 'bookmarked') {
+      result = result.filter(exp => exp.isBookmarked);
+    }
+    
+    return result;
+  };
+
+  const displayedExperiments = getDisplayedExperiments();
+  const favoriteCount = experiments.filter(e => e.isFavorite).length;
+  const bookmarkCount = experiments.filter(e => e.isBookmarked).length;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted">
@@ -161,21 +198,52 @@ const Index = () => {
             </TabsContent>
 
             <TabsContent value="library" className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-2xl font-bold mb-2">Experiment Library</h2>
-                  <p className="text-muted-foreground">
-                    {experiments.length} experiment{experiments.length !== 1 ? 's' : ''} saved
-                  </p>
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-2xl font-bold mb-2">Experiment Library</h2>
+                    <p className="text-muted-foreground">
+                      {experiments.length} experiment{experiments.length !== 1 ? 's' : ''} saved
+                    </p>
+                  </div>
+                  <Tabs value={filterCategory} onValueChange={(v) => setFilterCategory(v as ExperimentCategory | 'all')}>
+                    <TabsList>
+                      <TabsTrigger value="all">All</TabsTrigger>
+                      <TabsTrigger value="biology">Biology</TabsTrigger>
+                      <TabsTrigger value="chemistry">Chemistry</TabsTrigger>
+                      <TabsTrigger value="physics">Physics</TabsTrigger>
+                    </TabsList>
+                  </Tabs>
                 </div>
-                <Tabs value={filterCategory} onValueChange={(v) => setFilterCategory(v as ExperimentCategory | 'all')}>
-                  <TabsList>
-                    <TabsTrigger value="all">All</TabsTrigger>
-                    <TabsTrigger value="biology">Biology</TabsTrigger>
-                    <TabsTrigger value="chemistry">Chemistry</TabsTrigger>
-                    <TabsTrigger value="physics">Physics</TabsTrigger>
-                  </TabsList>
-                </Tabs>
+                
+                {/* Library filter tabs */}
+                <div className="flex gap-2">
+                  <Button
+                    variant={libraryFilter === 'all' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setLibraryFilter('all')}
+                  >
+                    All ({experiments.length})
+                  </Button>
+                  <Button
+                    variant={libraryFilter === 'favorites' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setLibraryFilter('favorites')}
+                    className="gap-2"
+                  >
+                    <Heart className="w-4 h-4" />
+                    Favorites ({favoriteCount})
+                  </Button>
+                  <Button
+                    variant={libraryFilter === 'bookmarked' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setLibraryFilter('bookmarked')}
+                    className="gap-2"
+                  >
+                    <Bookmark className="w-4 h-4" />
+                    Bookmarked ({bookmarkCount})
+                  </Button>
+                </div>
               </div>
 
               <ExperimentSearch 
@@ -186,11 +254,19 @@ const Index = () => {
               {displayedExperiments.length === 0 ? (
                 <div className="text-center py-16">
                   <FlaskConical className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-                  <h3 className="text-xl font-semibold mb-2">No experiments yet</h3>
+                  <h3 className="text-xl font-semibold mb-2">
+                    {libraryFilter === 'favorites' ? 'No favorites yet' : 
+                     libraryFilter === 'bookmarked' ? 'No bookmarked experiments' : 
+                     'No experiments yet'}
+                  </h3>
                   <p className="text-muted-foreground mb-4">
-                    Create your first experiment to get started
+                    {libraryFilter === 'favorites' ? 'Mark experiments as favorites to see them here' : 
+                     libraryFilter === 'bookmarked' ? 'Bookmark experiments to see them here' : 
+                     'Create your first experiment to get started'}
                   </p>
-                  <Button onClick={() => setView('home')}>Create Experiment</Button>
+                  {libraryFilter === 'all' && (
+                    <Button onClick={() => setView('home')}>Create Experiment</Button>
+                  )}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -200,6 +276,8 @@ const Index = () => {
                       experiment={experiment}
                       onDelete={handleExperimentDelete}
                       onView={setSelectedExperiment}
+                      onToggleFavorite={handleToggleFavorite}
+                      onToggleBookmark={handleToggleBookmark}
                     />
                   ))}
                 </div>

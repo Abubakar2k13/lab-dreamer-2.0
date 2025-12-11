@@ -42,5 +42,31 @@ export const storage = {
     );
     storage.saveExperiments(updated);
     return updated;
+  },
+
+  toggleFavorite: (id: string): Experiment[] => {
+    const experiments = storage.getExperiments();
+    const updated = experiments.map(exp => 
+      exp.id === id ? { ...exp, isFavorite: !exp.isFavorite } : exp
+    );
+    storage.saveExperiments(updated);
+    return updated;
+  },
+
+  toggleBookmark: (id: string): Experiment[] => {
+    const experiments = storage.getExperiments();
+    const updated = experiments.map(exp => 
+      exp.id === id ? { ...exp, isBookmarked: !exp.isBookmarked } : exp
+    );
+    storage.saveExperiments(updated);
+    return updated;
+  },
+
+  getFavorites: (): Experiment[] => {
+    return storage.getExperiments().filter(exp => exp.isFavorite);
+  },
+
+  getBookmarked: (): Experiment[] => {
+    return storage.getExperiments().filter(exp => exp.isBookmarked);
   }
 };
