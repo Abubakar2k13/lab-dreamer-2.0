@@ -12,6 +12,8 @@ export interface Experiment {
   formulas?: string[];
   createdAt: number;
   validation?: any; // AI validation results
+  isFavorite?: boolean;
+  isBookmarked?: boolean;
 }
 
 export interface ExperimentSuggestion {
