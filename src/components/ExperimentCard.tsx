@@ -1,10 +1,13 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Trash2, Eye, Heart, Bookmark } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
+import { Trash2, Eye, Heart, Bookmark, Download, Share2, FileJson, FileText, MoreVertical, Link } from 'lucide-react';
 import { Experiment } from '@/types/experiment';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { exportToJSON, exportToPDF, generateShareableLink } from '@/lib/exportUtils';
+import { toast } from 'sonner';
 
 interface ExperimentCardProps {
   experiment: Experiment;
@@ -87,6 +90,49 @@ export function ExperimentCard({
                 <Bookmark className={cn("w-4 h-4", experiment.isBookmarked && "fill-current")} />
               </Button>
             )}
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <MoreVertical className="w-4 h-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => onView(experiment)}>
+                  <Eye className="w-4 h-4 mr-2" />
+                  View Details
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => exportToJSON(experiment)}>
+                  <FileJson className="w-4 h-4 mr-2" />
+                  Export as JSON
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => exportToPDF(experiment)}>
+                  <FileText className="w-4 h-4 mr-2" />
+                  Export as PDF
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem 
+                  onClick={() => {
+                    const link = generateShareableLink(experiment);
+                    navigator.clipboard.writeText(link);
+                    toast.success('Share link copied to clipboard!');
+                  }}
+                >
+                  <Link className="w-4 h-4 mr-2" />
+                  Copy Share Link
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem 
+                  onClick={() => onDelete(experiment.id)}
+                  className="text-destructive focus:text-destructive"
+                >
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Delete
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            
             <Button 
               variant="outline" 
               size="sm"
@@ -94,13 +140,6 @@ export function ExperimentCard({
             >
               <Eye className="w-4 h-4 mr-2" />
               View
-            </Button>
-            <Button 
-              variant="destructive" 
-              size="sm"
-              onClick={() => onDelete(experiment.id)}
-            >
-              <Trash2 className="w-4 h-4" />
             </Button>
           </div>
         </div>

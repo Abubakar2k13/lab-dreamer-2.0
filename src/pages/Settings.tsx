@@ -2,13 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTheme } from '@/components/ThemeProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { ArrowLeft, User, Lock, Shield, Camera, Loader2 } from 'lucide-react';
+import { ArrowLeft, User, Lock, Shield, Camera, Loader2, Sun, Moon, Monitor, Palette } from 'lucide-react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { PasswordStrengthIndicator, getPasswordStrength } from '@/components/PasswordStrengthIndicator';
@@ -17,6 +18,7 @@ const passwordSchema = z.string().min(6, 'Password must be at least 6 characters
 
 const Settings = () => {
   const { user, isGuest, signOut } = useAuth();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -250,10 +252,14 @@ const Settings = () => {
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="profile" className="flex items-center gap-2">
               <User className="w-4 h-4" />
               Profile
+            </TabsTrigger>
+            <TabsTrigger value="appearance" className="flex items-center gap-2">
+              <Palette className="w-4 h-4" />
+              Appearance
             </TabsTrigger>
             <TabsTrigger value="security" className="flex items-center gap-2">
               <Lock className="w-4 h-4" />
@@ -340,6 +346,56 @@ const Settings = () => {
                 >
                   {profileLoading ? 'Saving...' : 'Save Changes'}
                 </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="appearance">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Palette className="w-5 h-5" />
+                  Theme Settings
+                </CardTitle>
+                <CardDescription>
+                  Customize the appearance of the application
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-4">
+                  <Label>Choose Theme</Label>
+                  <div className="grid grid-cols-3 gap-3">
+                    <Button
+                      variant={theme === 'light' ? 'default' : 'outline'}
+                      className="flex flex-col gap-2 h-auto py-4"
+                      onClick={() => setTheme('light')}
+                    >
+                      <Sun className="w-5 h-5" />
+                      <span className="text-xs">Light</span>
+                    </Button>
+                    <Button
+                      variant={theme === 'dark' ? 'default' : 'outline'}
+                      className="flex flex-col gap-2 h-auto py-4"
+                      onClick={() => setTheme('dark')}
+                    >
+                      <Moon className="w-5 h-5" />
+                      <span className="text-xs">Dark</span>
+                    </Button>
+                    <Button
+                      variant={theme === 'system' ? 'default' : 'outline'}
+                      className="flex flex-col gap-2 h-auto py-4"
+                      onClick={() => setTheme('system')}
+                    >
+                      <Monitor className="w-5 h-5" />
+                      <span className="text-xs">System</span>
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {theme === 'system' 
+                      ? `Following system preference (currently ${resolvedTheme})`
+                      : `Currently using ${theme} mode`}
+                  </p>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>

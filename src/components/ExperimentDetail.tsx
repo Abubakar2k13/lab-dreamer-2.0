@@ -3,10 +3,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { X, Beaker, Microscope, Atom, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { X, Beaker, Microscope, Atom, AlertTriangle, CheckCircle2, Download, Share2, FileJson, FileText, Link } from 'lucide-react';
 import { Experiment } from '@/types/experiment';
 import { ExperimentSimulation } from '@/components/ExperimentSimulation';
 import { format } from 'date-fns';
+import { exportToJSON, exportToPDF, generateShareableLink } from '@/lib/exportUtils';
+import { toast } from 'sonner';
 
 interface ExperimentDetailProps {
   experiment: Experiment;
@@ -162,7 +164,32 @@ export function ExperimentDetail({ experiment, onClose }: ExperimentDetailProps)
               </TabsContent>
             </Tabs>
 
-            <div className="flex justify-end pt-4">
+            <div className="flex flex-wrap gap-2 justify-end pt-4">
+              <Button 
+                variant="outline" 
+                onClick={() => exportToJSON(experiment)}
+              >
+                <FileJson className="w-4 h-4 mr-2" />
+                Export JSON
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => exportToPDF(experiment)}
+              >
+                <FileText className="w-4 h-4 mr-2" />
+                Export PDF
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  const link = generateShareableLink(experiment);
+                  navigator.clipboard.writeText(link);
+                  toast.success('Share link copied to clipboard!');
+                }}
+              >
+                <Link className="w-4 h-4 mr-2" />
+                Share
+              </Button>
               <Button onClick={onClose}>Close</Button>
             </div>
           </CardContent>
