@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
-import { Trash2, Eye, Heart, Bookmark, Download, Share2, FileJson, FileText, MoreVertical, Link } from 'lucide-react';
+import { Trash2, Eye, Heart, Bookmark, Download, Share2, FileJson, FileText, MoreVertical, Link, Copy, GitCompare } from 'lucide-react';
 import { Experiment } from '@/types/experiment';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,9 @@ interface ExperimentCardProps {
   onView: (experiment: Experiment) => void;
   onToggleFavorite?: (id: string) => void;
   onToggleBookmark?: (id: string) => void;
+  onDuplicate?: (experiment: Experiment) => void;
+  onAddToCompare?: (experiment: Experiment) => void;
+  isInCompare?: boolean;
 }
 
 const categoryColors = {
@@ -28,7 +31,10 @@ export function ExperimentCard({
   onDelete, 
   onView, 
   onToggleFavorite,
-  onToggleBookmark 
+  onToggleBookmark,
+  onDuplicate,
+  onAddToCompare,
+  isInCompare
 }: ExperimentCardProps) {
   return (
     <Card className="hover:shadow-lg transition-shadow group">
@@ -98,15 +104,23 @@ export function ExperimentCard({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => onView(experiment)}>
+              <DropdownMenuItem onClick={() => onView(experiment)}>
                   <Eye className="w-4 h-4 mr-2" />
                   View Details
                 </DropdownMenuItem>
+                {onDuplicate && (
+                  <DropdownMenuItem onClick={() => onDuplicate(experiment)}>
+                    <Copy className="w-4 h-4 mr-2" />
+                    Duplicate
+                  </DropdownMenuItem>
+                )}
+                {onAddToCompare && (
+                  <DropdownMenuItem onClick={() => onAddToCompare(experiment)}>
+                    <GitCompare className="w-4 h-4 mr-2" />
+                    {isInCompare ? 'Remove from Compare' : 'Add to Compare'}
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => exportToJSON(experiment)}>
-                  <FileJson className="w-4 h-4 mr-2" />
-                  Export as JSON
-                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => exportToPDF(experiment)}>
                   <FileText className="w-4 h-4 mr-2" />
                   Export as PDF

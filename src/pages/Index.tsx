@@ -6,11 +6,12 @@ import { ExperimentForm } from '@/components/ExperimentForm';
 import { ExperimentCard } from '@/components/ExperimentCard';
 import { ExperimentDetail } from '@/components/ExperimentDetail';
 import { ExperimentSearch } from '@/components/ExperimentSearch';
+import { ExperimentComparison } from '@/components/ExperimentComparison';
 import { TemplateLibrary } from '@/components/TemplateLibrary';
 import { ExperimentTemplate } from '@/lib/experimentTemplates';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate, Settings, Heart, Bookmark } from 'lucide-react';
+import { ArrowLeft, FlaskConical, LogOut, Flame, BookTemplate, Settings, Heart, Bookmark, GitCompare, Infinity } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from 'react-router-dom';
@@ -29,6 +30,8 @@ const Index = () => {
   const [filterCategory, setFilterCategory] = useState<ExperimentCategory | 'all'>('all');
   const [libraryFilter, setLibraryFilter] = useState<LibraryFilter>('all');
   const [selectedTemplate, setSelectedTemplate] = useState<ExperimentTemplate | null>(null);
+  const [compareExperiments, setCompareExperiments] = useState<Experiment[]>([]);
+  const [showComparison, setShowComparison] = useState(false);
 
   useEffect(() => {
     const loaded = storage.getExperiments();
@@ -76,6 +79,33 @@ const Index = () => {
     setFilteredExperiments(updated);
     const exp = updated.find(e => e.id === id);
     toast.success(exp?.isBookmarked ? 'Bookmarked' : 'Bookmark removed');
+  };
+
+  const handleDuplicate = (experiment: Experiment) => {
+    const duplicated: Experiment = {
+      ...experiment,
+      id: Date.now().toString(),
+      title: `${experiment.title} (Copy)`,
+      createdAt: Date.now(),
+      isFavorite: false,
+      isBookmarked: false
+    };
+    const updated = storage.addExperiment(duplicated);
+    setExperiments(updated);
+    setFilteredExperiments(updated);
+    toast.success('Experiment duplicated!');
+  };
+
+  const handleAddToCompare = (experiment: Experiment) => {
+    if (compareExperiments.find(e => e.id === experiment.id)) {
+      setCompareExperiments(prev => prev.filter(e => e.id !== experiment.id));
+      toast.success('Removed from comparison');
+    } else if (compareExperiments.length >= 4) {
+      toast.error('Maximum 4 experiments can be compared');
+    } else {
+      setCompareExperiments(prev => [...prev, experiment]);
+      toast.success('Added to comparison');
+    }
   };
 
   const handleBack = () => {
@@ -133,6 +163,12 @@ const Index = () => {
               </div>
             </div>
             <div className="flex gap-3">
+              <Link to="/infinite-mode">
+                <Button variant="outline">
+                  <Infinity className="w-4 h-4 mr-2" />
+                  Infinite Mode
+                </Button>
+              </Link>
               <Link to="/free-mode">
                 <Button variant="outline">
                   <Flame className="w-4 h-4 mr-2" />
@@ -243,6 +279,16 @@ const Index = () => {
                     <Bookmark className="w-4 h-4" />
                     Bookmarked ({bookmarkCount})
                   </Button>
+                  {compareExperiments.length > 0 && (
+                    <Button
+                      size="sm"
+                      onClick={() => setShowComparison(true)}
+                      className="gap-2 ml-auto"
+                    >
+                      <GitCompare className="w-4 h-4" />
+                      Compare ({compareExperiments.length})
+                    </Button>
+                  )}
                 </div>
               </div>
 
@@ -278,6 +324,9 @@ const Index = () => {
                       onView={setSelectedExperiment}
                       onToggleFavorite={handleToggleFavorite}
                       onToggleBookmark={handleToggleBookmark}
+                      onDuplicate={handleDuplicate}
+                      onAddToCompare={handleAddToCompare}
+                      isInCompare={compareExperiments.some(e => e.id === experiment.id)}
                     />
                   ))}
                 </div>
@@ -301,6 +350,15 @@ const Index = () => {
           <ExperimentDetail
             experiment={selectedExperiment}
             onClose={() => setSelectedExperiment(null)}
+          />
+        )}
+
+        {/* Comparison Modal */}
+        {showComparison && compareExperiments.length > 0 && (
+          <ExperimentComparison
+            experiments={compareExperiments}
+            onRemove={(id) => setCompareExperiments(prev => prev.filter(e => e.id !== id))}
+            onClose={() => setShowComparison(false)}
           />
         )}
       </div>
