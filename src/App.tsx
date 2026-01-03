@@ -7,6 +7,7 @@ import { useAuth } from "./contexts/AuthContext";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import FreeMode from "./pages/FreeMode";
+import InfiniteMode from "./pages/InfiniteMode";
 import NotFound from "./pages/NotFound";
 import SharedTemplate from "./pages/SharedTemplate";
 import Settings from "./pages/Settings";
@@ -43,6 +44,12 @@ const App = () => {
             path="/free-mode" 
             element={
               isAuthenticated ? <FreeMode /> : <Navigate to="/auth" replace />
+            } 
+          />
+          <Route 
+            path="/infinite-mode" 
+            element={
+              isAuthenticated ? <InfiniteMode /> : <Navigate to="/auth" replace />
             } 
           />
           <Route 

@@ -3,9 +3,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { X, Beaker, Microscope, Atom, AlertTriangle, CheckCircle2, Download, Share2, FileJson, FileText, Link } from 'lucide-react';
+import { X, Beaker, Microscope, Atom, AlertTriangle, CheckCircle2, Download, Share2, FileJson, FileText, Link, StickyNote } from 'lucide-react';
 import { Experiment } from '@/types/experiment';
 import { ExperimentSimulation } from '@/components/ExperimentSimulation';
+import { ExperimentNotes } from '@/components/ExperimentNotes';
 import { format } from 'date-fns';
 import { exportToJSON, exportToPDF, generateShareableLink } from '@/lib/exportUtils';
 import { toast } from 'sonner';
@@ -70,9 +71,13 @@ export function ExperimentDetail({ experiment, onClose }: ExperimentDetailProps)
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="simulation" className="space-y-6">
-              <TabsList className="grid w-full max-w-md grid-cols-2">
+              <TabsList className="grid w-full max-w-lg grid-cols-3">
                 <TabsTrigger value="simulation">Live Demo</TabsTrigger>
                 <TabsTrigger value="details">Details</TabsTrigger>
+                <TabsTrigger value="notes">
+                  <StickyNote className="w-4 h-4 mr-2" />
+                  Notes
+                </TabsTrigger>
               </TabsList>
 
               <TabsContent value="simulation" className="space-y-4">
@@ -161,6 +166,10 @@ export function ExperimentDetail({ experiment, onClose }: ExperimentDetailProps)
                     </div>
                   </>
                 )}
+              </TabsContent>
+
+              <TabsContent value="notes">
+                <ExperimentNotes experimentId={experiment.id} />
               </TabsContent>
             </Tabs>
 
