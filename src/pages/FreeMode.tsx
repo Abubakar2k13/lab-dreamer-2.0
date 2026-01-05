@@ -76,30 +76,30 @@ export default function FreeMode() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center gap-4 mb-8">
+      <div className="container mx-auto px-4 py-4 sm:py-8">
+        <div className="flex items-start gap-3 sm:gap-4 mb-6 sm:mb-8">
           <Link to="/">
-            <Button variant="outline" size="icon">
+            <Button variant="outline" size="icon" className="flex-shrink-0">
               <ArrowLeft className="h-4 w-4" />
             </Button>
           </Link>
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+            <h1 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
               Free Mode Laboratory
             </h1>
-            <p className="text-muted-foreground mt-2">
+            <p className="text-sm sm:text-base text-muted-foreground mt-1 sm:mt-2">
               Combine elements, physics forces, and biology components to discover new reactions!
             </p>
           </div>
         </div>
 
-        <div className="grid gap-6">
+        <div className="grid gap-4 sm:gap-6">
           <CombinationArea item1={item1} item2={item2} onClear={handleClear} />
 
           <Card>
-            <CardHeader>
-              <CardTitle>Select Components to Combine</CardTitle>
-              <div className="flex items-center gap-2 mt-4">
+            <CardHeader className="pb-3 sm:pb-6">
+              <CardTitle className="text-lg sm:text-xl">Select Components to Combine</CardTitle>
+              <div className="flex items-center gap-2 mt-3 sm:mt-4">
                 <Search className="w-4 h-4 text-muted-foreground" />
                 <Input
                   placeholder="Search components..."
@@ -111,32 +111,32 @@ export default function FreeMode() {
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="chemistry" className="w-full">
-                <TabsList className="grid w-full grid-cols-3">
-                  <TabsTrigger value="chemistry">
-                    <Beaker className="w-4 h-4 mr-2" />
-                    Chemistry
+                <TabsList className="grid w-full grid-cols-3 text-xs sm:text-sm">
+                  <TabsTrigger value="chemistry" className="px-2 sm:px-4">
+                    <Beaker className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Chemistry</span>
                   </TabsTrigger>
-                  <TabsTrigger value="physics">
-                    <Atom className="w-4 h-4 mr-2" />
-                    Physics
+                  <TabsTrigger value="physics" className="px-2 sm:px-4">
+                    <Atom className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Physics</span>
                   </TabsTrigger>
-                  <TabsTrigger value="biology">
-                    <Dna className="w-4 h-4 mr-2" />
-                    Biology
+                  <TabsTrigger value="biology" className="px-2 sm:px-4">
+                    <Dna className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Biology</span>
                   </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="chemistry" className="mt-4">
-                  <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 max-h-[400px] overflow-y-auto">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 max-h-[300px] sm:max-h-[400px] overflow-y-auto">
                     {filterItems(chemistryItems).map(item => (
                       <Button
                         key={item.id}
                         variant="outline"
-                        className="h-auto flex flex-col items-center p-3 hover:bg-primary/10 hover:border-primary"
+                        className="h-auto flex flex-col items-center p-2 sm:p-3 hover:bg-primary/10 hover:border-primary"
                         onClick={() => handleSelectItem(item)}
                       >
-                        <span className="text-2xl mb-1">{item.emoji}</span>
-                        <span className="text-xs text-center">{item.name}</span>
+                        <span className="text-xl sm:text-2xl mb-1">{item.emoji}</span>
+                        <span className="text-[10px] sm:text-xs text-center truncate w-full">{item.name}</span>
                       </Button>
                     ))}
                   </div>
