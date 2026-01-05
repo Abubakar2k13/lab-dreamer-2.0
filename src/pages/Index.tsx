@@ -152,27 +152,29 @@ const Index = () => {
       <div className="container py-8">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center justify-between gap-3 mb-2">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-2">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                <FlaskConical className="w-6 h-6 text-primary" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                <FlaskConical className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
               </div>
               <div>
-                <h1 className="text-4xl font-bold">Scientific Experiment Builder</h1>
-                <p className="text-muted-foreground">Design and test your experiments virtually</p>
+                <h1 className="text-2xl sm:text-4xl font-bold">Scientific Experiment Builder</h1>
+                <p className="text-sm sm:text-base text-muted-foreground">Design and test your experiments virtually</p>
               </div>
             </div>
-            <div className="flex gap-3">
-              <Link to="/infinite-mode">
-                <Button variant="outline">
+            <div className="flex flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
+              <Link to="/infinite-mode" className="flex-1 sm:flex-none">
+                <Button variant="outline" className="w-full sm:w-auto" size="sm">
                   <Infinity className="w-4 h-4 mr-2" />
-                  Infinite Mode
+                  <span className="hidden sm:inline">Infinite Mode</span>
+                  <span className="sm:hidden">Infinite</span>
                 </Button>
               </Link>
-              <Link to="/free-mode">
-                <Button variant="outline">
+              <Link to="/free-mode" className="flex-1 sm:flex-none">
+                <Button variant="outline" className="w-full sm:w-auto" size="sm">
                   <Flame className="w-4 h-4 mr-2" />
-                  Free Mode
+                  <span className="hidden sm:inline">Free Mode</span>
+                  <span className="sm:hidden">Free</span>
                 </Button>
               </Link>
               <Link to="/settings">
@@ -180,9 +182,9 @@ const Index = () => {
                   <Settings className="w-4 h-4" />
                 </Button>
               </Link>
-              <Button variant="ghost" onClick={signOut}>
-                <LogOut className="w-4 h-4 mr-2" />
-                Sign Out
+              <Button variant="ghost" onClick={signOut} size="sm">
+                <LogOut className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Sign Out</span>
               </Button>
             </div>
           </div>
@@ -201,14 +203,19 @@ const Index = () => {
         {/* Home View */}
         {view === 'home' && (
           <Tabs defaultValue="create" className="space-y-6">
-            <TabsList className="grid w-full max-w-2xl grid-cols-3">
-              <TabsTrigger value="create">Create Experiment</TabsTrigger>
-              <TabsTrigger value="templates">
-                <BookTemplate className="w-4 h-4 mr-2" />
-                Templates
+            <TabsList className="grid w-full max-w-2xl grid-cols-3 text-xs sm:text-sm">
+              <TabsTrigger value="create" className="px-2 sm:px-4">
+                <span className="hidden sm:inline">Create Experiment</span>
+                <span className="sm:hidden">Create</span>
               </TabsTrigger>
-              <TabsTrigger value="library">
-                My Library ({experiments.length})
+              <TabsTrigger value="templates" className="px-2 sm:px-4">
+                <BookTemplate className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Templates</span>
+              </TabsTrigger>
+              <TabsTrigger value="library" className="px-2 sm:px-4">
+                <span className="hidden sm:inline">My Library</span>
+                <span className="sm:hidden">Library</span>
+                <span className="ml-1">({experiments.length})</span>
               </TabsTrigger>
             </TabsList>
 
@@ -235,25 +242,25 @@ const Index = () => {
 
             <TabsContent value="library" className="space-y-6">
               <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-2xl font-bold mb-2">Experiment Library</h2>
-                    <p className="text-muted-foreground">
+                    <h2 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2">Experiment Library</h2>
+                    <p className="text-sm text-muted-foreground">
                       {experiments.length} experiment{experiments.length !== 1 ? 's' : ''} saved
                     </p>
                   </div>
                   <Tabs value={filterCategory} onValueChange={(v) => setFilterCategory(v as ExperimentCategory | 'all')}>
-                    <TabsList>
-                      <TabsTrigger value="all">All</TabsTrigger>
-                      <TabsTrigger value="biology">Biology</TabsTrigger>
-                      <TabsTrigger value="chemistry">Chemistry</TabsTrigger>
-                      <TabsTrigger value="physics">Physics</TabsTrigger>
+                    <TabsList className="text-xs sm:text-sm">
+                      <TabsTrigger value="all" className="px-2 sm:px-3">All</TabsTrigger>
+                      <TabsTrigger value="biology" className="px-2 sm:px-3">Bio</TabsTrigger>
+                      <TabsTrigger value="chemistry" className="px-2 sm:px-3">Chem</TabsTrigger>
+                      <TabsTrigger value="physics" className="px-2 sm:px-3">Phys</TabsTrigger>
                     </TabsList>
                   </Tabs>
                 </div>
                 
                 {/* Library filter tabs */}
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button
                     variant={libraryFilter === 'all' ? 'default' : 'outline'}
                     size="sm"
@@ -265,25 +272,25 @@ const Index = () => {
                     variant={libraryFilter === 'favorites' ? 'default' : 'outline'}
                     size="sm"
                     onClick={() => setLibraryFilter('favorites')}
-                    className="gap-2"
+                    className="gap-1 sm:gap-2"
                   >
                     <Heart className="w-4 h-4" />
-                    Favorites ({favoriteCount})
+                    <span className="hidden sm:inline">Favorites</span> ({favoriteCount})
                   </Button>
                   <Button
                     variant={libraryFilter === 'bookmarked' ? 'default' : 'outline'}
                     size="sm"
                     onClick={() => setLibraryFilter('bookmarked')}
-                    className="gap-2"
+                    className="gap-1 sm:gap-2"
                   >
                     <Bookmark className="w-4 h-4" />
-                    Bookmarked ({bookmarkCount})
+                    <span className="hidden sm:inline">Bookmarked</span> ({bookmarkCount})
                   </Button>
                   {compareExperiments.length > 0 && (
                     <Button
                       size="sm"
                       onClick={() => setShowComparison(true)}
-                      className="gap-2 ml-auto"
+                      className="gap-1 sm:gap-2 ml-auto"
                     >
                       <GitCompare className="w-4 h-4" />
                       Compare ({compareExperiments.length})

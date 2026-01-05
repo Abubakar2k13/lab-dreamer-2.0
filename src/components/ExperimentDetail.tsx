@@ -3,17 +3,24 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { X, Beaker, Microscope, Atom, AlertTriangle, CheckCircle2, Download, Share2, FileJson, FileText, Link, StickyNote } from 'lucide-react';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { X, Beaker, Microscope, Atom, AlertTriangle, CheckCircle2, FileJson, FileText, Link, StickyNote, History, Users } from 'lucide-react';
 import { Experiment } from '@/types/experiment';
 import { ExperimentSimulation } from '@/components/ExperimentSimulation';
 import { ExperimentNotes } from '@/components/ExperimentNotes';
+import { VersionHistory } from '@/components/VersionHistory';
+import { CollaborationPanel } from '@/components/CollaborationPanel';
 import { format } from 'date-fns';
 import { exportToJSON, exportToPDF, generateShareableLink } from '@/lib/exportUtils';
+import { versionHistory } from '@/lib/versionHistory';
+import { storage } from '@/lib/storage';
 import { toast } from 'sonner';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface ExperimentDetailProps {
   experiment: Experiment;
   onClose: () => void;
+  onUpdate?: (experiment: Experiment) => void;
 }
 
 const categoryIcons = {
@@ -28,9 +35,16 @@ const categoryColors = {
   physics: 'hsl(var(--physics))'
 };
 
-export function ExperimentDetail({ experiment, onClose }: ExperimentDetailProps) {
+export function ExperimentDetail({ experiment, onClose, onUpdate }: ExperimentDetailProps) {
+  const { user } = useAuth();
   const Icon = categoryIcons[experiment.category];
   const color = categoryColors[experiment.category];
+
+  const handleVersionRevert = (revertedExperiment: Experiment) => {
+    storage.updateExperiment(revertedExperiment.id, revertedExperiment);
+    onUpdate?.(revertedExperiment);
+    toast.success('Experiment reverted to previous version');
+  };
 
   return (
     <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 overflow-y-auto">
@@ -71,14 +85,27 @@ export function ExperimentDetail({ experiment, onClose }: ExperimentDetailProps)
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="simulation" className="space-y-6">
-              <TabsList className="grid w-full max-w-lg grid-cols-3">
-                <TabsTrigger value="simulation">Live Demo</TabsTrigger>
-                <TabsTrigger value="details">Details</TabsTrigger>
-                <TabsTrigger value="notes">
-                  <StickyNote className="w-4 h-4 mr-2" />
-                  Notes
-                </TabsTrigger>
-              </TabsList>
+              <ScrollArea className="w-full whitespace-nowrap">
+                <TabsList className="inline-flex w-auto">
+                  <TabsTrigger value="simulation">Live Demo</TabsTrigger>
+                  <TabsTrigger value="details">Details</TabsTrigger>
+                  <TabsTrigger value="notes">
+                    <StickyNote className="w-4 h-4 mr-2" />
+                    Notes
+                  </TabsTrigger>
+                  <TabsTrigger value="history">
+                    <History className="w-4 h-4 mr-2" />
+                    History
+                  </TabsTrigger>
+                  {user && (
+                    <TabsTrigger value="collaborate">
+                      <Users className="w-4 h-4 mr-2" />
+                      Collaborate
+                    </TabsTrigger>
+                  )}
+                </TabsList>
+                <ScrollBar orientation="horizontal" />
+              </ScrollArea>
 
               <TabsContent value="simulation" className="space-y-4">
                 <ExperimentSimulation experiment={experiment} />
@@ -171,6 +198,16 @@ export function ExperimentDetail({ experiment, onClose }: ExperimentDetailProps)
               <TabsContent value="notes">
                 <ExperimentNotes experimentId={experiment.id} />
               </TabsContent>
+
+              <TabsContent value="history">
+                <VersionHistory experiment={experiment} onRevert={handleVersionRevert} />
+              </TabsContent>
+
+              {user && (
+                <TabsContent value="collaborate">
+                  <CollaborationPanel experimentId={experiment.id} />
+                </TabsContent>
+              )}
             </Tabs>
 
             <div className="flex flex-wrap gap-2 justify-end pt-4">
