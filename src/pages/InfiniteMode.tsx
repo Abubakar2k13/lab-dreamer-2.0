@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,6 +8,17 @@ import { Link } from 'react-router-dom';
 import { elements } from '@/lib/elements';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { InfiniteModeTutorial } from '@/components/InfiniteModeTutorial';
+import { AchievementsPanel, AchievementNotification } from '@/components/AchievementsPanel';
+import { InfiniteModeSettings } from '@/components/InfiniteModeSettings';
+import { playSoundIfEnabled, triggerHapticIfEnabled } from '@/lib/soundEffects';
+import { 
+  checkAchievements, 
+  getGameStats, 
+  saveGameStats, 
+  GameStats,
+  Achievement 
+} from '@/lib/achievements';
 
 interface DiscoveredItem {
   id: string;
@@ -34,7 +45,7 @@ const scientificCombinations: Record<string, { name: string; emoji: string }> = 
   'iron+oxygen': { name: 'Rust', emoji: '🦀' },
   'carbon+hydrogen': { name: 'Methane', emoji: '⛽' },
   'sulfur+oxygen': { name: 'Sulfur Dioxide', emoji: '🌋' },
-  'calcium+carbon': { name: 'Calcium Carbide', emoji: '�ite' },
+  'calcium+carbon': { name: 'Calcium Carbide', emoji: 'ite' },
   'nitrogen+oxygen': { name: 'Nitric Oxide', emoji: '💨' },
   'silicon+oxygen': { name: 'Silicon Dioxide', emoji: '🔲' },
   'aluminum+oxygen': { name: 'Aluminum Oxide', emoji: '💎' },
@@ -250,6 +261,9 @@ const InfiniteMode = () => {
   const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
   const [showNewDiscovery, setShowNewDiscovery] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(true);
+  const [newAchievement, setNewAchievement] = useState<Achievement | null>(null);
+  const [gameStats, setGameStats] = useState<GameStats>(getGameStats);
   const canvasRef = useRef<HTMLDivElement>(null);
 
   // Initialize with base elements
@@ -376,6 +390,9 @@ const InfiniteMode = () => {
     const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
     setDragPosition({ x: clientX, y: clientY });
     if (isMobile) setSidebarOpen(false);
+    
+    playSoundIfEnabled('pickup');
+    triggerHapticIfEnabled('light');
   };
 
   const handleDragMove = (e: React.MouseEvent | React.TouchEvent) => {
@@ -385,6 +402,31 @@ const InfiniteMode = () => {
     const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
     setDragPosition({ x: clientX, y: clientY });
   };
+
+  const handleNewDiscovery = useCallback((result: DiscoveredItem) => {
+    // Update stats
+    const newStats = {
+      ...gameStats,
+      totalDiscoveries: gameStats.totalDiscoveries + 1,
+      specialDiscoveries: [...gameStats.specialDiscoveries, result.name.toLowerCase()]
+    };
+    setGameStats(newStats);
+    saveGameStats(newStats);
+
+    // Check for achievements
+    const discoveryNames = discoveries.map(d => d.name.toLowerCase());
+    discoveryNames.push(result.name.toLowerCase());
+    const unlockedAchievements = checkAchievements(newStats, discoveryNames);
+    
+    if (unlockedAchievements.length > 0) {
+      // Show first unlocked achievement
+      setTimeout(() => {
+        setNewAchievement(unlockedAchievements[0]);
+        playSoundIfEnabled('achievement');
+        triggerHapticIfEnabled('success');
+      }, 2500);
+    }
+  }, [discoveries, gameStats]);
 
   const handleDragEnd = (e: React.MouseEvent | React.TouchEvent) => {
     if (!draggedItem || !canvasRef.current) {
@@ -411,6 +453,14 @@ const InfiniteMode = () => {
         // Try to combine
         const result = tryCombine(draggedItem, collidingItem.item);
         if (result) {
+          playSoundIfEnabled('combine');
+          triggerHapticIfEnabled('medium');
+          
+          // Update combination stats
+          const newStats = { ...gameStats, totalCombinations: gameStats.totalCombinations + 1 };
+          setGameStats(newStats);
+          saveGameStats(newStats);
+          
           // Remove the colliding item
           setCanvasItems(prev => prev.filter(i => i.id !== collidingItem.id));
           // Add the new discovery
@@ -431,10 +481,17 @@ const InfiniteMode = () => {
               return updated;
             });
             setShowNewDiscovery(result.name);
+            playSoundIfEnabled('discovery');
+            triggerHapticIfEnabled('success');
+            handleNewDiscovery(result);
             setTimeout(() => setShowNewDiscovery(null), 2000);
           }
         } else {
-          // No valid combination, just add the item
+          // No valid combination
+          playSoundIfEnabled('error');
+          triggerHapticIfEnabled('error');
+          
+          // Just add the item
           const newItem: DraggableItem = {
             item: draggedItem,
             x,
@@ -445,6 +502,9 @@ const InfiniteMode = () => {
         }
       } else {
         // No collision, add item to canvas
+        playSoundIfEnabled('drop');
+        triggerHapticIfEnabled('light');
+        
         const newItem: DraggableItem = {
           item: draggedItem,
           x,
@@ -496,6 +556,8 @@ const InfiniteMode = () => {
 
   const resetDiscoveries = () => {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('infinite-mode-stats');
+    localStorage.removeItem('infinite-mode-achievements');
     window.location.reload();
   };
 
@@ -515,6 +577,9 @@ const InfiniteMode = () => {
               Back
             </Button>
           </Link>
+          <div className="flex-1" />
+          <AchievementsPanel />
+          <InfiniteModeSettings onShowTutorial={() => setShowTutorial(true)} />
         </div>
         <h1 className="text-xl font-bold flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-primary" />
@@ -581,6 +646,19 @@ const InfiniteMode = () => {
       onTouchMove={handleDragMove}
       onTouchEnd={handleDragEnd}
     >
+      {/* Tutorial */}
+      {showTutorial && (
+        <InfiniteModeTutorial onComplete={() => setShowTutorial(false)} />
+      )}
+
+      {/* Achievement notification */}
+      {newAchievement && (
+        <AchievementNotification
+          achievement={newAchievement}
+          onClose={() => setNewAchievement(null)}
+        />
+      )}
+
       {/* Mobile Header */}
       {isMobile && (
         <div className="flex items-center justify-between p-4 border-b bg-card">
@@ -589,16 +667,19 @@ const InfiniteMode = () => {
             <span className="font-bold">Infinite Mode</span>
             <span className="text-sm text-muted-foreground">({discoveryCount} discoveries)</span>
           </div>
-          <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-            <SheetTrigger asChild>
-              <Button variant="outline" size="icon">
-                <Menu className="w-5 h-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-80 p-0 flex flex-col">
-              <SidebarContent />
-            </SheetContent>
-          </Sheet>
+          <div className="flex items-center gap-2">
+            <AchievementsPanel />
+            <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="w-5 h-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-80 p-0 flex flex-col">
+                <SidebarContent />
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       )}
 
