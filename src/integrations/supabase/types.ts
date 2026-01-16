@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      infinite_mode_leaderboard: {
+        Row: {
+          created_at: string
+          discovery_count: number
+          display_name: string
+          id: string
+          rarest_discovery: string | null
+          total_combinations: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          discovery_count?: number
+          display_name?: string
+          id?: string
+          rarest_discovery?: string | null
+          total_combinations?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          discovery_count?: number
+          display_name?: string
+          id?: string
+          rarest_discovery?: string | null
+          total_combinations?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
