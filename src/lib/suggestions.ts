@@ -186,3 +186,117 @@ export function getRandomSuggestion(category: ExperimentCategory): ExperimentSug
   const suggestions = getSuggestionsByCategory(category);
   return suggestions[Math.floor(Math.random() * suggestions.length)];
 }
+
+// ==================== Infinite Mode Hint System ====================
+
+interface DiscoveredItem {
+  id: string;
+  name: string;
+  emoji: string;
+  type: 'element' | 'compound' | 'physics' | 'biology' | 'discovery';
+}
+
+interface HintResult {
+  item1: DiscoveredItem;
+  item2: DiscoveredItem;
+  resultName: string;
+}
+
+// Get hints based on discovered items and available combinations
+export const getHints = (
+  discoveries: DiscoveredItem[],
+  combinations: Record<string, { name: string; emoji: string }>,
+  maxHints: number = 3
+): HintResult[] => {
+  const hints: HintResult[] = [];
+  const discoveredIds = new Set(discoveries.map(d => d.id));
+  const discoveredNames = new Set(discoveries.map(d => d.name.toLowerCase()));
+  
+  // Find valid combinations from current discoveries that result in new items
+  for (const item1 of discoveries) {
+    for (const item2 of discoveries) {
+      if (hints.length >= maxHints) break;
+      
+      // Try different key formats
+      const keys = [
+        `${item1.id}+${item2.id}`,
+        `${item1.name.toLowerCase()}+${item2.name.toLowerCase()}`
+      ];
+      
+      for (const key of keys) {
+        const result = combinations[key];
+        if (result) {
+          const resultId = result.name.toLowerCase().replace(/\s+/g, '-');
+          // Only suggest if the result hasn't been discovered yet
+          if (!discoveredIds.has(resultId) && !discoveredNames.has(result.name.toLowerCase())) {
+            // Check if this hint already exists
+            const exists = hints.some(h => 
+              (h.item1.id === item1.id && h.item2.id === item2.id) ||
+              (h.item1.id === item2.id && h.item2.id === item1.id)
+            );
+            
+            if (!exists) {
+              hints.push({
+                item1,
+                item2,
+                resultName: result.name
+              });
+              break;
+            }
+          }
+        }
+      }
+    }
+    if (hints.length >= maxHints) break;
+  }
+  
+  return hints;
+};
+
+// Get a random hint from available combinations
+export const getRandomHint = (
+  discoveries: DiscoveredItem[],
+  combinations: Record<string, { name: string; emoji: string }>
+): HintResult | null => {
+  const allHints = getHints(discoveries, combinations, 100);
+  if (allHints.length === 0) return null;
+  
+  const randomIndex = Math.floor(Math.random() * allHints.length);
+  return allHints[randomIndex];
+};
+
+// Check how many undiscovered combinations are available
+export const getUndiscoveredCount = (
+  discoveries: DiscoveredItem[],
+  combinations: Record<string, { name: string; emoji: string }>
+): number => {
+  const discoveredIds = new Set(discoveries.map(d => d.id));
+  const discoveredNames = new Set(discoveries.map(d => d.name.toLowerCase()));
+  let count = 0;
+  const counted = new Set<string>();
+  
+  for (const item1 of discoveries) {
+    for (const item2 of discoveries) {
+      const keys = [
+        `${item1.id}+${item2.id}`,
+        `${item1.name.toLowerCase()}+${item2.name.toLowerCase()}`
+      ];
+      
+      for (const key of keys) {
+        const result = combinations[key];
+        if (result) {
+          const resultId = result.name.toLowerCase().replace(/\s+/g, '-');
+          if (!discoveredIds.has(resultId) && !discoveredNames.has(result.name.toLowerCase())) {
+            const sortedKey = [item1.id, item2.id].sort().join('+');
+            if (!counted.has(sortedKey)) {
+              counted.add(sortedKey);
+              count++;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  return count;
+};

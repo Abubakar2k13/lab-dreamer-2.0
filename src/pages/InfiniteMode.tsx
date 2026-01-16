@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ArrowLeft, Search, Sparkles, X, Zap, Menu, Trash2 } from 'lucide-react';
@@ -11,6 +10,8 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { InfiniteModeTutorial } from '@/components/InfiniteModeTutorial';
 import { AchievementsPanel, AchievementNotification } from '@/components/AchievementsPanel';
 import { InfiniteModeSettings } from '@/components/InfiniteModeSettings';
+import { HintSystem } from '@/components/HintSystem';
+import { Leaderboard } from '@/components/Leaderboard';
 import { playSoundIfEnabled, triggerHapticIfEnabled } from '@/lib/soundEffects';
 import { 
   checkAchievements, 
@@ -567,6 +568,9 @@ const InfiniteMode = () => {
 
   const discoveryCount = discoveries.filter(d => d.type === 'discovery').length;
 
+  // Get rarest discovery (last discovery made)
+  const rarestDiscovery = discoveries.filter(d => d.type === 'discovery').slice(-1)[0]?.name;
+
   const SidebarContent = () => (
     <>
       <div className="p-4 border-b">
@@ -591,6 +595,14 @@ const InfiniteMode = () => {
         <div className="flex items-center gap-2 mt-2">
           <Zap className="w-4 h-4 text-yellow-500" />
           <span className="text-sm font-medium">{discoveryCount} discoveries</span>
+        </div>
+        <div className="flex flex-wrap gap-2 mt-3">
+          <HintSystem discoveries={discoveries} combinations={scientificCombinations} />
+          <Leaderboard 
+            currentDiscoveryCount={discoveryCount} 
+            totalCombinations={gameStats.totalCombinations}
+            rarestDiscovery={rarestDiscovery}
+          />
         </div>
       </div>
 
