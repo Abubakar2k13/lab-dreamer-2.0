@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { ArrowLeft, Search, Sparkles, X, Zap, Menu, Trash2 } from 'lucide-react';
+import { ArrowLeft, Search, Sparkles, X, Zap, Menu, Trash2, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { elements } from '@/lib/elements';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,8 @@ import { AchievementsPanel, AchievementNotification } from '@/components/Achieve
 import { InfiniteModeSettings } from '@/components/InfiniteModeSettings';
 import { HintSystem } from '@/components/HintSystem';
 import { Leaderboard } from '@/components/Leaderboard';
+import { DiscoveryEncyclopedia } from '@/components/DiscoveryEncyclopedia';
+import { MultiplayerMode } from '@/components/MultiplayerMode';
 import { playSoundIfEnabled, triggerHapticIfEnabled } from '@/lib/soundEffects';
 import { 
   checkAchievements, 
@@ -603,6 +605,8 @@ const InfiniteMode = () => {
             totalCombinations={gameStats.totalCombinations}
             rarestDiscovery={rarestDiscovery}
           />
+          <DiscoveryEncyclopedia discoveries={discoveries} combinations={scientificCombinations} />
+          <MultiplayerMode onStartGame={() => {}} currentScore={discoveryCount} />
         </div>
       </div>
 
@@ -751,6 +755,18 @@ const InfiniteMode = () => {
               )}
             </div>
           </div>
+        )}
+
+        {/* Floating button to reopen sidebar on mobile */}
+        {isMobile && canvasItems.length > 0 && !sidebarOpen && (
+          <Button
+            variant="default"
+            size="icon"
+            className="fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full shadow-lg"
+            onClick={() => setSidebarOpen(true)}
+          >
+            <Plus className="w-6 h-6" />
+          </Button>
         )}
       </div>
 
