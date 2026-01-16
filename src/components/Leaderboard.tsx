@@ -3,7 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Trophy, Medal, Crown, User, RefreshCw, Zap } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Trophy, Medal, Crown, User, RefreshCw, Zap, Calendar, Clock, Infinity } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -24,6 +25,8 @@ interface LeaderboardProps {
   rarestDiscovery?: string;
 }
 
+type TimeFilter = 'daily' | 'weekly' | 'alltime';
+
 export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDiscovery }: LeaderboardProps) => {
   const { user, isGuest } = useAuth();
   const { toast } = useToast();
@@ -33,23 +36,43 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
   const [isOpen, setIsOpen] = useState(false);
   const [userEntry, setUserEntry] = useState<LeaderboardEntry | null>(null);
   const [userRank, setUserRank] = useState<number | null>(null);
+  const [timeFilter, setTimeFilter] = useState<TimeFilter>('alltime');
+
+  const getDateFilter = (filter: TimeFilter): Date | null => {
+    const now = new Date();
+    switch (filter) {
+      case 'daily':
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      case 'weekly':
+        const weekAgo = new Date(now);
+        weekAgo.setDate(weekAgo.getDate() - 7);
+        return weekAgo;
+      case 'alltime':
+        return null;
+    }
+  };
 
   const fetchLeaderboard = async () => {
     setLoading(true);
     try {
-      const { data, error } = await supabase
+      let query = supabase
         .from('infinite_mode_leaderboard')
         .select('*')
         .order('discovery_count', { ascending: false })
         .limit(50);
 
+      const dateFilter = getDateFilter(timeFilter);
+      if (dateFilter) {
+        query = query.gte('updated_at', dateFilter.toISOString());
+      }
+
+      const { data, error } = await query;
+
       if (error) throw error;
       
-      // Cast the data to the correct type
       const typedData = (data || []) as LeaderboardEntry[];
       setEntries(typedData);
 
-      // Find user's entry and rank
       if (user) {
         const userEntryData = typedData.find(e => e.user_id === user.id);
         setUserEntry(userEntryData || null);
@@ -57,6 +80,8 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
         if (userEntryData) {
           const rank = typedData.findIndex(e => e.user_id === user.id) + 1;
           setUserRank(rank);
+        } else {
+          setUserRank(null);
         }
       }
     } catch (error) {
@@ -114,9 +139,8 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
     if (isOpen) {
       fetchLeaderboard();
     }
-  }, [isOpen]);
+  }, [isOpen, timeFilter]);
 
-  // Set up realtime subscription
   useEffect(() => {
     if (!isOpen) return;
 
@@ -138,7 +162,7 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [isOpen]);
+  }, [isOpen, timeFilter]);
 
   const getRankIcon = (rank: number) => {
     switch (rank) {
@@ -150,6 +174,14 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
         return <Medal className="w-5 h-5 text-amber-600" />;
       default:
         return <span className="w-5 text-center font-medium text-muted-foreground">#{rank}</span>;
+    }
+  };
+
+  const getFilterLabel = (filter: TimeFilter) => {
+    switch (filter) {
+      case 'daily': return 'Today';
+      case 'weekly': return 'This Week';
+      case 'alltime': return 'All Time';
     }
   };
 
@@ -168,6 +200,24 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
             Global Leaderboard
           </DialogTitle>
         </DialogHeader>
+
+        {/* Time Filter Tabs */}
+        <Tabs value={timeFilter} onValueChange={(v) => setTimeFilter(v as TimeFilter)}>
+          <TabsList className="grid grid-cols-3 w-full">
+            <TabsTrigger value="daily" className="gap-1">
+              <Clock className="w-3 h-3" />
+              <span className="hidden sm:inline">Today</span>
+            </TabsTrigger>
+            <TabsTrigger value="weekly" className="gap-1">
+              <Calendar className="w-3 h-3" />
+              <span className="hidden sm:inline">Week</span>
+            </TabsTrigger>
+            <TabsTrigger value="alltime" className="gap-1">
+              <Infinity className="w-3 h-3" />
+              <span className="hidden sm:inline">All Time</span>
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
 
         {/* Your Score Section */}
         <Card className="p-4 bg-primary/5 border-primary/20">
@@ -217,7 +267,8 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
           ) : entries.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <Trophy className="w-12 h-12 mx-auto mb-2 opacity-50" />
-              <p>No entries yet. Be the first!</p>
+              <p>No entries for {getFilterLabel(timeFilter).toLowerCase()}</p>
+              <p className="text-sm">Be the first!</p>
             </div>
           ) : (
             entries.map((entry, index) => {
