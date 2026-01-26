@@ -139,6 +139,7 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
     if (isOpen) {
       fetchLeaderboard();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, timeFilter]);
 
   useEffect(() => {
@@ -162,6 +163,7 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
     return () => {
       supabase.removeChannel(channel);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, timeFilter]);
 
   const getRankIcon = (rank: number) => {
