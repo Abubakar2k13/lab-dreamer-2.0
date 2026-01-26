@@ -265,6 +265,7 @@ export const MultiplayerMode = ({ onStartGame, currentScore }: MultiplayerModePr
     if (!isOpen) {
       cleanup();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   return (

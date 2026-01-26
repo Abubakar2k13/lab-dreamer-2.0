@@ -14,6 +14,8 @@ import { HintSystem } from '@/components/HintSystem';
 import { Leaderboard } from '@/components/Leaderboard';
 import { DiscoveryEncyclopedia } from '@/components/DiscoveryEncyclopedia';
 import { MultiplayerMode } from '@/components/MultiplayerMode';
+import { SpectatorMode } from '@/components/SpectatorMode';
+import { DailyChallenges } from '@/components/DailyChallenges';
 import { playSoundIfEnabled, triggerHapticIfEnabled } from '@/lib/soundEffects';
 import { 
   checkAchievements, 
@@ -255,6 +257,17 @@ const scientificCombinations: Record<string, { name: string; emoji: string }> = 
 
 const STORAGE_KEY = 'infinite-mode-discoveries';
 
+// Helper function for element emojis - defined outside component
+const getElementEmoji = (symbol: string): string => {
+  const emojiMap: Record<string, string> = {
+    'H': '💨', 'He': '🎈', 'Li': '🔋', 'Be': '💎', 'B': '⚫',
+    'C': '⬛', 'N': '💨', 'O': '💨', 'F': '💚', 'Ne': '💡',
+    'Na': '🧂', 'Mg': '✨', 'Al': '🥈', 'Si': '💻', 'P': '💥',
+    'S': '💛', 'Cl': '💚', 'Ar': '💜', 'K': '🍌', 'Ca': '🦴'
+  };
+  return emojiMap[symbol] || '⚗️';
+};
+
 const InfiniteMode = () => {
   const isMobile = useIsMobile();
   const [discoveries, setDiscoveries] = useState<DiscoveredItem[]>([]);
@@ -375,16 +388,6 @@ const InfiniteMode = () => {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(baseItems));
     }
   }, []);
-
-  const getElementEmoji = (symbol: string): string => {
-    const emojiMap: Record<string, string> = {
-      'H': '💨', 'He': '🎈', 'Li': '🔋', 'Be': '💎', 'B': '⚫',
-      'C': '⬛', 'N': '💨', 'O': '💨', 'F': '💚', 'Ne': '💡',
-      'Na': '🧂', 'Mg': '✨', 'Al': '🥈', 'Si': '💻', 'P': '💥',
-      'S': '💛', 'Cl': '💚', 'Ar': '💜', 'K': '🍌', 'Ca': '🦴'
-    };
-    return emojiMap[symbol] || '⚗️';
-  };
 
   const handleDragStart = (item: DiscoveredItem, e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault();
@@ -599,6 +602,7 @@ const InfiniteMode = () => {
           <span className="text-sm font-medium">{discoveryCount} discoveries</span>
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
+          <DailyChallenges discoveries={discoveries} />
           <HintSystem discoveries={discoveries} combinations={scientificCombinations} />
           <Leaderboard 
             currentDiscoveryCount={discoveryCount} 
@@ -607,6 +611,7 @@ const InfiniteMode = () => {
           />
           <DiscoveryEncyclopedia discoveries={discoveries} combinations={scientificCombinations} />
           <MultiplayerMode onStartGame={() => {}} currentScore={discoveryCount} />
+          <SpectatorMode />
         </div>
       </div>
 
