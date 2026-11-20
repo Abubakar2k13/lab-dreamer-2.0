@@ -8,97 +8,97 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 210 24% 97%;
+    --foreground: 218 27% 14%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 218 27% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 218 27% 14%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 176 61% 34%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 210 20% 92%;
+    --secondary-foreground: 218 27% 18%;
 
-    --muted: 217 10% 90%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 20% 93%;
+    --muted-foreground: 215 13% 43%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 42 74% 91%;
+    --accent-foreground: 218 27% 18%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 262 83% 58%;
+    --border: 214 18% 87%;
+    --input: 214 18% 84%;
+    --ring: 176 61% 34%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
     
-    --biology: 142 71% 45%;
-    --chemistry: 24 95% 53%;
-    --physics: 221 83% 53%;
+    --biology: 145 52% 38%;
+    --chemistry: 36 78% 45%;
+    --physics: 204 72% 42%;
 
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: 216 27% 16%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-foreground: 210 24% 94%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary: 174 60% 47%;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-primary-foreground: 216 27% 12%;
 
-    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent: 216 23% 23%;
 
-    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-accent-foreground: 210 24% 96%;
 
-    --sidebar-border: 220 13% 91%;
+    --sidebar-border: 216 19% 25%;
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 174 60% 47%;
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
+    --background: 218 27% 9%;
+    --foreground: 210 22% 94%;
 
-    --card: 224 71% 6%;
-    --card-foreground: 210 40% 98%;
+    --card: 218 24% 13%;
+    --card-foreground: 210 22% 94%;
 
-    --popover: 224 71% 6%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 218 24% 13%;
+    --popover-foreground: 210 22% 94%;
 
-    --primary: 263 70% 50%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 174 62% 50%;
+    --primary-foreground: 218 27% 10%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 216 20% 18%;
+    --secondary-foreground: 210 22% 94%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 216 20% 17%;
+    --muted-foreground: 214 13% 68%;
 
-    --accent: 263 70% 50%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 38 37% 21%;
+    --accent-foreground: 42 65% 88%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 263 70% 50%;
+    --border: 216 17% 23%;
+    --input: 216 17% 27%;
+    --ring: 174 62% 50%;
     
-    --biology: 142 71% 45%;
-    --chemistry: 24 95% 53%;
-    --physics: 221 83% 53%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --biology: 145 55% 51%;
+    --chemistry: 38 83% 58%;
+    --physics: 203 76% 60%;
+    --sidebar-background: 218 28% 8%;
+    --sidebar-foreground: 210 22% 94%;
+    --sidebar-primary: 174 62% 50%;
+    --sidebar-primary-foreground: 218 27% 10%;
+    --sidebar-accent: 216 22% 16%;
+    --sidebar-accent-foreground: 210 22% 96%;
+    --sidebar-border: 216 18% 19%;
+    --sidebar-ring: 174 62% 50%;
   }
 }
 
@@ -108,6 +108,6 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
 }

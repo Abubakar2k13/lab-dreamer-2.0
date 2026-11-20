@@ -1,6 +1,6 @@
-import { Beaker, Microscope, Atom } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { ExperimentCategory } from '@/types/experiment';
+import { ArrowUpRight, Atom, Beaker, Microscope } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import type { ExperimentCategory } from '@/types/experiment';
 import { cn } from '@/lib/utils';
 
 interface CategoryCardProps {
@@ -13,20 +13,20 @@ const categoryConfig = {
     icon: Microscope,
     label: 'Biology',
     description: 'Living organisms, cells, genetics',
-    color: 'hsl(var(--biology))'
+    color: 'biology',
   },
   chemistry: {
     icon: Beaker,
     label: 'Chemistry',
     description: 'Reactions, compounds, elements',
-    color: 'hsl(var(--chemistry))'
+    color: 'chemistry',
   },
   physics: {
     icon: Atom,
     label: 'Physics',
     description: 'Forces, energy, motion',
-    color: 'hsl(var(--physics))'
-  }
+    color: 'physics',
+  },
 };
 
 export function CategoryCard({ category, onClick }: CategoryCardProps) {
@@ -34,21 +34,23 @@ export function CategoryCard({ category, onClick }: CategoryCardProps) {
   const Icon = config.icon;
 
   return (
-    <Card 
-      className="cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-xl border-2"
+    <Button
+      type="button"
+      variant="outline"
+      className="group h-full min-h-52 w-full flex-col items-stretch justify-between gap-6 whitespace-normal rounded-lg border-border bg-card p-6 text-left transition-all hover:border-primary/50 hover:bg-accent/40 hover:shadow-md"
       onClick={onClick}
-      style={{ borderColor: config.color }}
     >
-      <CardContent className="p-8 text-center">
-        <div 
-          className="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center"
-          style={{ backgroundColor: `${config.color}20` }}
-        >
-          <Icon className="w-10 h-10" style={{ color: config.color }} />
-        </div>
-        <h3 className="text-2xl font-bold mb-2">{config.label}</h3>
-        <p className="text-muted-foreground">{config.description}</p>
-      </CardContent>
-    </Card>
+      <span className={cn('flex h-12 w-12 items-center justify-center rounded-md', `bg-${config.color}/10`)}>
+        <Icon className={cn('h-6 w-6', `text-${config.color}`)} />
+      </span>
+      <span className="block w-full">
+        <span className="block text-xl font-semibold text-foreground">{config.label}</span>
+        <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground">{config.description}</span>
+      </span>
+      <span className="flex w-full items-center justify-between text-sm font-medium text-primary">
+        Start with {config.label}
+        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </span>
+    </Button>
   );
 }
