@@ -249,6 +249,7 @@ const Index = () => {
     { label: 'Guided Lab', icon: Play, active: false, onSelect: handleOpenGuidedLab },
     { label: 'Free Mode', icon: Flame, active: location.pathname === '/free-mode', to: '/free-mode' },
     { label: 'Infinite Mode', icon: InfinityIcon, active: location.pathname === '/infinite-mode', to: '/infinite-mode' },
+    { label: 'Simulation Hub', icon: Activity, active: location.pathname === '/simulations', to: '/simulations' },
     { label: 'Pendulum Lab', icon: Activity, active: location.pathname === '/simulations/pendulum', to: '/simulations/pendulum' },
     { label: 'Experiment library', icon: Library, active: view === 'library', onSelect: () => setView('library') },
     { label: 'Templates', icon: BookOpen, active: view === 'templates', onSelect: () => setView('templates') },
@@ -328,7 +329,7 @@ const Index = () => {
     },
     { label: 'Free Mode', description: 'Combine science components and explore reactions.', icon: Flame, to: '/free-mode' },
     { label: 'Infinite Mode', description: 'Discover new scientific combinations.', icon: InfinityIcon, to: '/infinite-mode' },
-    { label: 'Pendulum Lab', description: 'Measure how length and gravity shape oscillation.', icon: Activity, to: '/simulations/pendulum' },
+    { label: 'Simulation Hub', description: 'Browse interactive virtual labs across science.', icon: Activity, to: '/simulations' },
   ];
 
   const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
