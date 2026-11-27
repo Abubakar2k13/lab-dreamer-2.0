@@ -11,6 +11,7 @@ import InfiniteMode from "./pages/InfiniteMode";
 import NotFound from "./pages/NotFound";
 import SharedTemplate from "./pages/SharedTemplate";
 import Settings from "./pages/Settings";
+import PendulumLab from "./pages/PendulumLab";
 
 const queryClient = new QueryClient();
 
@@ -51,6 +52,12 @@ const App = () => {
             element={
               isAuthenticated ? <InfiniteMode /> : <Navigate to="/auth" replace />
             } 
+          />
+          <Route
+            path="/simulations/pendulum"
+            element={
+              isAuthenticated ? <PendulumLab /> : <Navigate to="/auth" replace />
+            }
           />
           <Route 
             path="/settings" 

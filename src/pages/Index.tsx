@@ -22,6 +22,7 @@ import {
   Settings,
   Sun,
   ArrowUpRight,
+  Activity,
   type LucideIcon,
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -248,6 +249,7 @@ const Index = () => {
     { label: 'Guided Lab', icon: Play, active: false, onSelect: handleOpenGuidedLab },
     { label: 'Free Mode', icon: Flame, active: location.pathname === '/free-mode', to: '/free-mode' },
     { label: 'Infinite Mode', icon: InfinityIcon, active: location.pathname === '/infinite-mode', to: '/infinite-mode' },
+    { label: 'Pendulum Lab', icon: Activity, active: location.pathname === '/simulations/pendulum', to: '/simulations/pendulum' },
     { label: 'Experiment library', icon: Library, active: view === 'library', onSelect: () => setView('library') },
     { label: 'Templates', icon: BookOpen, active: view === 'templates', onSelect: () => setView('templates') },
   ];
@@ -326,6 +328,7 @@ const Index = () => {
     },
     { label: 'Free Mode', description: 'Combine science components and explore reactions.', icon: Flame, to: '/free-mode' },
     { label: 'Infinite Mode', description: 'Discover new scientific combinations.', icon: InfinityIcon, to: '/infinite-mode' },
+    { label: 'Pendulum Lab', description: 'Measure how length and gravity shape oscillation.', icon: Activity, to: '/simulations/pendulum' },
   ];
 
   const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
@@ -490,7 +493,7 @@ const Index = () => {
                   <h2 className="text-xl font-semibold">Choose your next move</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Pick up a project or step into a different kind of lab.</p>
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
                   {quickActions.map((action) => {
                     const Icon = action.icon;
                     const content = (
