@@ -20,7 +20,7 @@ const categories = [
     icon: Beaker,
     className: 'text-chemistry',
     surfaceClassName: 'bg-chemistry/10',
-    status: 'Coming next',
+    status: '1 available',
   },
   {
     label: 'Biology',
@@ -124,6 +124,14 @@ export default function SimulationHub() {
         </section>
 
         <section className="grid gap-4 md:grid-cols-2">
+          <Card className="border-chemistry/25 bg-chemistry/[0.03]">
+            <CardContent className="flex h-full flex-col p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-chemistry/10 text-chemistry"><Beaker className="h-5 w-5" /></span><Badge>Available now</Badge></div>
+              <h2 className="mt-5 text-xl font-semibold">Molecular Builder</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Assemble atoms and bonds, check valence, and learn how molecular formula and mass emerge from a structure.</p>
+              <Button asChild className="mt-5 w-fit gap-2"><Link to="/chemistry/molecular-builder">Open Molecular Builder <ArrowUpRight className="h-4 w-4" /></Link></Button>
+            </CardContent>
+          </Card>
           <Card>
             <CardContent className="flex h-full flex-col p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Waves className="h-5 w-5" /></span><Badge>Available now</Badge></div>
