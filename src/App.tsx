@@ -13,6 +13,7 @@ import SharedTemplate from "./pages/SharedTemplate";
 import Settings from "./pages/Settings";
 import PendulumLab from "./pages/PendulumLab";
 import SimulationHub from "./pages/SimulationHub";
+import ProjectileMotionLab from "./pages/ProjectileMotionLab";
 
 const queryClient = new QueryClient();
 
@@ -58,6 +59,12 @@ const App = () => {
             path="/simulations/pendulum"
             element={
               isAuthenticated ? <PendulumLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/projectile"
+            element={
+              isAuthenticated ? <ProjectileMotionLab /> : <Navigate to="/auth" replace />
             }
           />
           <Route
