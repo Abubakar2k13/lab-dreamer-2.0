@@ -28,7 +28,7 @@ const categories = [
     icon: Microscope,
     className: 'text-biology',
     surfaceClassName: 'bg-biology/10',
-    status: 'Coming next',
+    status: '1 available',
   },
 ];
 
@@ -146,6 +146,14 @@ export default function SimulationHub() {
               <h2 className="mt-5 text-xl font-semibold">Wave Lab</h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Explore traveling, transverse, longitudinal, and standing waves with live particles, graphs, and interference.</p>
               <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/waves">Open Wave Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
+            </CardContent>
+          </Card>
+          <Card className="border-biology/25 bg-biology/[0.03]">
+            <CardContent className="flex h-full flex-col p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-biology/10 text-biology"><Microscope className="h-5 w-5" /></span><Badge>Available now</Badge></div>
+              <h2 className="mt-5 text-xl font-semibold">Cell Explorer</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Compare animal and plant cells, inspect organelles, and test your understanding of cell function.</p>
+              <Button asChild className="mt-5 w-fit gap-2"><Link to="/biology/cell-explorer">Open Cell Explorer <ArrowUpRight className="h-4 w-4" /></Link></Button>
             </CardContent>
           </Card>
         </section>
