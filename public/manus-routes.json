@@ -4,6 +4,7 @@
     { "path": "/free-mode", "title": "Free Mode" },
     { "path": "/infinite-mode", "title": "Infinite Mode" },
     { "path": "/simulations", "title": "Simulation Hub" },
+    { "path": "/roadmap", "title": "Roadmap & Updates" },
     { "path": "/simulations/pendulum", "title": "Pendulum Lab" },
     { "path": "/simulations/projectile", "title": "Projectile Motion Lab" },
     { "path": "/simulations/double-pendulum", "title": "Double Pendulum Lab" },
@@ -13,6 +14,8 @@
     { "path": "/biology/cell-explorer", "title": "Cell Explorer" },
     { "path": "/chemistry/reaction-lab", "title": "Reaction Lab" },
     { "path": "/settings", "title": "Settings" },
+    { "path": "/terms", "title": "Terms of Service" },
+    { "path": "/privacy", "title": "Privacy Policy" },
     { "path": "/auth", "title": "Authentication" },
     { "path": "/shared/:shareToken", "title": "Shared Template" }
   ]

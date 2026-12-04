@@ -25,6 +25,7 @@ import {
   Activity,
   Target,
   Waves,
+  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -252,6 +253,7 @@ const Index = () => {
     { label: 'Free Mode', icon: Flame, active: location.pathname === '/free-mode', to: '/free-mode' },
     { label: 'Infinite Mode', icon: InfinityIcon, active: location.pathname === '/infinite-mode', to: '/infinite-mode' },
     { label: 'Simulation Hub', icon: Activity, active: location.pathname === '/simulations', to: '/simulations' },
+    { label: 'Roadmap & Updates', icon: Sparkles, active: location.pathname === '/roadmap', to: '/roadmap' },
     { label: 'Pendulum Lab', icon: Activity, active: location.pathname === '/simulations/pendulum', to: '/simulations/pendulum' },
     { label: 'Projectile Motion Lab', icon: Target, active: location.pathname === '/simulations/projectile', to: '/simulations/projectile' },
     { label: 'Double Pendulum Lab', icon: GitCompare, active: location.pathname === '/simulations/double-pendulum', to: '/simulations/double-pendulum' },
@@ -388,6 +390,10 @@ const Index = () => {
               {isGuest ? 'Exit guest' : 'Sign out'}
             </Button>
           </div>
+          <div className="mt-3 flex gap-3 px-2 text-[11px] text-sidebar-foreground/60">
+            <Link className="hover:text-sidebar-foreground" to="/terms">Terms</Link>
+            <Link className="hover:text-sidebar-foreground" to="/privacy">Privacy</Link>
+          </div>
         </div>
       </aside>
 
@@ -432,6 +438,10 @@ const Index = () => {
                       <LogOut className="h-4 w-4" />
                       {isGuest ? 'Exit guest' : 'Sign out'}
                     </Button>
+                  </div>
+                  <div className="mt-3 flex gap-3 px-2 text-[11px] text-sidebar-foreground/60">
+                    <Link className="hover:text-sidebar-foreground" to="/terms" onClick={() => setMobileNavOpen(false)}>Terms</Link>
+                    <Link className="hover:text-sidebar-foreground" to="/privacy" onClick={() => setMobileNavOpen(false)}>Privacy</Link>
                   </div>
                 </div>
               </SheetContent>

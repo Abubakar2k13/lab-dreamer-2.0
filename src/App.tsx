@@ -20,6 +20,8 @@ import MolecularBuilder from "./pages/MolecularBuilder";
 import CellExplorer from "./pages/CellExplorer";
 import ReactionLab from "./pages/ReactionLab";
 import SpringLab from "./pages/SpringLab";
+import Roadmap from "./pages/Roadmap";
+import Legal from "./pages/Legal";
 
 const queryClient = new QueryClient();
 
@@ -98,6 +100,12 @@ const App = () => {
             }
           />
           <Route
+            path="/roadmap"
+            element={
+              isAuthenticated ? <Roadmap /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
             path="/chemistry/molecular-builder"
             element={
               isAuthenticated ? <MolecularBuilder /> : <Navigate to="/auth" replace />
@@ -121,6 +129,8 @@ const App = () => {
               isAuthenticated ? <Settings /> : <Navigate to="/auth" replace />
             } 
           />
+          <Route path="/terms" element={<Legal />} />
+          <Route path="/privacy" element={<Legal />} />
           <Route 
             path="/auth" 
             element={
