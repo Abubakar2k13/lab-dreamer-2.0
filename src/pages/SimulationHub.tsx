@@ -117,7 +117,7 @@ export default function SimulationHub() {
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">Physics collection</p>
               <h2 className="mt-2 text-xl font-semibold">Measure, predict, explain</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Use the Pendulum and Projectile labs together to compare periodic motion with two-dimensional motion while keeping every graph grounded in calculated data.
+                Compare periodic motion, two-dimensional motion, and harmonic oscillation while keeping every graph grounded in calculated data.
               </p>
             </CardContent>
           </Card>
@@ -146,6 +146,14 @@ export default function SimulationHub() {
               <h2 className="mt-5 text-xl font-semibold">Wave Lab</h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Explore traveling, transverse, longitudinal, and standing waves with live particles, graphs, and interference.</p>
               <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/waves">Open Wave Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
+            </CardContent>
+          </Card>
+          <Card className="border-primary/20 bg-primary/[0.03]">
+            <CardContent className="flex h-full flex-col p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Waves className="h-5 w-5" /></span><Badge>Available now</Badge></div>
+              <h2 className="mt-5 text-xl font-semibold">Spring Lab</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Change mass, stiffness, displacement, and damping to measure harmonic motion and energy.</p>
+              <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/spring">Open Spring Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
             </CardContent>
           </Card>
           <Card className="border-biology/25 bg-biology/[0.03]">

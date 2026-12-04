@@ -24,6 +24,7 @@ import {
   ArrowUpRight,
   Activity,
   Target,
+  Waves,
   type LucideIcon,
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -254,6 +255,7 @@ const Index = () => {
     { label: 'Pendulum Lab', icon: Activity, active: location.pathname === '/simulations/pendulum', to: '/simulations/pendulum' },
     { label: 'Projectile Motion Lab', icon: Target, active: location.pathname === '/simulations/projectile', to: '/simulations/projectile' },
     { label: 'Double Pendulum Lab', icon: GitCompare, active: location.pathname === '/simulations/double-pendulum', to: '/simulations/double-pendulum' },
+    { label: 'Spring Lab', icon: Waves, active: location.pathname === '/simulations/spring', to: '/simulations/spring' },
     { label: 'Cell Explorer', icon: Microscope, active: location.pathname === '/biology/cell-explorer', to: '/biology/cell-explorer' },
     { label: 'Reaction Lab', icon: Beaker, active: location.pathname === '/chemistry/reaction-lab', to: '/chemistry/reaction-lab' },
     { label: 'Experiment library', icon: Library, active: view === 'library', onSelect: () => setView('library') },
@@ -337,6 +339,7 @@ const Index = () => {
     { label: 'Simulation Hub', description: 'Browse interactive virtual labs across science.', icon: Activity, to: '/simulations' },
     { label: 'Projectile Motion Lab', description: 'Explore launch angle, velocity, range, and gravity.', icon: Target, to: '/simulations/projectile' },
     { label: 'Double Pendulum Lab', description: 'Observe coupled motion and chaotic divergence.', icon: GitCompare, to: '/simulations/double-pendulum' },
+    { label: 'Spring Lab', description: 'Measure harmonic motion, energy, and damping.', icon: Waves, to: '/simulations/spring' },
     { label: 'Cell Explorer', description: 'Compare animal and plant cells and inspect organelles.', icon: Microscope, to: '/biology/cell-explorer' },
     { label: 'Reaction Lab', description: 'Balance equations and find limiting reagents.', icon: Beaker, to: '/chemistry/reaction-lab' },
   ];
@@ -358,12 +361,12 @@ const Index = () => {
           </div>
         </div>
 
-        <nav aria-label="Main navigation" className="flex-1 space-y-1 px-3 py-3">
+        <nav aria-label="Main navigation" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-3">
           <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/55">Workspace</p>
           {navigationItems.map(renderNavigationItem)}
         </nav>
 
-        <div className="border-t border-sidebar-border p-4">
+        <div className="shrink-0 border-t border-sidebar-border p-4">
           <div className="mb-4 flex min-w-0 items-center gap-3">
             <Avatar className="h-9 w-9 shrink-0">
               <AvatarFallback className="bg-sidebar-accent text-sm text-sidebar-accent-foreground">{initials || 'S'}</AvatarFallback>
@@ -397,14 +400,14 @@ const Index = () => {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[min(20rem,85vw)] border-sidebar-border bg-sidebar p-0 text-sidebar-foreground">
+              <SheetContent side="left" className="flex w-[min(20rem,85vw)] flex-col border-sidebar-border bg-sidebar p-0 text-sidebar-foreground">
                 <SheetHeader className="flex h-20 flex-row items-center gap-3 border-b border-sidebar-border px-5 text-left">
                   <div className="flex h-9 w-9 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
                     <FlaskConical className="h-5 w-5" />
                   </div>
                   <SheetTitle className="text-sidebar-foreground">Lab Dreamer</SheetTitle>
                 </SheetHeader>
-                <nav aria-label="Mobile navigation" className="space-y-1 px-3 py-5">
+                <nav aria-label="Mobile navigation" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-5 pb-36">
                   <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/55">Workspace</p>
                   {navigationItems.map(renderNavigationItem)}
                 </nav>

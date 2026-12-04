@@ -19,6 +19,7 @@ import WaveLab from "./pages/WaveLab";
 import MolecularBuilder from "./pages/MolecularBuilder";
 import CellExplorer from "./pages/CellExplorer";
 import ReactionLab from "./pages/ReactionLab";
+import SpringLab from "./pages/SpringLab";
 
 const queryClient = new QueryClient();
 
@@ -82,6 +83,12 @@ const App = () => {
             path="/simulations/waves"
             element={
               isAuthenticated ? <WaveLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/spring"
+            element={
+              isAuthenticated ? <SpringLab /> : <Navigate to="/auth" replace />
             }
           />
           <Route

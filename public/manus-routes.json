@@ -8,6 +8,7 @@
     { "path": "/simulations/projectile", "title": "Projectile Motion Lab" },
     { "path": "/simulations/double-pendulum", "title": "Double Pendulum Lab" },
     { "path": "/simulations/waves", "title": "Wave Lab" },
+    { "path": "/simulations/spring", "title": "Spring Lab" },
     { "path": "/chemistry/molecular-builder", "title": "Molecular Builder" },
     { "path": "/biology/cell-explorer", "title": "Cell Explorer" },
     { "path": "/chemistry/reaction-lab", "title": "Reaction Lab" },
