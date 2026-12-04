@@ -41,6 +41,7 @@ import { ExperimentDetail } from '@/components/ExperimentDetail';
 import { ExperimentForm } from '@/components/ExperimentForm';
 import { ExperimentSearch } from '@/components/ExperimentSearch';
 import { GuestModeBanner } from '@/components/GuestModeBanner';
+import { BrandMark } from '@/components/BrandMark';
 import { TemplateLibrary } from '@/components/TemplateLibrary';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/components/ThemeProvider';
@@ -354,9 +355,7 @@ const Index = () => {
     <div className="min-h-screen bg-background text-foreground">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex">
         <div className="flex h-20 items-center gap-3 px-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-            <FlaskConical className="h-5 w-5" />
-          </div>
+          <BrandMark className="h-10 w-10 shrink-0" />
           <div>
             <p className="text-base font-semibold leading-tight">Lab Dreamer</p>
             <p className="mt-1 text-xs text-sidebar-foreground/65">Your science workspace</p>
@@ -408,9 +407,7 @@ const Index = () => {
               </SheetTrigger>
               <SheetContent side="left" className="flex w-[min(20rem,85vw)] flex-col border-sidebar-border bg-sidebar p-0 text-sidebar-foreground">
                 <SheetHeader className="flex h-20 flex-row items-center gap-3 border-b border-sidebar-border px-5 text-left">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                    <FlaskConical className="h-5 w-5" />
-                  </div>
+                  <BrandMark className="h-9 w-9 shrink-0" />
                   <SheetTitle className="text-sidebar-foreground">Lab Dreamer</SheetTitle>
                 </SheetHeader>
                 <nav aria-label="Mobile navigation" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-5 pb-36">
@@ -448,7 +445,7 @@ const Index = () => {
             </Sheet>
 
             <div className="flex min-w-0 items-center gap-2 lg:hidden">
-              <FlaskConical className="h-5 w-5 shrink-0 text-primary" />
+              <BrandMark className="h-5 w-5 shrink-0" />
               <span className="truncate text-sm font-semibold">Lab Dreamer</span>
             </div>
             <p className="hidden text-sm font-semibold lg:block">{pageTitle}</p>

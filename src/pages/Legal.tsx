@@ -1,8 +1,9 @@
-import { ArrowLeft, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, FileText, LockKeyhole } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { BrandMark } from '@/components/BrandMark';
 
 const effectiveDate = 'December 5, 2026';
 
@@ -28,5 +29,5 @@ function Privacy() {
 
 export default function Legal() {
   const isPrivacy = useLocation().pathname === '/privacy';
-  return <div className="min-h-screen bg-background text-foreground"><header className="border-b border-border bg-background/95 px-4 py-5 backdrop-blur sm:px-6 lg:px-10"><div className="mx-auto flex max-w-4xl items-center justify-between gap-4"><div className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-5 w-5 text-primary" /> Lab Dreamer</div><Button asChild variant="outline" size="sm" className="gap-2"><Link to="/auth"><ArrowLeft className="h-4 w-4" /> Back</Link></Button></div></header><main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12"><Card><CardHeader className="border-b border-border"><CardTitle className="sr-only">{isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</CardTitle><nav className="flex flex-wrap gap-2 text-sm"><Button asChild variant={!isPrivacy ? 'secondary' : 'ghost'} size="sm"><Link to="/terms">Terms of Service</Link></Button><Button asChild variant={isPrivacy ? 'secondary' : 'ghost'} size="sm"><Link to="/privacy">Privacy Policy</Link></Button></nav></CardHeader><CardContent className="p-5 sm:p-8">{isPrivacy ? <Privacy /> : <Terms />}</CardContent></Card><p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">This in-app policy is a clear product disclosure, not legal advice. Have counsel review it for your jurisdiction, organization, and actual data-processing setup before treating it as a final legal contract.</p></main></div>;
+  return <div className="min-h-screen bg-background text-foreground"><header className="border-b border-border bg-background/95 px-4 py-5 backdrop-blur sm:px-6 lg:px-10"><div className="mx-auto flex max-w-4xl items-center justify-between gap-4"><div className="flex items-center gap-2 font-semibold"><BrandMark className="h-8 w-8" /> Lab Dreamer</div><Button asChild variant="outline" size="sm" className="gap-2"><Link to="/auth"><ArrowLeft className="h-4 w-4" /> Back</Link></Button></div></header><main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12"><Card><CardHeader className="border-b border-border"><CardTitle className="sr-only">{isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</CardTitle><nav className="flex flex-wrap gap-2 text-sm"><Button asChild variant={!isPrivacy ? 'secondary' : 'ghost'} size="sm"><Link to="/terms">Terms of Service</Link></Button><Button asChild variant={isPrivacy ? 'secondary' : 'ghost'} size="sm"><Link to="/privacy">Privacy Policy</Link></Button></nav></CardHeader><CardContent className="p-5 sm:p-8">{isPrivacy ? <Privacy /> : <Terms />}</CardContent></Card><p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">This in-app policy is a clear product disclosure, not legal advice. Have counsel review it for your jurisdiction, organization, and actual data-processing setup before treating it as a final legal contract.</p></main></div>;
 }
