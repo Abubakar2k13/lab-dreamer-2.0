@@ -255,6 +255,7 @@ const Index = () => {
     { label: 'Projectile Motion Lab', icon: Target, active: location.pathname === '/simulations/projectile', to: '/simulations/projectile' },
     { label: 'Double Pendulum Lab', icon: GitCompare, active: location.pathname === '/simulations/double-pendulum', to: '/simulations/double-pendulum' },
     { label: 'Cell Explorer', icon: Microscope, active: location.pathname === '/biology/cell-explorer', to: '/biology/cell-explorer' },
+    { label: 'Reaction Lab', icon: Beaker, active: location.pathname === '/chemistry/reaction-lab', to: '/chemistry/reaction-lab' },
     { label: 'Experiment library', icon: Library, active: view === 'library', onSelect: () => setView('library') },
     { label: 'Templates', icon: BookOpen, active: view === 'templates', onSelect: () => setView('templates') },
   ];
@@ -337,6 +338,7 @@ const Index = () => {
     { label: 'Projectile Motion Lab', description: 'Explore launch angle, velocity, range, and gravity.', icon: Target, to: '/simulations/projectile' },
     { label: 'Double Pendulum Lab', description: 'Observe coupled motion and chaotic divergence.', icon: GitCompare, to: '/simulations/double-pendulum' },
     { label: 'Cell Explorer', description: 'Compare animal and plant cells and inspect organelles.', icon: Microscope, to: '/biology/cell-explorer' },
+    { label: 'Reaction Lab', description: 'Balance equations and find limiting reagents.', icon: Beaker, to: '/chemistry/reaction-lab' },
   ];
 
   const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');

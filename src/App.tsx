@@ -18,6 +18,7 @@ import DoublePendulumLab from "./pages/DoublePendulumLab";
 import WaveLab from "./pages/WaveLab";
 import MolecularBuilder from "./pages/MolecularBuilder";
 import CellExplorer from "./pages/CellExplorer";
+import ReactionLab from "./pages/ReactionLab";
 
 const queryClient = new QueryClient();
 
@@ -99,6 +100,12 @@ const App = () => {
             path="/biology/cell-explorer"
             element={
               isAuthenticated ? <CellExplorer /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/chemistry/reaction-lab"
+            element={
+              isAuthenticated ? <ReactionLab /> : <Navigate to="/auth" replace />
             }
           />
           <Route 

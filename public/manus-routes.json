@@ -10,6 +10,7 @@
     { "path": "/simulations/waves", "title": "Wave Lab" },
     { "path": "/chemistry/molecular-builder", "title": "Molecular Builder" },
     { "path": "/biology/cell-explorer", "title": "Cell Explorer" },
+    { "path": "/chemistry/reaction-lab", "title": "Reaction Lab" },
     { "path": "/settings", "title": "Settings" },
     { "path": "/auth", "title": "Authentication" },
     { "path": "/shared/:shareToken", "title": "Shared Template" }

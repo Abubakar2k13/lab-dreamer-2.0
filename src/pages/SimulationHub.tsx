@@ -20,7 +20,7 @@ const categories = [
     icon: Beaker,
     className: 'text-chemistry',
     surfaceClassName: 'bg-chemistry/10',
-    status: '1 available',
+    status: '2 available',
   },
   {
     label: 'Biology',
@@ -154,6 +154,14 @@ export default function SimulationHub() {
               <h2 className="mt-5 text-xl font-semibold">Cell Explorer</h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Compare animal and plant cells, inspect organelles, and test your understanding of cell function.</p>
               <Button asChild className="mt-5 w-fit gap-2"><Link to="/biology/cell-explorer">Open Cell Explorer <ArrowUpRight className="h-4 w-4" /></Link></Button>
+            </CardContent>
+          </Card>
+          <Card className="border-chemistry/25 bg-chemistry/[0.03]">
+            <CardContent className="flex h-full flex-col p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-chemistry/10 text-chemistry"><Beaker className="h-5 w-5" /></span><Badge>Available now</Badge></div>
+              <h2 className="mt-5 text-xl font-semibold">Reaction Lab</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Balance equations, vary reactant amounts, and identify limiting reagents with real stoichiometric calculations.</p>
+              <Button asChild className="mt-5 w-fit gap-2"><Link to="/chemistry/reaction-lab">Open Reaction Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
             </CardContent>
           </Card>
         </section>
