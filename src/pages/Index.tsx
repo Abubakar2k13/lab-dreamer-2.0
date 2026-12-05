@@ -23,6 +23,7 @@ import {
   Sun,
   ArrowUpRight,
   Activity,
+  Target,
   type LucideIcon,
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -251,6 +252,8 @@ const Index = () => {
     { label: 'Infinite Mode', icon: InfinityIcon, active: location.pathname === '/infinite-mode', to: '/infinite-mode' },
     { label: 'Simulation Hub', icon: Activity, active: location.pathname === '/simulations', to: '/simulations' },
     { label: 'Pendulum Lab', icon: Activity, active: location.pathname === '/simulations/pendulum', to: '/simulations/pendulum' },
+    { label: 'Projectile Motion Lab', icon: Target, active: location.pathname === '/simulations/projectile', to: '/simulations/projectile' },
+    { label: 'Double Pendulum Lab', icon: GitCompare, active: location.pathname === '/simulations/double-pendulum', to: '/simulations/double-pendulum' },
     { label: 'Experiment library', icon: Library, active: view === 'library', onSelect: () => setView('library') },
     { label: 'Templates', icon: BookOpen, active: view === 'templates', onSelect: () => setView('templates') },
   ];
@@ -330,6 +333,8 @@ const Index = () => {
     { label: 'Free Mode', description: 'Combine science components and explore reactions.', icon: Flame, to: '/free-mode' },
     { label: 'Infinite Mode', description: 'Discover new scientific combinations.', icon: InfinityIcon, to: '/infinite-mode' },
     { label: 'Simulation Hub', description: 'Browse interactive virtual labs across science.', icon: Activity, to: '/simulations' },
+    { label: 'Projectile Motion Lab', description: 'Explore launch angle, velocity, range, and gravity.', icon: Target, to: '/simulations/projectile' },
+    { label: 'Double Pendulum Lab', description: 'Observe coupled motion and chaotic divergence.', icon: GitCompare, to: '/simulations/double-pendulum' },
   ];
 
   const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');

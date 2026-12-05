@@ -13,6 +13,10 @@ import SharedTemplate from "./pages/SharedTemplate";
 import Settings from "./pages/Settings";
 import PendulumLab from "./pages/PendulumLab";
 import SimulationHub from "./pages/SimulationHub";
+import ProjectileMotionLab from "./pages/ProjectileMotionLab";
+import DoublePendulumLab from "./pages/DoublePendulumLab";
+import WaveLab from "./pages/WaveLab";
+import MolecularBuilder from "./pages/MolecularBuilder";
 
 const queryClient = new QueryClient();
 
@@ -61,9 +65,33 @@ const App = () => {
             }
           />
           <Route
+            path="/simulations/projectile"
+            element={
+              isAuthenticated ? <ProjectileMotionLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/double-pendulum"
+            element={
+              isAuthenticated ? <DoublePendulumLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/waves"
+            element={
+              isAuthenticated ? <WaveLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
             path="/simulations"
             element={
               isAuthenticated ? <SimulationHub /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/chemistry/molecular-builder"
+            element={
+              isAuthenticated ? <MolecularBuilder /> : <Navigate to="/auth" replace />
             }
           />
           <Route 
