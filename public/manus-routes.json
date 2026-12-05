@@ -1,0 +1,15 @@
+{
+  "routes": [
+    { "path": "/", "title": "Dashboard" },
+    { "path": "/free-mode", "title": "Free Mode" },
+    { "path": "/infinite-mode", "title": "Infinite Mode" },
+    { "path": "/simulations", "title": "Simulation Hub" },
+    { "path": "/simulations/pendulum", "title": "Pendulum Lab" },
+    { "path": "/simulations/projectile", "title": "Projectile Motion Lab" },
+    { "path": "/simulations/double-pendulum", "title": "Double Pendulum Lab" },
+    { "path": "/simulations/waves", "title": "Wave Lab" },
+    { "path": "/settings", "title": "Settings" },
+    { "path": "/auth", "title": "Authentication" },
+    { "path": "/shared/:shareToken", "title": "Shared Template" }
+  ]
+}
