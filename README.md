@@ -1,26 +1,77 @@
-# Lab Dreamer
+# 🔬 Lab Dreamer 2.0
 
-a code for a app that lets people create all types of scientific experiment in the app to test their fantastisy experiment so they can have an idea what to do when they create the experiment in real life. Like all experiment biology, physics and chemistry. I have the code
+<p align="center">
+  <img src="logo.svg" alt="Lab Dreamer Logo" width="140">
+</p>
 
-This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://lab-dreamer.lovable.app
+**Dream it. Build it. Experiment with it.**
 
-## Build with Lovable
+Lab Dreamer is an interactive virtual science laboratory that allows students to explore scientific ideas, experiment with different concepts, and understand how things work through simulations.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/96dccb6b-eee0-423a-9ad9-6bd171382f67).
+Instead of only reading about science in textbooks, users can interact with virtual experiments across **Physics, Chemistry, and Biology**.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+🌐 **Live Application:** https://labdreamer.vercel.app
 
-## Development
+## ✨ Features
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+### ⚛️ Physics
+- Projectile Motion Simulator
+- Pendulum Simulator
+- Double Pendulum
+- Wave Simulator
+- Spring Simulator
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+### 🧪 Chemistry
+- Molecular Builder
+- Reaction Lab
+
+### 🧬 Biology
+- Interactive Cell Explorer
+
+### 🚀 More Features
+- Simulation Hub
+- Guided Lab for structured experimentation
+- Free Mode for independent exploration
+- Experiment Library and Templates
+- Interactive dashboards
+- User accounts and guest access
+
+## 🎯 Our Mission
+
+Our mission is to make science more interactive, accessible, and enjoyable.
+
+Lab Dreamer encourages students to explore their curiosity, test scientific ideas virtually, and develop a better understanding of scientific concepts before attempting practical experiments.
+
+Virtual simulations are educational tools and do not replace real-world laboratory safety procedures or supervision.
+
+## 🛠️ Built With
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Supabase
+
+## 💻 Run Locally
+
+Want to explore or contribute to the project?
+
+### Prerequisites
+- Node.js
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/Abubakar2k13/lab-dreamer-2.0.git
+
+cd lab-dreamer-2.0
+
+npm install
+
+## Copyright
+
+© 2026 Lab Dreamer. All rights reserved.
+
+This project is publicly available for viewing on GitHub. No permission is granted to copy, modify, redistribute, or use this project's code without prior written permission from the copyright holder.
