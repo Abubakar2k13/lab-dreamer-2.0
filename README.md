@@ -8,7 +8,7 @@
 
 Lab Dreamer is an interactive virtual science laboratory for exploring scientific ideas through simulations, guided experiments, and measurable results across Physics, Chemistry, and Biology.
 
-This app was generated with [Lovable](https://lovable.dev) and developed with [Manus](https://manus.im).
+This app was generated with [Lovable](https://labdreamer.vercel.app) and developed with [Manus](https://manus.im).
 
 **Live application:** https://lab-dreamer.lovable.app
 
