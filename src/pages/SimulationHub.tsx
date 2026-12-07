@@ -12,7 +12,7 @@ const categories = [
     icon: Atom,
     className: 'text-physics',
     surfaceClassName: 'bg-physics/10',
-    status: '4 available',
+    status: '5 available',
   },
   {
     label: 'Chemistry',
@@ -178,7 +178,7 @@ export default function SimulationHub() {
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Explore by discipline</p>
             <h2 className="text-xl font-semibold sm:text-2xl">A growing collection of virtual labs</h2>
-            <p className="mt-1 text-sm text-muted-foreground">The first simulation is live today; new systems will use the same measurement-first approach.</p>
+            <p className="mt-1 text-sm text-muted-foreground">The current collection is live today, and future labs will use the same measurement-first approach.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {categories.map((category) => {
