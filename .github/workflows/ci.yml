@@ -1,0 +1,60 @@
+name: Lab Dreamer 2.0 CI
+
+on:
+  push:
+    branches:
+      - main
+      - development
+      - 'feat/**'
+  pull_request:
+    branches:
+      - main
+      - development
+  workflow_dispatch:
+
+concurrency:
+  group: lab-dreamer-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Install, type-check, and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        # package-lock.json currently needs synchronization with package.json,
+        # so npm install is used until that repository hygiene issue is fixed.
+        run: npm install --no-audit --no-fund --package-lock=false
+
+      - name: TypeScript check
+        run: npx tsc -b --pretty false
+
+      - name: Production build
+        run: npm run build
+
+      - name: Existing ESLint baseline
+        # Keep delivery validation visible without blocking until existing lint
+        # errors are remediated in a dedicated maintenance change.
+        continue-on-error: true
+        run: npm run lint
+
+      - name: Upload production artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-dreamer-2.0-dist-${{ github.sha }}
+          path: dist
+          if-no-files-found: error
+          retention-days: 7

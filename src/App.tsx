@@ -13,6 +13,15 @@ import SharedTemplate from "./pages/SharedTemplate";
 import Settings from "./pages/Settings";
 import PendulumLab from "./pages/PendulumLab";
 import SimulationHub from "./pages/SimulationHub";
+import ProjectileMotionLab from "./pages/ProjectileMotionLab";
+import DoublePendulumLab from "./pages/DoublePendulumLab";
+import WaveLab from "./pages/WaveLab";
+import MolecularBuilder from "./pages/MolecularBuilder";
+import CellExplorer from "./pages/CellExplorer";
+import ReactionLab from "./pages/ReactionLab";
+import SpringLab from "./pages/SpringLab";
+import Roadmap from "./pages/Roadmap";
+import Legal from "./pages/Legal";
 
 const queryClient = new QueryClient();
 
@@ -61,9 +70,57 @@ const App = () => {
             }
           />
           <Route
+            path="/simulations/projectile"
+            element={
+              isAuthenticated ? <ProjectileMotionLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/double-pendulum"
+            element={
+              isAuthenticated ? <DoublePendulumLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/waves"
+            element={
+              isAuthenticated ? <WaveLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/spring"
+            element={
+              isAuthenticated ? <SpringLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
             path="/simulations"
             element={
               isAuthenticated ? <SimulationHub /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/roadmap"
+            element={
+              isAuthenticated ? <Roadmap /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/chemistry/molecular-builder"
+            element={
+              isAuthenticated ? <MolecularBuilder /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/biology/cell-explorer"
+            element={
+              isAuthenticated ? <CellExplorer /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/chemistry/reaction-lab"
+            element={
+              isAuthenticated ? <ReactionLab /> : <Navigate to="/auth" replace />
             }
           />
           <Route 
@@ -72,6 +129,8 @@ const App = () => {
               isAuthenticated ? <Settings /> : <Navigate to="/auth" replace />
             } 
           />
+          <Route path="/terms" element={<Legal />} />
+          <Route path="/privacy" element={<Legal />} />
           <Route 
             path="/auth" 
             element={

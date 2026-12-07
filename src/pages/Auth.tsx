@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,6 +16,14 @@ import { Separator } from '@/components/ui/separator';
 
 const emailSchema = z.string().email('Invalid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
+
+const getErrorMessage = (error: unknown, fallback: string) => {
+  if (error instanceof Error) return error.message;
+  if (typeof error === 'object' && error !== null && 'message' in error && typeof error.message === 'string') {
+    return error.message;
+  }
+  return fallback;
+};
 
 // Guest mode storage key
 const GUEST_MODE_KEY = 'guest-mode-active';
@@ -80,11 +88,11 @@ const Auth = () => {
       setPassword('');
       setConfirmPassword('');
       navigate('/');
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error instanceof z.ZodError) {
         toast.error(error.errors[0].message);
       } else {
-        toast.error(error.message || 'Failed to update password');
+        toast.error(getErrorMessage(error, 'Failed to update password'));
       }
     } finally {
       setLoading(false);
@@ -104,8 +112,8 @@ const Auth = () => {
       
       if (error) throw error;
       toast.success('Verification email sent! Please check your inbox.');
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to resend verification email');
+    } catch (error: unknown) {
+      toast.error(getErrorMessage(error, 'Failed to resend verification email'));
     } finally {
       setLoading(false);
     }
@@ -123,11 +131,11 @@ const Auth = () => {
       if (error) throw error;
       toast.success('Password reset email sent! Check your inbox.');
       setShowForgotPassword(false);
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error instanceof z.ZodError) {
         toast.error('Please enter a valid email address');
       } else {
-        toast.error(error.message || 'Failed to send reset email');
+        toast.error(getErrorMessage(error, 'Failed to send reset email'));
       }
     } finally {
       setLoading(false);
@@ -174,17 +182,18 @@ const Auth = () => {
         toast.success('Signed in successfully!');
         navigate('/');
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const message = getErrorMessage(error, 'Authentication failed');
       if (error instanceof z.ZodError) {
         toast.error(error.errors[0].message);
-      } else if (error.message.includes('already registered')) {
+      } else if (message.includes('already registered')) {
         toast.error('This email is already registered. Please sign in instead.');
-      } else if (error.message.includes('Email not confirmed')) {
+      } else if (message.includes('Email not confirmed')) {
         setUnverifiedEmail(email);
         setShowEmailVerificationReminder(true);
         toast.error('Please verify your email before signing in.');
       } else {
-        toast.error(error.message || 'Authentication failed');
+        toast.error(message);
       }
     } finally {
       setLoading(false);
@@ -530,6 +539,9 @@ const Auth = () => {
               </AlertDescription>
             </Alert>
           </div>
+          <p className="text-center text-xs leading-relaxed text-muted-foreground">
+            By creating an account, you acknowledge the <Link className="underline underline-offset-2 hover:text-foreground" to="/terms">Terms of Service</Link> and <Link className="underline underline-offset-2 hover:text-foreground" to="/privacy">Privacy Policy</Link>.
+          </p>
         </CardContent>
       </Card>
     </div>
