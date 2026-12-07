@@ -8,28 +8,38 @@ import { Separator } from '@/components/ui/separator';
 const categories = [
   {
     label: 'Physics',
-    description: 'Model motion, forces, energy, and measurable systems.',
+    description: 'The Pendulum Lab is available now; additional physics labs are planned.',
     icon: Atom,
     className: 'text-physics',
     surfaceClassName: 'bg-physics/10',
-    status: '4 available',
+    status: '1 available',
   },
   {
     label: 'Chemistry',
-    description: 'Explore reactions, properties, and changes at the molecular scale.',
+    description: 'Chemistry simulations are planned for a future release.',
     icon: Beaker,
     className: 'text-chemistry',
     surfaceClassName: 'bg-chemistry/10',
-    status: '2 available',
+    status: 'Planned',
   },
   {
     label: 'Biology',
-    description: 'Investigate living systems, cells, and biological processes.',
+    description: 'Biology simulations are planned for a future release.',
     icon: Microscope,
     className: 'text-biology',
     surfaceClassName: 'bg-biology/10',
-    status: '1 available',
+    status: 'Planned',
   },
+];
+
+const plannedLabs = [
+  { name: 'Projectile Motion Lab', discipline: 'Physics', icon: Target },
+  { name: 'Double Pendulum Lab', discipline: 'Physics', icon: Waves },
+  { name: 'Wave Lab', discipline: 'Physics', icon: Waves },
+  { name: 'Spring Lab', discipline: 'Physics', icon: Waves },
+  { name: 'Molecular Builder', discipline: 'Chemistry', icon: Beaker },
+  { name: 'Reaction Lab', discipline: 'Chemistry', icon: Beaker },
+  { name: 'Cell Explorer', discipline: 'Biology', icon: Microscope },
 ];
 
 export default function SimulationHub() {
@@ -44,7 +54,7 @@ export default function SimulationHub() {
             </div>
             <h1 className="text-2xl font-semibold sm:text-3xl">Simulation Hub</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Choose a focused virtual lab, change the conditions, and learn from measurements produced by the model.
+              Explore the simulation that is available today, then see what is planned for future releases.
             </p>
           </div>
           <Badge variant="outline" className="hidden shrink-0 sm:inline-flex">Lab Dreamer 2.0</Badge>
@@ -83,7 +93,7 @@ export default function SimulationHub() {
               <CardTitle className="flex items-center gap-2"><FlaskConical className="h-5 w-5 text-primary" /> What makes a lab interactive?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-              <p>Every simulation connects controls to a scientific model, then turns the model output into visible motion and measurable results.</p>
+              <p>The Pendulum Lab connects controls to a scientific model, then turns the model output into visible motion and measurable results.</p>
               <Separator />
               <div className="space-y-3">
                 <div className="flex gap-3"><span className="font-mono text-primary">01</span><span>Change one variable at a time.</span></div>
@@ -94,91 +104,40 @@ export default function SimulationHub() {
           </Card>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-2">
-          <Card className="border-primary/20 bg-primary/[0.03]">
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Target className="h-5 w-5" />
-                </span>
-                <Badge>Available now</Badge>
-              </div>
-              <h2 className="mt-5 text-xl font-semibold">Projectile Motion Lab</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                Launch a projectile, tune the angle, velocity, and gravity, then compare its measured range and height with the equations of motion.
-              </p>
-              <Button asChild className="mt-5 w-fit gap-2">
-                <Link to="/simulations/projectile">Open Projectile Lab <ArrowUpRight className="h-4 w-4" /></Link>
-              </Button>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="flex h-full flex-col justify-center p-5 sm:p-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">Physics collection</p>
-              <h2 className="mt-2 text-xl font-semibold">Measure, predict, explain</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Compare periodic motion, two-dimensional motion, and harmonic oscillation while keeping every graph grounded in calculated data.
-              </p>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="grid gap-4 md:grid-cols-2">
-          <Card className="border-chemistry/25 bg-chemistry/[0.03]">
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-chemistry/10 text-chemistry"><Beaker className="h-5 w-5" /></span><Badge>Available now</Badge></div>
-              <h2 className="mt-5 text-xl font-semibold">Molecular Builder</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Assemble atoms and bonds, check valence, and learn how molecular formula and mass emerge from a structure.</p>
-              <Button asChild className="mt-5 w-fit gap-2"><Link to="/chemistry/molecular-builder">Open Molecular Builder <ArrowUpRight className="h-4 w-4" /></Link></Button>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Waves className="h-5 w-5" /></span><Badge>Available now</Badge></div>
-              <h2 className="mt-5 text-xl font-semibold">Double Pendulum Lab</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">See coupled nonlinear motion in action, track energy, and measure how a tiny change in starting angle can create chaotic divergence.</p>
-              <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/double-pendulum">Open Double Pendulum <ArrowUpRight className="h-4 w-4" /></Link></Button>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Waves className="h-5 w-5" /></span><Badge>Available now</Badge></div>
-              <h2 className="mt-5 text-xl font-semibold">Wave Lab</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Explore traveling, transverse, longitudinal, and standing waves with live particles, graphs, and interference.</p>
-              <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/waves">Open Wave Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
-            </CardContent>
-          </Card>
-          <Card className="border-primary/20 bg-primary/[0.03]">
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><Waves className="h-5 w-5" /></span><Badge>Available now</Badge></div>
-              <h2 className="mt-5 text-xl font-semibold">Spring Lab</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Change mass, stiffness, displacement, and damping to measure harmonic motion and energy.</p>
-              <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/spring">Open Spring Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
-            </CardContent>
-          </Card>
-          <Card className="border-biology/25 bg-biology/[0.03]">
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-biology/10 text-biology"><Microscope className="h-5 w-5" /></span><Badge>Available now</Badge></div>
-              <h2 className="mt-5 text-xl font-semibold">Cell Explorer</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Compare animal and plant cells, inspect organelles, and test your understanding of cell function.</p>
-              <Button asChild className="mt-5 w-fit gap-2"><Link to="/biology/cell-explorer">Open Cell Explorer <ArrowUpRight className="h-4 w-4" /></Link></Button>
-            </CardContent>
-          </Card>
-          <Card className="border-chemistry/25 bg-chemistry/[0.03]">
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-chemistry/10 text-chemistry"><Beaker className="h-5 w-5" /></span><Badge>Available now</Badge></div>
-              <h2 className="mt-5 text-xl font-semibold">Reaction Lab</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Balance equations, vary reactant amounts, and identify limiting reagents with real stoichiometric calculations.</p>
-              <Button asChild className="mt-5 w-fit gap-2"><Link to="/chemistry/reaction-lab">Open Reaction Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
-            </CardContent>
-          </Card>
+        <section className="space-y-4">
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Planned labs</p>
+            <h2 className="text-xl font-semibold sm:text-2xl">More simulations are in development</h2>
+            <p className="mt-1 text-sm text-muted-foreground">These labs are part of the roadmap and are not available in the current public release.</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {plannedLabs.map((lab) => {
+              const Icon = lab.icon;
+              return (
+                <Card key={lab.name} className="border-dashed">
+                  <CardContent className="flex h-full items-start gap-4 p-5">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-semibold">{lab.name}</h3>
+                        <Badge variant="outline" className="text-xs">Planned</Badge>
+                      </div>
+                      <p className="mt-1 text-sm text-muted-foreground">{lab.discipline}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
         </section>
 
         <section className="space-y-4">
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Explore by discipline</p>
             <h2 className="text-xl font-semibold sm:text-2xl">A growing collection of virtual labs</h2>
-            <p className="mt-1 text-sm text-muted-foreground">The first simulation is live today; new systems will use the same measurement-first approach.</p>
+            <p className="mt-1 text-sm text-muted-foreground">The Pendulum Lab is live today; new systems will use the same measurement-first approach.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {categories.map((category) => {
