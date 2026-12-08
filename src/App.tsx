@@ -20,6 +20,7 @@ import MolecularBuilder from "./pages/MolecularBuilder";
 import CellExplorer from "./pages/CellExplorer";
 import ReactionLab from "./pages/ReactionLab";
 import SpringLab from "./pages/SpringLab";
+import CircuitsLab from "./pages/CircuitsLab";
 import Roadmap from "./pages/Roadmap";
 import Legal from "./pages/Legal";
 
@@ -91,6 +92,12 @@ const App = () => {
             path="/simulations/spring"
             element={
               isAuthenticated ? <SpringLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/circuits"
+            element={
+              isAuthenticated ? <CircuitsLab /> : <Navigate to="/auth" replace />
             }
           />
           <Route
