@@ -1,4 +1,4 @@
-import { ArrowUpRight, Atom, Beaker, CheckCircle2, ChevronRight, FlaskConical, Microscope, Sparkles, Target, Waves } from 'lucide-react';
+import { ArrowUpRight, Atom, Beaker, CheckCircle2, ChevronRight, CircuitBoard, FlaskConical, Microscope, Sparkles, Target, Waves } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,7 @@ const categories = [
     icon: Atom,
     className: 'text-physics',
     surfaceClassName: 'bg-physics/10',
-    status: '5 available',
+    status: '6 available',
   },
   {
     label: 'Chemistry',
@@ -119,6 +119,14 @@ export default function SimulationHub() {
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Compare periodic motion, two-dimensional motion, and harmonic oscillation while keeping every graph grounded in calculated data.
               </p>
+            </CardContent>
+          </Card>
+          <Card className="border-primary/20 bg-primary/[0.03]">
+            <CardContent className="flex h-full flex-col p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><CircuitBoard className="h-5 w-5" /></span><Badge>Available now</Badge></div>
+              <h2 className="mt-5 text-xl font-semibold">Circuits Lab</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Build series and parallel circuits, vary voltage and resistance, and measure current, equivalent resistance, and power.</p>
+              <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/circuits">Open Circuits Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
             </CardContent>
           </Card>
         </section>
