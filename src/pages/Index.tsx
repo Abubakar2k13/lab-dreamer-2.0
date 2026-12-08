@@ -24,6 +24,7 @@ import {
   ArrowUpRight,
   Activity,
   CircuitBoard,
+  TestTube,
   Target,
   Waves,
   Sparkles,
@@ -261,6 +262,7 @@ const Index = () => {
     { label: 'Double Pendulum Lab', icon: GitCompare, active: location.pathname === '/simulations/double-pendulum', to: '/simulations/double-pendulum' },
     { label: 'Spring Lab', icon: Waves, active: location.pathname === '/simulations/spring', to: '/simulations/spring' },
     { label: 'Circuits Lab', icon: CircuitBoard, active: location.pathname === '/simulations/circuits', to: '/simulations/circuits' },
+    { label: 'pH & Titration Lab', icon: TestTube, active: location.pathname === '/simulations/ph-titration', to: '/simulations/ph-titration' },
     { label: 'Cell Explorer', icon: Microscope, active: location.pathname === '/biology/cell-explorer', to: '/biology/cell-explorer' },
     { label: 'Reaction Lab', icon: Beaker, active: location.pathname === '/chemistry/reaction-lab', to: '/chemistry/reaction-lab' },
     { label: 'Experiment library', icon: Library, active: view === 'library', onSelect: () => setView('library') },
@@ -346,6 +348,7 @@ const Index = () => {
     { label: 'Double Pendulum Lab', description: 'Observe coupled motion and chaotic divergence.', icon: GitCompare, to: '/simulations/double-pendulum' },
     { label: 'Spring Lab', description: 'Measure harmonic motion, energy, and damping.', icon: Waves, to: '/simulations/spring' },
     { label: 'Circuits Lab', description: 'Build series and parallel circuits with live Ohm-law measurements.', icon: CircuitBoard, to: '/simulations/circuits' },
+    { label: 'pH & Titration Lab', description: 'Track neutralization with a live pH curve and equivalence measurement.', icon: TestTube, to: '/simulations/ph-titration' },
     { label: 'Cell Explorer', description: 'Compare animal and plant cells and inspect organelles.', icon: Microscope, to: '/biology/cell-explorer' },
     { label: 'Reaction Lab', description: 'Balance equations and find limiting reagents.', icon: Beaker, to: '/chemistry/reaction-lab' },
   ];

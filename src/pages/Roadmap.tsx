@@ -7,13 +7,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BrandMark } from '@/components/BrandMark';
 
 const plannedLabs = [
-  { title: 'pH & Titration Lab', discipline: 'Chemistry', icon: Beaker, status: 'Planned', description: 'Test acids and bases, add titrant, and identify neutralization points from a live pH curve.', color: 'text-chemistry' },
   { title: 'Friction & Inclined Plane', discipline: 'Physics', icon: Target, status: 'Planned', description: 'Compare static and kinetic friction while changing mass, surface, and incline angle.', color: 'text-physics' },
   { title: 'Genetics Lab', discipline: 'Biology', icon: Microscope, status: 'Planned', description: 'Model inheritance patterns, run virtual crosses, and connect genotype probabilities to phenotype.', color: 'text-biology' },
   { title: 'Gas Laws Lab', discipline: 'Chemistry', icon: FlaskConical, status: 'Exploring', description: 'Explore pressure, volume, temperature, and amount of gas with a measurable particle model.', color: 'text-chemistry' },
 ];
 
 const updates = [
+  { date: 'December 2026', title: 'pH & Titration Lab added', description: 'Track strong-acid/strong-base neutralization with a calculated pH curve, equivalence volume, and live concentration controls.' },
   { date: 'December 2026', title: 'Circuits Lab added', description: 'Build series and parallel circuits, vary voltage and resistance, and measure current, equivalent resistance, and power with Ohm’s law.' },
   { date: 'December 2026', title: 'Spring Lab added', description: 'A damped harmonic oscillator now includes live displacement, energy, period, and frequency measurements.' },
   { date: 'December 2026', title: 'Reaction Lab added', description: 'Balance reactions, adjust reactants, and identify limiting reagents with real stoichiometric calculations.' },

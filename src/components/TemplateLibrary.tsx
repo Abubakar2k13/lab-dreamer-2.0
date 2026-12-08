@@ -12,6 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import type { Json } from '@/integrations/supabase/types';
+import type { ExperimentValidation } from '@/types/validation';
 import { PrintTemplate } from './PrintTemplate';
 import {
   AlertDialog,
@@ -78,7 +80,7 @@ export function TemplateLibrary({ onSelectTemplate, onBack }: TemplateLibraryPro
           expectedResults: t.expected_results,
           formulas: t.formulas as string[],
           safetyNotes: t.safety_notes,
-          preValidation: t.pre_validation as any,
+          preValidation: t.pre_validation as ExperimentValidation,
           isSaved: true,
           isShared: t.is_shared,
           shareToken: t.share_token
@@ -141,9 +143,9 @@ export function TemplateLibrary({ onSelectTemplate, onBack }: TemplateLibraryPro
         expected_results: template.expectedResults,
         formulas: template.formulas,
         safety_notes: template.safetyNotes,
-        pre_validation: template.preValidation,
+        pre_validation: template.preValidation as unknown as Json,
         is_shared: false
-      } as any);
+      });
 
       if (error) throw error;
 
@@ -225,7 +227,7 @@ export function TemplateLibrary({ onSelectTemplate, onBack }: TemplateLibraryPro
           pre_validation: template.preValidation,
           is_shared: true,
           share_token: shareToken
-        } as any).select().single();
+        }).select().single();
 
         if (error) throw error;
         templateId = data.id;

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Atom, Beaker, CheckCircle2, ChevronRight, CircuitBoard, FlaskConical, Microscope, Sparkles, Target, Waves } from 'lucide-react';
+import { ArrowUpRight, Atom, Beaker, CheckCircle2, ChevronRight, CircuitBoard, FlaskConical, Microscope, Sparkles, Target, TestTube, Waves } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,7 +20,7 @@ const categories = [
     icon: Beaker,
     className: 'text-chemistry',
     surfaceClassName: 'bg-chemistry/10',
-    status: '2 available',
+    status: '3 available',
   },
   {
     label: 'Biology',
@@ -127,6 +127,14 @@ export default function SimulationHub() {
               <h2 className="mt-5 text-xl font-semibold">Circuits Lab</h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Build series and parallel circuits, vary voltage and resistance, and measure current, equivalent resistance, and power.</p>
               <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/circuits">Open Circuits Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
+            </CardContent>
+          </Card>
+          <Card className="border-chemistry/25 bg-chemistry/[0.03]">
+            <CardContent className="flex h-full flex-col p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-chemistry/10 text-chemistry"><TestTube className="h-5 w-5" /></span><Badge>Available now</Badge></div>
+              <h2 className="mt-5 text-xl font-semibold">pH &amp; Titration Lab</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Add strong base to strong acid, observe the neutralization curve, and identify the equivalence volume.</p>
+              <Button asChild className="mt-5 w-fit gap-2"><Link to="/simulations/ph-titration">Open Titration Lab <ArrowUpRight className="h-4 w-4" /></Link></Button>
             </CardContent>
           </Card>
         </section>

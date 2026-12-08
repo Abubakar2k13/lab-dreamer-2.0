@@ -40,10 +40,10 @@ export const CollaborationPanel = ({ experimentId, onPresenceChange }: Collabora
     const channel = supabase.channel(`experiment:${experimentId}`)
       .on('presence', { event: 'sync' }, () => {
         const state = channel.presenceState();
-        const users = Object.values(state).flat() as any[];
+        const users = Object.values(state).flat() as Array<Record<string, unknown>>;
         const collabs: Collaborator[] = users.map(u => ({
-          id: u.user_id,
-          email: u.email,
+          id: typeof u.user_id === 'string' ? u.user_id : 'unknown',
+          email: typeof u.email === 'string' ? u.email : undefined,
           status: 'online' as const,
           lastSeen: Date.now()
         }));
@@ -51,10 +51,12 @@ export const CollaborationPanel = ({ experimentId, onPresenceChange }: Collabora
         onPresenceChange?.(collabs);
       })
       .on('presence', { event: 'join' }, ({ newPresences }) => {
-        toast.success(`${(newPresences[0] as any)?.email || 'Someone'} joined`);
+        const presence = newPresences[0] as Record<string, unknown> | undefined;
+        toast.success(`${typeof presence?.email === 'string' ? presence.email : 'Someone'} joined`);
       })
       .on('presence', { event: 'leave' }, ({ leftPresences }) => {
-        toast.info(`${(leftPresences[0] as any)?.email || 'Someone'} left`);
+        const presence = leftPresences[0] as Record<string, unknown> | undefined;
+        toast.info(`${typeof presence?.email === 'string' ? presence.email : 'Someone'} left`);
       })
       .subscribe(async (status) => {
         if (status === 'SUBSCRIBED') {

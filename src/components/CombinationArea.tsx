@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { CombinableItem, checkCombination } from '@/lib/combinations';
+import { CombinableItem, checkCombination, CombinationResult } from '@/lib/combinations';
 import { Flame, Sparkles, X } from 'lucide-react';
 
 interface CombinationAreaProps {
@@ -11,7 +11,7 @@ interface CombinationAreaProps {
 }
 
 export function CombinationArea({ item1, item2, onClear }: CombinationAreaProps) {
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<CombinationResult['result'] | null>(null);
   const [showExplosion, setShowExplosion] = useState(false);
   const [showError, setShowError] = useState(false);
 

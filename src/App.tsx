@@ -21,6 +21,7 @@ import CellExplorer from "./pages/CellExplorer";
 import ReactionLab from "./pages/ReactionLab";
 import SpringLab from "./pages/SpringLab";
 import CircuitsLab from "./pages/CircuitsLab";
+import PHTitrationLab from "./pages/PHTitrationLab";
 import Roadmap from "./pages/Roadmap";
 import Legal from "./pages/Legal";
 
@@ -98,6 +99,12 @@ const App = () => {
             path="/simulations/circuits"
             element={
               isAuthenticated ? <CircuitsLab /> : <Navigate to="/auth" replace />
+            }
+          />
+          <Route
+            path="/simulations/ph-titration"
+            element={
+              isAuthenticated ? <PHTitrationLab /> : <Navigate to="/auth" replace />
             }
           />
           <Route

@@ -78,12 +78,10 @@ export const MultiplayerMode = ({ onStartGame, currentScore }: MultiplayerModePr
     channel
       .on('presence', { event: 'sync' }, () => {
         const state = channel.presenceState();
-        const playerList = Object.values(state).flat().map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          score: p.score || 0,
-          isHost: p.isHost || false
-        }));
+        const playerList = Object.values(state).flat().map((p) => {
+          const player = p as Record<string, unknown>;
+          return { id: typeof player.id === 'string' ? player.id : '', name: typeof player.name === 'string' ? player.name : 'Player', score: typeof player.score === 'number' ? player.score : 0, isHost: player.isHost === true };
+        });
         setPlayers(playerList);
       })
       .on('broadcast', { event: 'game_start' }, ({ payload }) => {
@@ -145,12 +143,10 @@ export const MultiplayerMode = ({ onStartGame, currentScore }: MultiplayerModePr
     channel
       .on('presence', { event: 'sync' }, () => {
         const state = channel.presenceState();
-        const playerList = Object.values(state).flat().map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          score: p.score || 0,
-          isHost: p.isHost || false
-        }));
+        const playerList = Object.values(state).flat().map((p) => {
+          const player = p as Record<string, unknown>;
+          return { id: typeof player.id === 'string' ? player.id : '', name: typeof player.name === 'string' ? player.name : 'Player', score: typeof player.score === 'number' ? player.score : 0, isHost: player.isHost === true };
+        });
         setPlayers(playerList);
       })
       .on('broadcast', { event: 'game_start' }, ({ payload }) => {

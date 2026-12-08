@@ -4,14 +4,14 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { BiologyComponent, BiologyCategory } from '@/types/biologyComponent';
 import { searchBiologyComponents, getBiologyComponentsByCategory } from '@/lib/biologyComponents';
-import { Search, Microscope, Dna, Heart, TreePine, Beaker } from 'lucide-react';
+import { Search, Microscope, Dna, Heart, TreePine, Beaker, type LucideIcon } from 'lucide-react';
 
 interface BiologyComponentSelectorProps {
   onSelectComponent: (component: BiologyComponent) => void;
   selectedComponents: BiologyComponent[];
 }
 
-const categoryIcons: Record<BiologyCategory, any> = {
+const categoryIcons: Record<BiologyCategory, LucideIcon> = {
   organisms: TreePine,
   cells: Microscope,
   genetics: Dna,

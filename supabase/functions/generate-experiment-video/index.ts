@@ -42,18 +42,18 @@ const MAX_STEPS = 30;
 const MAX_STRING_LENGTH = 1000;
 const VALID_CATEGORIES = ['chemistry', 'physics', 'biology'];
 
-function validateInput(data: any): { valid: boolean; error?: string } {
+function validateInput(data: unknown): { valid: boolean; error?: string } {
   if (!data || typeof data !== 'object') {
     return { valid: false, error: 'Invalid request body' };
   }
 
-  const { title, steps, category, materials, currentStep } = data;
+  const { title, steps, category, materials, currentStep } = data as Record<string, unknown>;
 
   if (!title || typeof title !== 'string' || title.length > MAX_TITLE_LENGTH) {
     return { valid: false, error: 'Invalid title' };
   }
 
-  if (!category || !VALID_CATEGORIES.includes(category)) {
+  if (typeof category !== 'string' || !VALID_CATEGORIES.includes(category)) {
     return { valid: false, error: 'Invalid category' };
   }
 

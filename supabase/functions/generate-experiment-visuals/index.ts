@@ -41,12 +41,12 @@ const MAX_MATERIALS = 50;
 const MAX_STRING_LENGTH = 500;
 const VALID_CATEGORIES = ['chemistry', 'physics', 'biology'];
 
-function validateInput(data: any): { valid: boolean; error?: string } {
+function validateInput(data: unknown): { valid: boolean; error?: string } {
   if (!data || typeof data !== 'object') {
     return { valid: false, error: 'Invalid request body' };
   }
 
-  const { step, stepNumber, category, materials } = data;
+  const { step, stepNumber, category, materials } = data as Record<string, unknown>;
 
   if (!step || typeof step !== 'string' || step.length > MAX_STEP_LENGTH) {
     return { valid: false, error: 'Invalid step' };
@@ -56,7 +56,7 @@ function validateInput(data: any): { valid: boolean; error?: string } {
     return { valid: false, error: 'Invalid step number' };
   }
 
-  if (!category || !VALID_CATEGORIES.includes(category)) {
+  if (typeof category !== 'string' || !VALID_CATEGORIES.includes(category)) {
     return { valid: false, error: 'Invalid category' };
   }
 

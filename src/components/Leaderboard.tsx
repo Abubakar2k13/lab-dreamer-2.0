@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Trophy, Medal, Crown, User, RefreshCw, Zap, Calendar, Clock, Infinity } from 'lucide-react';
+import { Trophy, Medal, Crown, User, RefreshCw, Zap, Calendar, Clock, Infinity as InfinityIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -44,9 +44,11 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
       case 'daily':
         return new Date(now.getFullYear(), now.getMonth(), now.getDate());
       case 'weekly':
+        {
         const weekAgo = new Date(now);
         weekAgo.setDate(weekAgo.getDate() - 7);
         return weekAgo;
+        }
       case 'alltime':
         return null;
     }
@@ -215,7 +217,7 @@ export const Leaderboard = ({ currentDiscoveryCount, totalCombinations, rarestDi
               <span className="hidden sm:inline">Week</span>
             </TabsTrigger>
             <TabsTrigger value="alltime" className="gap-1">
-              <Infinity className="w-3 h-3" />
+              <InfinityIcon className="w-5 h-5" />
               <span className="hidden sm:inline">All Time</span>
             </TabsTrigger>
           </TabsList>

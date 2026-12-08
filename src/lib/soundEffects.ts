@@ -1,5 +1,8 @@
 // Sound effect URLs using Web Audio API for generated sounds
-const audioContext = typeof window !== 'undefined' ? new (window.AudioContext || (window as any).webkitAudioContext)() : null;
+const AudioContextConstructor = typeof window !== 'undefined'
+  ? window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  : undefined;
+const audioContext = AudioContextConstructor ? new AudioContextConstructor() : null;
 
 export type SoundType = 'combine' | 'discovery' | 'achievement' | 'error' | 'pickup' | 'drop';
 

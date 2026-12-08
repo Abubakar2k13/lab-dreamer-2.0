@@ -4,14 +4,14 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { PhysicsComponent, PhysicsCategory } from '@/types/physicsComponent';
 import { searchPhysicsComponents, getPhysicsComponentsByCategory } from '@/lib/physicsComponents';
-import { Search, Zap, Gauge, Wind, Activity, Lightbulb, Droplets } from 'lucide-react';
+import { Search, Zap, Gauge, Wind, Activity, Lightbulb, Droplets, type LucideIcon } from 'lucide-react';
 
 interface PhysicsComponentSelectorProps {
   onSelectComponent: (component: PhysicsComponent) => void;
   selectedComponents: PhysicsComponent[];
 }
 
-const categoryIcons: Record<PhysicsCategory, any> = {
+const categoryIcons: Record<PhysicsCategory, LucideIcon> = {
   forces: Gauge,
   energy: Zap,
   motion: Activity,
